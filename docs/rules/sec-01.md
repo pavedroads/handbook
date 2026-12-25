@@ -16,12 +16,22 @@ Whoever gets into one place, such as our registry, must not be able to run a pro
 
 ## When it says no
 
-You read: "This image does not carry our signature."
+When a cluster refuses something because of this rule, its answer begins with "SEC-01:". You read:
 
-- **You built it on your laptop and pushed it.** Such an image never starts, in no cluster. Merge your change, and let the shared build make it.
-- **Your `ci.yml` calls the shared build by a branch, or in an old version.** Use a version that stands on the list. Dependabot opens the pull request for it.
-- **It is somebody else's program**, such as a database. It needs a copy of ours first. Ask Platform for it, with who would use it and how often.
-- **You did nothing of all this.** Then tell Security now. Somebody else may have tried it.
+| After "SEC-01:" | What to do |
+|---|---|
+| "no build record of ours" | Somebody built this image by hand. Merge your change, and let the shared build make it |
+| "nobody said yes to this image in production" | Ask for it: `pave release promote` |
+| "the permit names another app, another environment or another image" | The same. A permit is for one version in one place |
+| "an image is named by our own store and its digest" | Take the tag out. Pave writes the digest for you |
+| "this is not our copy" | It is somebody else's program. Ask Platform for a copy of ours, with who would use it and how often |
+| "Security blocked this image" | Go back to a version that is not blocked, and ask Security |
+| "no shell in a running program" | [Ask for a look](../do/look-inside-production.md) in its place |
+| "a setting that makes the program load other code" | Take out the setting. Such a setting starts code that nobody signed |
+
+Your `ci.yml` calls the shared build by a branch, or in an old version? Then its signature does not count. Use a version that stands on the list. Dependabot opens the pull request for it.
+
+**You did nothing of all this?** Then tell Security now. Somebody else may have tried it.
 
 ## No exception
 

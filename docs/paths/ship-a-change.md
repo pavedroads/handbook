@@ -21,6 +21,8 @@ You need: a change in the repository of your app.
 
 2. Push it, and open a pull request. Choose its size with a label: `patch`, `minor` or `major`. Without one it is a patch.
 
+    Does it bring a new page, and a button that leads there? Make two changes of it: the page now, the button one version later. [Why](../understand/how-a-version-takes-over.md#two-versions-at-the-same-time).
+
 3. Somebody else reads it. They find a test copy with its own address in the pull request. [What they look at](../do/read-a-change.md).
 
 4. Merge it. The version is built once and signed, then it runs in development, and after that in staging. You do nothing for that.

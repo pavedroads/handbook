@@ -3,14 +3,14 @@ kind: do
 says: The approval machine, or its look from outside, stands still. No other alarm opens until it runs.
 owner: platform
 look-again: 2027-03-25
-needs: [alarms]
+needs: [alarms, more-alarms]
 ---
 
 # Alarm: nobody looks from outside
 
 **It says:** "Nobody looks from outside: the approval machine, or its look, stands still."
 
-All our alarms come from one machine. It leaves a sign on GitHub every ten minutes, and GitHub calls you when the sign is older than half an hour. So other things may be broken too, and nobody told you.
+All our alarms come from one machine. It leaves a sign on GitHub every ten minutes. A small program there looks at the sign, and calls you when it is older than half an hour. So other things may be broken too, and nobody told you.
 
 ## Do this first
 
