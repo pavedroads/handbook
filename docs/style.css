@@ -34,7 +34,8 @@
 
 /* A drawing keeps its own card, and can be moved sideways on a phone instead of getting too small to read. */
 .md-typeset .drawing { overflow-x: auto; margin: 1.2rem 0; }
-.md-typeset .drawing img { min-width: 40rem; width: 100%; height: auto; display: block; }
+.md-typeset .drawing svg { width: 100%; height: auto; display: block; }
+@media screen and (max-width: 45em) { .md-typeset .drawing svg { min-width: 36rem; } }
 
 .md-typeset table:not([class]) { font-size: .72rem; }
 .md-typeset table:not([class]) th { min-width: 5rem; }

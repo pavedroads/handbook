@@ -27,7 +27,7 @@ needs: [alarms]
 
 - Open the runbook in `docs/` of the app.
 - Is it getting worse, and money moves wrongly? [Pause it](../do/stop-something.md). An app that stands still does less harm than one that pays twice.
-- Wake one approver of the team when only a new version can help.
+- Only a new version can help? It needs a yes from an approver, and there is no way yet to wake one at night. Pause what does harm, and write into the issue what you saw.
 
 ## It is over when
 

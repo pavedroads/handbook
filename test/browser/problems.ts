@@ -43,7 +43,10 @@ export function problems(): string[] {
   }
   for (const drawing of document.querySelectorAll('.drawing svg')) {
     const boxes = [...drawing.querySelectorAll('rect')].map(rect => ({ at: rect.getBoundingClientRect(), fill: colour(getComputedStyle(rect).fill) }))
+    const scale = drawing.getBoundingClientRect().width / (drawing as SVGSVGElement).viewBox.baseVal.width
     for (const text of drawing.querySelectorAll<SVGTextElement>('text')) {
+      const size = Math.min(...[text, ...text.querySelectorAll('tspan')].map(one => parseFloat(getComputedStyle(one).fontSize))) * scale
+      if (size < 12) wrong.push(`in the drawing "${text.textContent}" is ${size.toFixed(1)} pixels high. That is too small to read`)
       const inside = () => {
         const at = text.getBoundingClientRect(), x = at.left + Math.min(at.width / 2, 20), y = at.top + at.height / 2
         const own = boxes.filter(({ at: box }) => x > box.left && x < box.right && y > box.top && y < box.bottom), nearest = own.at(-1)

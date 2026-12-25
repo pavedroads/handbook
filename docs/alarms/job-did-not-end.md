@@ -17,7 +17,7 @@ needs: [alarms]
     <!-- try: run, as chloe-dubois -->
     ```console
     $ pave app status payouts
-    $ pave app logs payouts --env production
+    $ pave app logs payouts --component payout-file --since 1d
     ```
 
 2. **It failed or never started:** start it again. It uses the same key as the missed run, so nothing is sent twice.
@@ -28,7 +28,7 @@ needs: [alarms]
     ```
 
 3. **It hangs:** look at whom it calls last. Is the bank down? Then wait, and start it again later.
-4. **It fails a second time:** wake an approver of the team, if the runbook says that this can't wait until the morning.
+4. **It fails a second time:** stop there, and write into the issue what you saw. The team goes on in the morning. There is no way yet to wake an approver at night.
 
 ## Before you start it again
 
