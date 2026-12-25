@@ -23,11 +23,17 @@ The site is built from six repositories: this one, and the wiki of each of our f
 
 **A wiki is read in a job that has no rights, and another job publishes.** The first one takes Markdown and PNG, JPEG or WebP, and nothing else. It reads a page with the same reader that makes the site, and does not search for `<`. So it also sees a link that starts a program. An SVG picture can hold a program, so a wiki can't bring one. Looked at: cleaning the HTML and showing the rest. One hole in the cleaner, and a stranger's program runs under our name.
 
+**A page of a wiki is read without the parts that let it bring HTML.** The reader of the site can take HTML and attributes out of a page. For the pages of a wiki we switch both off, so a tag comes out as words. Then we look at what was made, tag by tag, and let only a short list go on. Two locks, because either of them could have a hole. HTML that somebody from Platform has read is not possible yet: today no HTML gets in at all, which is stricter than the spec.
+
+**The last good version of a page comes from Git.** The site stores nothing of its own: it goes back through the versions of that page until one may be shown, 30 at most, and writes at the top that it is an older one. Does GitHub not give us a wiki, the site takes back what it showed last, from its own public address. Looked at: a branch with good copies. It needs a job that may write, and that job would read what strangers wrote.
+
+**The title of a page becomes plain words.** Zensical writes a title into the menu of every page as it stands. With a tag in a title, one wiki could have changed the whole site.
+
 **What Platform has read stands in a list in this repository:** the page and the digest of exactly this text. So a yes to HTML is a pull request like any other, and one changed letter ends it.
 
 **The page of the API shows each call with an example to copy.** It can't try one, because the platform has no public address. Whoever wants to try it uses `pave`, with `--plan`.
 
-**The start goes through Pave.** The workflow of a wiki can reach its own repository only. So it leaves a request in its run (`specs/pave-api`), Pave finds it within a minute and starts the build here. Several changes in a row become one build. Once a night everything is built anyway, in case a request got lost.
+**The start goes through Pave.** The workflow of a wiki can reach its own repository only. So it leaves a request in its run (`specs/pave-api`), Pave finds it within a minute and starts the build here. Several changes in a row become one build. Once an hour everything is built anyway, in case a request got lost. Pave does not pass a request on yet, so until then a wiki is up to an hour behind.
 
 **Every example says how it is tried:** run it, check it against its contract, or only show it with a reason. The ones that are run use the practice names of `golden-paths/paths`, and `--plan` where a command would make a repository every night.
 

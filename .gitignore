@@ -2,3 +2,4 @@ node_modules/
 .venv/
 .made/
 .from/
+__pycache__/

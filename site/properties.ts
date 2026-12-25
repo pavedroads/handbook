@@ -12,7 +12,7 @@ const python = join(root, '.venv/bin/python')
 /** Runs one of our small programs in Python. -I keeps it from loading anything out of the folder that it reads. */
 export function look(program: string, words: string[], input?: string): string {
   if (!existsSync(python)) throw new Error('The tools are not here yet. Run: npm run tools')
-  return execFileSync(python, ['-I', join(root, 'site', program), ...words], { encoding: 'utf8', input, maxBuffer: 256 * 1024 * 1024 })
+  return execFileSync(python, ['-I', join(root, 'site', program), ...words], { encoding: 'utf8', input, maxBuffer: 256 * 1024 * 1024, timeout: 240_000 })
 }
 
 /** Names of properties that say nothing about a person or a computer. Whatever is not here is refused, so a new kind of property never slips through. */

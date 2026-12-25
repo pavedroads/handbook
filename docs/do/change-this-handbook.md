@@ -37,6 +37,18 @@ Press "This did not work" at the end of the page, and write one sentence. That i
 3. Name what it leans on in `needs`. While that does not run, the page says so by itself.
 4. Add it to `docs/nav.yaml`.
 
+## You want to change the wiki of your team
+
+Press the pen on a page of your wiki, change it, and save it on `main`. Nobody has to read it first. The site shows it within the hour.
+
+Only words, links and pictures of your own get onto the site:
+
+- **HTML stays out.** An example of HTML goes between backticks.
+- **A picture is a file of your wiki**, as PNG, JPEG or WebP and up to 1 MB. An SVG can hold a program, so we show none.
+- **A link begins with `https:`, `http:` or `mailto:`**, or leads to another page.
+
+A page with something else in it keeps its last good version, and everything else goes on. [Teams](https://pavedroads.github.io/handbook/teams/#what-waits-for-its-team) names the page, the line and the reason.
+
 ## You want to change the slides
 
 1. Open `slides/paved-roads-slides.drawio` in [draw.io](https://www.drawio.com), and change it. Save it unpacked, so that others can read your change.

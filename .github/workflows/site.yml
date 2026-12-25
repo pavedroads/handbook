@@ -1,9 +1,9 @@
-# Builds the site and publishes it on GitHub Pages: on each change of main, when Pave says that a wiki has changed, and once a night.
+# Builds the site and publishes it on GitHub Pages: on each change of main, when Pave says that a wiki has changed, and once an hour, so that a wiki is never older than that.
 name: site
 on:
   push: {branches: [main]}
   repository_dispatch: {types: [site]}
-  schedule: [{cron: '17 4 * * *'}]
+  schedule: [{cron: '17 * * * *'}]
   workflow_dispatch:
 
 permissions: {}

@@ -22,10 +22,10 @@ async function eachOf<T>(list: Iterable<T>, look: (one: T) => Promise<void>, atO
   await Promise.all(Array.from({ length: atOnce }, async () => { for (let one = waiting.shift(); one !== undefined; one = waiting.shift()) await look(one) }))
 }
 
-/** Everything that is wrong, as sentences. `strangers`: look at the links that lead away from us too. */
-export async function wrongAt(base: string, { strangers = true, waits }: { strangers?: boolean, waits?: number[] } = {}): Promise<{ asked: number, wrong: string[] }> {
-  const at = base.replace(/\/*$/, '/'), seen = new Set<string>([at]), away = new Map<string, string>(), wrong: string[] = []
-  const ok = ({ status }: Answer) => status === 200
+/** Everything that is wrong, as sentences. `strangers`: look at the links that lead away from us too. `teams`: dead links in the wikis. Their teams mend those, and the site is right without them. */
+export async function wrongAt(base: string, { strangers = true, waits }: { strangers?: boolean, waits?: number[] } = {}): Promise<{ asked: number, wrong: string[], teams: string[] }> {
+  const at = base.replace(/\/*$/, '/'), seen = new Set<string>([at]), away = new Map<string, string>(), wrong: string[] = [], teams: string[] = []
+  const ok = ({ status }: Answer) => status === 200, ofTeam = (address: string) => /^teams\/./.test(address.slice(at.length))
   let next = [at]
   while (next.length) {
     const found = new Map<string, string>()
@@ -37,7 +37,7 @@ export async function wrongAt(base: string, { strangers = true, waits }: { stran
         const to = new URL(link!.replaceAll('&amp;', '&'), address)
         to.hash = ''
         if (to.href.startsWith(at)) found.set(to.href, address)
-        else if (/^https?:$/.test(to.protocol) && !/\/(edit|issues\/new)\b/.test(to.pathname)) away.set(to.href, address)
+        else if (/^https?:$/.test(to.protocol) && !/\/(edit|issues\/new)\b/.test(to.pathname) && !(away.has(to.href) && ofTeam(address))) away.set(to.href, address)
       }
     })
     next = [...found.keys()].filter(address => !seen.has(address))
@@ -52,13 +52,14 @@ export async function wrongAt(base: string, { strangers = true, waits }: { stran
   // Somebody else's site may be tired for an hour. Only "there is no such page" counts.
   if (strangers) await eachOf(away, async ([address, page]) => {
     const { status } = await ask(address, () => true, waits)
-    if (status === 404 || status === 410) wrong.push(`${page} leads to ${address}, and there is no such page`)
+    if (status === 404 || status === 410) (ofTeam(page) ? teams : wrong).push(`${page} leads to ${address}, and there is no such page`)
   }, 4)
-  return { asked: seen.size + files.size + (strangers ? away.size : 0), wrong }
+  return { asked: seen.size + files.size + (strangers ? away.size : 0), wrong, teams }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { asked, wrong } = await wrongAt(process.argv[2] || 'https://pavedroads.github.io/handbook')
+  const { asked, wrong, teams } = await wrongAt(process.argv[2] || 'https://pavedroads.github.io/handbook')
+  for (const line of teams) console.log(`${process.env.GITHUB_ACTIONS ? '::warning title=A link in a wiki leads nowhere::' : ''}${line.replaceAll('%', '%25')}`)
   console.log(wrong.length ? wrong.join('\n') : `${asked} addresses, and all of them are right`)
   if (wrong.length) process.exit(1)
 }
