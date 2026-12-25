@@ -81,7 +81,7 @@ passes:
 apps:
   what: The five apps with their real work, and a payment that goes through all of them
   runs: 2026-12-25
-  seen: In staging a made-up café signed up, took three payments and gave a part of one back. In production customers paid, the first file went to the pretend bank, and at 06:00 that bank had exactly what the ledger's book says
+  seen: In production a made-up café signed up, a customer paid £12.50, and £2.50 of it went back. The first file went to the pretend bank, and at 06:00 that bank had exactly what the ledger's book says
 logs:
   what: The lines of an app, with `pave app logs`
   runs: 2026-12-25
@@ -177,7 +177,7 @@ alarms:
 more-alarms:
   what: The other alarms, such as slow calls, a message that waits or a job that did not end
   runs: no
-  so-far: They are written, and tests ring them. Nobody has seen one of them open an issue yet. The one for many blocked calls can't ring today, because the figures do not say whose call was refused
+  so-far: They are written, and tests ring them. Nobody has seen one of them open an issue yet. Two can't ring today. For many blocked calls the figures do not say whose call was refused. For a message that waits, the alarm looks for another name than the messages have
 agent-switch:
   what: Stopping an agent with `pave`, and letting it go on
   runs: 2026-12-25

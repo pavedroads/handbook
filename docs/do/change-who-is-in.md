@@ -57,7 +57,7 @@ $ pave team remove owen-price
 
 They leave us for good, and their account goes too. Somebody who only changes team goes with `pave team move`.
 
-Sign-ins end within five minutes, GitHub with the merge. In a hurry Security does it alone, at once.
+With the merge nobody of that name can sign in any more, and a pass that they still hold ends within ten minutes. GitHub follows with the same merge. In a hurry Security does it alone, at once.
 
 ## If it does not work
 

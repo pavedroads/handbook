@@ -10,7 +10,9 @@ needs: [alarms, more-alarms]
 
 **In public it says** only that one person should look.
 
-**It means:** a few accounts can do nearly everything: the owners on GitHub, the key services, the approval machine, the sign-in. Two named people hold each of them. When one signs in, the other is called.
+**It means:** a few accounts can do nearly everything: the owners on GitHub, the key services, the approval machine, the sign-in. Two named people should hold each of them, so that the other one is called when somebody uses one.
+
+**Today** only the emergency key of production is looked at. And one real person holds all of these accounts, so nobody else can be called yet.
 
 ## Do this first, as the other holder
 

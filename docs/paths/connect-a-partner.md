@@ -53,4 +53,4 @@ Take the line out of `calls`, and put that live. The way closes.
 
 - **"blocked" in the logs, although Security said yes:** the line is missing at the component that calls. A door is for one component, not for the whole app.
 - **The partner wants to call us:** that is another request. The answer names the action you open, such as `partner/card-processor: [reply]`.
-- **The partner is down:** your app has to wait and try again. An alarm names the partner once, not each app.
+- **The partner is down:** your app has to wait and try again. No alarm knows partners yet. The alarm of your own app rings, and its logs name the partner.
