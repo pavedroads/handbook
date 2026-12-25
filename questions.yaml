@@ -9,9 +9,11 @@
 #   2. Do what stands in `test`, and look at what answers.
 #   3. Write the day in place of the no:             passed: 2026-12-26
 #   4. Make `built:` or `because:` into `seen:`, and write what answered. One or two short sentences.
+#      A text with a colon in it needs quotes around it.
 #      Is it a test in one of our repositories? Then its name goes into `test`, and its place into `in:`.
 #   5. Read `answer` again. It may say what the test shows, and not more.
-#   6. `npm test` says what is missing.
+#   6. `node site/questions.ts` once more. It says what is missing, or counts one more.
+#   7. `npm test`, and a pull request as for any page.
 # A test fails later? Put the no back, and write into `built:` what is wrong.
 # Somebody renames a test, or takes it out? Then the page counts that answer as no by itself, and step 1 names it.
 #

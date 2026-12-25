@@ -23,7 +23,7 @@ export type Question = { id: string, question: string, answer: string, page: str
 export type Questions = { text: string, topics: Record<string, string>, runs: Record<string, string>, all: Question[] }
 
 export function readQuestions(text = readFileSync(join(root, 'questions.yaml'), 'utf8'), today = new Date().toISOString().slice(0, 10)): Questions {
-  const { topics, runs, questions } = parse(text, { schema: 'failsafe' }) as { topics: Record<string, string>, runs: Record<string, string>, questions: Record<string, Record<string, string>> }
+  const { topics, runs, questions } = yaml(text) as { topics: Record<string, string>, runs: Record<string, string>, questions: Record<string, Record<string, string>> }
   const wrong = (id: string, says: string) => new Error(`questions.yaml: ${id}: ${says}`)
   for (const id of Object.keys(questions)) if (!ids.includes(id)) throw wrong(id, `there is no such question. The topics have ${Object.entries(counts).map(([topic, count]) => `${topic} ${count}`).join(', ')}`)
   const all = ids.map(id => {
@@ -45,6 +45,12 @@ export function readQuestions(text = readFileSync(join(root, 'questions.yaml'), 
     return { id, ...rest, passed }
   })
   return { text, topics, runs, all }
+}
+
+function yaml(text: string): unknown {
+  try { return parse(text, { schema: 'failsafe' }) } catch (error) {
+    throw new Error(`questions.yaml: ${(error as Error).message.trimEnd()}\nA text with a colon in it needs quotes around it.`)
+  }
 }
 
 const dayOf = (day: string) => new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(day))
@@ -114,7 +120,14 @@ export function questionsPage({ text, topics, runs, all }: Questions = readQuest
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { all } = await withoutLost(readQuestions()), open = all.filter(one => !one.passed)
-  for (const { id, question, test, lost, built } of open) console.log(`${id}  ${question}\n    ${lost ? `LOST: ${test}\n    ${built}` : `Try: ${test}`}\n`)
-  console.log(`${all.length - open.length} of ${all.length} have passed, ${open.length} are open. How to add a day stands at the top of questions.yaml.`)
+  try {
+    const { all } = await withoutLost(readQuestions()), open = all.filter(one => !one.passed)
+    for (const { id, question, test, lost, built } of open) console.log(`${id}  ${question}\n    ${lost ? `LOST: ${test}\n    ${built}` : `Try: ${test}`}\n`)
+    console.log(`${all.length - open.length} of ${all.length} have passed, ${open.length} are open. How to add a day stands at the top of questions.yaml.`)
+  } catch (error) {
+    // A slip in the file needs one sentence. Anything else is a mistake of ours, and shows where it is.
+    const { message, stack } = error as Error
+    console.error(message.startsWith('questions.yaml: ') ? message : stack)
+    process.exitCode = 1
+  }
 }
