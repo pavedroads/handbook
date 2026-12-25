@@ -162,15 +162,15 @@ questions:
 
   B6:
     question: How do I change a thing later, or get rid of it? And do trial copies end by themselves?
-    answer: One command gives an app back, and its data stays. A pull request gets a trial copy, but nobody has seen yet that one ends by itself.
+    answer: One command gives an app back, and its data stays. A pull request gets a trial copy, and the copy goes when the pull request is merged, or after seven days.
     page: do/give-an-app-back.md
     test: A trial copy comes up, somebody uses it, and it is gone after its last day. Nothing of it is left, and nobody touched it.
     passed: no
-    built: The first trial copy was up 4 minutes after the push, and somebody read the new answer there. In tests an app goes back, but not while another app still calls it.
+    built: The first trial copy was up 4 minutes after the push, somebody read the new answer there, and 46 seconds after the merge it was gone. Another one, made by hand, was gone 22 seconds after its last day. In tests an app goes back, but not while another app still calls it.
 
   B7:
     question: Can a new colleague get everything running with the written steps alone?
-    answer: Yes, as far as a program can tell. It begins in an empty folder and types our start page word for word, up to the release of a first change.
+    answer: Yes, as far as a program can tell. It begins in an empty folder and types our start page word for word, up to the release of a first change. It leaves out the download of `pave`, because there is no version to download yet.
     page: learn/1-get-ready.md
     test: Somebody who has never seen us follows docs/start.md word for word
     in: pave/command/test/start-page.test.ts
@@ -198,11 +198,12 @@ questions:
 
   C3:
     question: Do the command, the web page and other programs get the same answer to the same question?
-    answer: They all ask the same API. The web page is the one that is still missing.
+    answer: Yes. They all ask the same API, so a no has the same words everywhere.
     page: no/index.md
     test: One ask is refused in the command, in the portal and through the API, with the same words each time.
-    passed: no
-    built: Tests show it for the command and for the door that agents use. The portal is not there yet.
+    seen: "Somebody asked for the lines of another team's app: with the command, in the portal and through the API. Each time the answer was: Logs of payouts are for Settlement and who is on call."
+    needs: [pave, logs, portal]
+    passed: 2026-12-25
 
   C4:
     question: I have only your pages. Do I find what I need, and can I try it without breaking anything?
@@ -313,19 +314,20 @@ questions:
 
   E4:
     question: Can a team find out alone why its app is ill?
-    answer: The commands for it are `pave app status` and `pave app logs`. Pave can't answer the second one yet.
+    answer: The commands for it are `pave app status` and `pave app logs`. Both answer. Nobody has followed a broken version with them yet.
     page: learn/4-break.md
     test: An engineer finds the failing step of a broken version, with the rights that everybody in the team has, and without asking us.
     passed: no
-    built: The lines of all programs are collected in one place. The way from there to a team is missing.
+    built: An engineer read the last lines of an app a second after the command, and the same lines on its page in the portal. Lines of another team were refused.
 
   E5:
     question: Do the platform's own records survive a restart, and has somebody put a backup back to see that it works?
-    answer: They survive a restart. Nobody has put a backup back yet.
+    answer: Yes to both. A copy of Pave's database goes to another place all the time, and we have put one back to see that it works.
     page: understand/when-something-is-down.md
     test: The newest backup becomes a second database, and both hold the same records.
-    passed: no
-    built: The machine went off and on, and Pave answered after 37 seconds, with its database. For an app a whole backup was written.
+    seen: The copy came back as a second database in 49 seconds, up to the last change, and each table had as many rows as the first one. When the machine went off and on, Pave answered after 37 seconds, with all its records.
+    needs: [pave, stores]
+    passed: 2026-12-25
 
   E6:
     question: A long job breaks off in the middle. What is left behind?
@@ -339,11 +341,11 @@ questions:
 
   E7:
     question: Do you promise a time and a success rate, and measure both where your users feel them?
-    answer: Each path has a goal, such as an app in development within 10 minutes. No night has measured one yet.
+    answer: Each path has a goal, such as an app in development within 10 minutes. We don't always keep it. The second real app needed 11 minutes and 8 seconds.
     page: paths/index.md
     test: The page of each path shows its last 100 walks, and how many of them kept the goal.
     passed: no
-    built: The first real app needed less than 8 minutes. Four more, all made at the same moment, needed 11 to 17. A program can walk all three paths and take the time, and nobody starts it at night yet.
+    built: The first real app needed 7 minutes and 37 seconds. Four more, all made at the same moment, needed 11 to 17 minutes. A program can walk all three paths and take the time, and nobody starts it at night yet.
 
   E8:
     question: How many customers meet a bad version before it is taken back?
@@ -357,11 +359,11 @@ questions:
 
   E9:
     question: Which of your own tools would stop everybody if they failed, and do you run those like production?
-    answer: One page names each part, and what goes on without it. Nobody is called at night yet, so the answer is no.
+    answer: One page names each part, and what goes on without it. An alarm names who is on call, but no phone rings at night yet, so the answer is no.
     page: understand/when-something-is-down.md
     test: Each part that can stop everybody has a goal, somebody on call, and a day on which its way back was tried.
     passed: no
-    built: The machine for approvals stands apart from the clusters and looks at them from outside. It opened one alarm on GitHub as a trial. Nobody is on call yet.
+    built: The machine for approvals stands apart from the clusters and looks at them from outside. When a program of ours stopped on purpose, it opened an issue after six minutes, with the two who are on call. Three clusters came back from nothing once, and Pave's database once.
 
   E10:
     question: Can a team bring out an urgent fix while the platform is down, with the important checks still on?
@@ -373,11 +375,11 @@ questions:
 
   E11:
     question: Can you say for everything that runs who asked for it, when and why?
-    answer: Pave keeps a record of each ask, and the first real app has one. The practice apps were put there by hand, so they have none.
+    answer: For the five apps, yes. Pave keeps a record of each ask, and `pave why` reads it. The record does not say yet what the rules said.
     page: rules/sec-08.md
     test: Somebody picks three things that run, one of them old. `pave why` tells who asked, when, and what the rules said.
     passed: no
-    built: In a test the database refuses every change to an old entry. Nobody has asked `pave why` about something old yet.
+    built: "`pave why` named who asked for an app, for a version in production and for a secret, when, why, and who agreed. Nothing here is older than a day. In a test the database refuses every change to an old entry."
 
   # F: Rules and security
 
@@ -413,7 +415,7 @@ questions:
     page: rules/sec-08.md
     test: Somebody takes an old release, and finds its record, the version of each rule on that day, and the answer.
     passed: no
-    built: What Porthos signs names the version of each rule. Nobody has looked yet whether the record of a real release names them too.
+    built: What Porthos signs names the version of each rule. The record of the first release names the commit, the image, who asked and who agreed, and no rule yet.
 
   F5:
     question: Who notices when a program that was let in begins to behave oddly, and who is called?
@@ -425,7 +427,7 @@ questions:
 
   F6:
     question: Who may let a rule wait, for what exactly, and does it end by itself?
-    answer: Security, for one app and one finding, for 30 days at most. On the day after the last one the rule holds again.
+    answer: Security, for one app and one finding, for 30 days at most. On the day after the last one the rule holds again. Other tests, in `guardrails` and `pave`, show who has to agree and that 30 days are the most.
     page: do/ask-for-more-time.md
     test: an exception counts for its own finding only, and until its last day
     in: porthos/say/test/ready.test.ts
@@ -476,8 +478,8 @@ questions:
     page: do/call-another-app.md
     test: a program in a cluster is known by the key, not by its word
     in: pave/api/test/who-asks.test.ts
-    seen: Pave refused every false pass. One was signed by a stranger, and in another somebody had written a different name.
-    needs: [pave]
+    seen: Pave refused every false pass. One was signed by a stranger, and in another somebody had written a different name. In staging our ledger wrote down which app called it, each known by its pass.
+    needs: [pave, passes]
     passed: 2026-12-25
 
   G2:
@@ -528,7 +530,7 @@ questions:
 
   H1:
     question: Does one team answer for each part, from its first day to its last?
-    answer: Yes. Each repository has one line that names one team. The name of an app that is gone is never given again.
+    answer: Yes. Each repository of ours has one line that names one team. The name of an app that is gone is never given again. One repository from a trial has no line, and [question J4](#j4) says who hears of that.
     page: look-up/repositories.md
     test: our own files have no mistake
     in: org/test/files.test.ts
@@ -600,10 +602,10 @@ questions:
 
   I6:
     question: Who decides how much an agent may do alone, for each kind of work and each team?
-    answer: The team asks, and Security agrees. So the same update can go in by itself in one team, and wait for a person in another.
+    answer: More trust needs a yes from Security. Less trust needs one from the team. So the same update can go in by itself in one team, and wait for a person in another.
     page: understand/agents.md
-    test: The same update in two teams
-    in: agents/limits/test/levels.test.ts
+    test: more trust for an agent
+    in: guardrails/approval/test/judge.test.ts
     needs: [agents]
     passed: 2026-12-25
 
@@ -640,6 +642,6 @@ questions:
     page: look-up/repositories.md
     test: A repository made with a click
     in: org/test/repositories.test.ts
-    seen: On the real GitHub it found two trial repositories that have no line. It stays red until they are gone.
+    seen: On the real GitHub it found two trial repositories that have no line. One is gone since then, and it stays red until the other is gone too.
     needs: []
     passed: 2026-12-25

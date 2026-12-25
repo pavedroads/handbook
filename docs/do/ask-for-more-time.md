@@ -3,7 +3,7 @@ kind: do
 says: A rule stops you, and the fix takes longer. How to ask for more time.
 owner: security
 look-again: 2027-03-25
-needs: [partners]
+needs: [partners, ends]
 ---
 
 # Ask for more time with a rule

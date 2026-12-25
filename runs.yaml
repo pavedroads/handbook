@@ -73,15 +73,15 @@ create:
 test-copy:
   what: A test copy for each pull request, with an address of its own
   runs: 2026-12-25
-  seen: The address stood in the pull request 4 minutes after the push. Without a sign-in nobody got in. Soon after the merge the copy was gone
+  seen: The address stood in the pull request 4 minutes after the push. Without a sign-in nobody got in. 46 seconds after the merge the copy was gone, with its data
 passes:
   what: A pass that says which app is calling, and an app that checks it
-  runs: no
-  so-far: On a laptop a call with a pass was let in, and one without was refused. On the clusters each app has its pass, and the keys to check those of others. No two real apps have called each other there yet
+  runs: 2026-12-25
+  seen: In staging the ledger wrote down who called it, payments and then payouts, each known by its pass. Without a pass it said no, and with a forged one too
 apps:
   what: The five apps with their real work, and a payment that goes through all of them
   runs: no
-  so-far: On one computer, without the clusters, they took 1,000 payments, and the books were right to the penny. On the clusters they run with the code that a new app begins with
+  so-far: In staging the real code of four apps runs. Made-up customers paid, the ledger had each payment within a second, and two made-up businesses got their money. The page for businesses comes last
 logs:
   what: The lines of an app, with `pave app logs`
   runs: 2026-12-25
@@ -97,17 +97,16 @@ custom:
   what: The type `custom`, and the base `debian-13` for it
   runs: no
   so-far: The type is written. The shared build still refuses every base that is not on the list, and `debian-13` is not there yet
-  words: ["`custom`", "`debian-13`"]
 release:
   what: Putting a version live with `pave`
-  runs: no
-  so-far: The steps themselves work, see above. Asking for them does not yet
+  runs: 2026-12-25
+  seen: An approver asked for the first version of an app, and agreed to it in a rehearsal. It ran in production after 2 minutes. Ten healthy minutes later every call went there
   leans: [pave, yes-page]
   words: [pave release promote, pave release status, pave release list]
 yes-page:
-  what: The page for a yes, with a second factor
+  what: A yes from a real person, with a key of their own
   runs: no
-  so-far: Programs played an approver's yes with keys of their own, and what they agreed to was done. Nobody has said yes with a real key yet
+  so-far: "The page works. In rehearsals programs said yes there for made-up people, with keys of their own, and what they agreed to was done. No real person has used a real key yet"
   words: [pave approve, pave refuse]
 rollback:
   what: Going back a version with `pave`
@@ -117,8 +116,8 @@ rollback:
   words: [pave release rollback]
 stop:
   what: Stopping something and starting it again with `pave`
-  runs: no
-  so-far: Pave stopped a practice app in development for an engineer. On the clusters an app stayed stopped when a new version came. Nobody has seen yet that the command also starts it again
+  runs: 2026-12-25
+  seen: An engineer stopped a practice app in development, and it stayed stopped. A colleague let it go on. Both orders stand in Git, with the names of the two
   leans: [pave]
   words: [pave app pause, pave app resume, pave app start]
 retire:
@@ -154,9 +153,9 @@ partners:
   leans: [pave, yes-page]
   words: [pave partner request, pave exception request]
 look-inside:
-  what: A look inside production, for one hour
-  runs: no
-  so-far: The tool worked in a running app outside production, and hid the password that lay there for the test
+  what: A look inside production, for one hour at most
+  runs: 2026-12-25
+  seen: Whoever was on call looked into the first live app for 5 minutes, after an approver had agreed in a rehearsal. A setting that could be a secret was hidden, each typed word stands in the record, and the look ended by itself
   leans: [pave, yes-page]
   words: [pave access request]
 secrets:
@@ -167,31 +166,40 @@ secrets:
   words: [pave secret set, pave secret list]
 portal:
   what: The portal with our own tabs
-  runs: no
-  so-far: People of all teams signed in, and saw what runs, what waits and what it costs on the page of their app. Some of its pages still lead nowhere
+  runs: 2026-12-25
+  seen: An engineer signed in once and opened 18 pages, such as what waits, the lines, the figures and the cost of an app. Each stood there within four seconds
   words: [pave app open]
 alarms:
-  what: Alarms that open an issue for whoever is on call
+  what: Alarms that open an issue for whoever is on call, when calls fail, no copy is ready, no figures arrive or a page does not open
   runs: 2026-12-25
-  seen: A program failed every call on purpose. 91 seconds later an issue stood on GitHub, with the two who are on call this week and the way to our page. No phone has rung yet
+  seen: A program failed every call on purpose. 91 seconds later an issue stood on GitHub, with the two who are on call this week and the way to our page. The three others were tried in the same way, and each issue closed by itself. No phone has rung yet
 more-alarms:
-  what: An alarm for anything but failing calls, missing figures and a page that does not open
+  what: The other alarms, such as slow calls, a message that waits or a job that did not end
   runs: no
   so-far: They are written, and tests ring them. Nobody has seen one of them open an issue yet
+agent-switch:
+  what: Stopping an agent with `pave`, and letting it go on
+  runs: 2026-12-25
+  seen: An engineer stopped an agent alone, with one command. It went on only after two people had said so
+  words: [pave agent list, pave agent pause, pave agent resume]
 agents:
   what: Agents with a card and levels
   runs: no
   so-far: The limits held while a small program played the model. No model has worked here yet
-  words: [pave agent list, pave agent pause, pave agent resume, "`upkeep`"]
+  words: ["`upkeep`"]
 dependabot:
   what: Dependabot in every repository, set up by one file
-  runs: no
-  so-far: Five of our repositories have the file already, and it opens pull requests there. Pave does not copy it into the others yet
+  runs: 2026-12-25
+  seen: Pave opens a pull request with this file in each repository that does not have it, one every five minutes. Dependabot then opened its own there, and each went through the same checks as ours
   words: [Dependabot]
+ends:
+  what: A word before something ends, such as an exception, a partner, a guest or a base image
+  runs: no
+  so-far: Pave looks at every last day each morning at eight. Its first look found nothing that ends soon, so nobody has got such a word yet
 night:
   what: The nightly run of the tutorial and the paths
   runs: no
-  so-far: Each night a test does the first morning with the code of a new app. What needs Pave or a cluster goes to a stand-in
+  so-far: Each night a test does the first morning with the code of a new app. Somebody walked the three paths once by hand, as a plan. The first one went through, and the two others stopped at their first command
 domain:
   what: The address pavedroads.dev
   runs: no

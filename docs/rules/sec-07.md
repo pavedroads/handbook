@@ -3,7 +3,7 @@ kind: do
 says: Programs run as a user without rights, on a disk they cannot write. What to change.
 owner: security
 look-again: 2027-03-25
-needs: [signatures, custom, partners]
+needs: [signatures, partners]
 ---
 
 # SEC-07: no root, no extra powers
@@ -27,4 +27,4 @@ Every program runs as user 65532, can't write to its own disk except below `/tmp
 
 ## You use a program that insists
 
-Then it is of type `custom`, and it may still not run as root. [Ask for more time](../do/ask-for-more-time.md) if its maker is working on it.
+Then it is of type `custom`, and it may still not run as root. Nobody can choose this type yet. [Ask for more time](../do/ask-for-more-time.md) if its maker is working on it.

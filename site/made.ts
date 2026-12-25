@@ -12,7 +12,7 @@ import { slidesPage } from './slides.ts'
 export type Made = { pages: Page[], files: Map<string, string> }
 
 export async function made(things: Things): Promise<Made> {
-  const { pages, files } = contractPages(), api = apiPage(), others = [whatRuns(things), ...await lists(), api.page, ...evidencePages(), ...pages, slidesPage()]
+  const { pages, files } = contractPages(), api = apiPage(), others = [whatRuns(things), ...await lists(things), api.page, ...evidencePages(), ...pages, slidesPage()]
   const titles = new Map([...readPages(join(import.meta.dirname, '../docs')), ...others].map(({ file, title }) => [file, title]))
   const questions = questionsPage(await withoutLost(readQuestions()), titles, things)
   return { pages: [...others, questions.page], files: new Map([...files, ...api.files, ...questions.files]) }
@@ -23,7 +23,7 @@ function whatRuns(things: Things): Page {
   const day = (runs: string) => `<time datetime="${runs}">${new Date(runs).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>`
   const row = (thing: Thing) => `| ${thing.what} | ${day(thing.runs!)} | ${thing.seen} |`
   return {
-    file: 'look-up/what-runs-today.md', kind: 'look-up', title: 'What runs today', needs: [], says: 'What was seen running, and what is not there yet.',
+    file: 'look-up/what-runs-today.md', kind: 'look-up', title: 'What runs today', needs: [], saysItself: true, says: 'What was seen running, and what is not there yet.',
     madeFrom: { repository: 'handbook', file: 'runs.yaml' },
     body: [
       '# What runs today', '',

@@ -95,7 +95,7 @@ describe('What a contract says is not written again', () => {
   test('A new flag', async () => {
     const { commands, common } = await commandList()
     const one = commands.find(({ words }) => words === 'app list')!
-    const { body } = commandPage({ commands: [{ ...one, flags: [{ name: 'sleeping', value: 'DAYS', what: 'only apps that nobody called' }] }], common })
+    const { body } = commandPage({ commands: [{ ...one, flags: [{ name: 'sleeping', value: 'DAYS', what: 'only apps that nobody called' }] }], common }, things)
     assert.match(body, /\| `--sleeping DAYS` \| only apps that nobody called \|/)
   })
   test('the pen on a made page opens the file behind it', () => {
@@ -143,6 +143,14 @@ describe('A page never promises what does not run', () => {
     const real = { ...page('do/go-back-a-version.md'), needs: ['command'] }
     assert.ok(needsOf(real, things).includes('rollback'))
     assert.match(withNote(real, new Map([...things, ['rollback', { ...things.get('rollback')!, runs: undefined }]])), /!!! warning "Not there yet"/)
+  })
+  test('Priya looks up what runs: a page that says it line by line gets no note, because nothing on it is a promise', async () => {
+    for (const file of ['look-up/what-runs-today.md', 'look-up/questions.md', 'look-up/commands.md', 'slides/index.md']) assert.equal(withNote(page(file), things), page(file).body, file)
+    const { body } = commandPage(await commandList(), new Map([...things, ['rollback', { ...things.get('rollback')!, runs: undefined }]]))
+    assert.match(body, /^\| \[`pave release rollback`\]\(#pave-release-rollback\) \| .+ \| not yet \|$/m)
+    assert.match(body, /^\| \[`pave whoami`\]\(#pave-whoami\) \| .+ \| yes \|$/m)
+    assert.match(body, /### pave release rollback\n[^#]+?\n\*\*Not there yet:\*\* Going back a version with `pave`\. \[What runs today\]\(what-runs-today\.md\)/)
+    assert.doesNotMatch(/### pave whoami\n[^#]+/.exec(body)![0], /Not there yet/)
   })
   test('each command on a page belongs to one thing in runs.yaml', async () => {
     const { commands } = await commandList(), known = [...things.values()].flatMap(({ words }) => words)

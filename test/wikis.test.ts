@@ -68,6 +68,12 @@ describe('The pages of a wiki', () => {
     assert.ok(files.get('teams/checkout/p/a.png')!.equals(pixel))
   })
 
+  test('may lead to the page about all teams, which is made last', async () => {
+    const all = 'https://pavedroads.github.io/handbook/teams/', { page, said } = await read({ checkout: [{ 'README.md': `# Checkout\n\n[All teams](${all}) and [what waits](${all}#what-waits)` }] })
+    assert.match(page('teams/checkout/index.md').body, /\[All teams\]\(\.\.\/index\.md\) and \[what waits\]\(\.\.\/index\.md\)/)
+    assert.deepEqual(said, [])
+  })
+
   test('have names that are safe in an address, and no two have the same one', async () => {
     assert.deepEqual(['a b.md', '../x.md', '.x/README.md', 'Ä/ü.md', 'a"><script>.md', 'org/README.md', '日本.md'].map(placeOf), ['a-b.md', 'x/x.md', 'x/index.md', 'A/u.md', 'a-script.md', 'org/index.md', 'x.md'])
     const { pages, said } = await read({ checkout: [{ 'README.md': '# One', 'index.md': '# Two', 'a b.md': '# A', 'a-b.md': '# B', 'c.md': '# C', 'c/README.md': '# D' }] })

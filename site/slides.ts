@@ -50,7 +50,7 @@ export function slidesPage(): Page {
     `Take them along: [the slides as a PDF](${name}.pdf), or [the drawing](${name}.drawio) that they are made from. It opens in [draw.io](https://www.drawio.com), and you may change it.`, '',
     ...[...Map.groupBy(slides, ({ part }) => part)].flatMap(([part, some]) => [`## ${part}`, '', ...some.flatMap(one)])
   ]
-  return { file: 'slides/index.md', kind: 'understand', title: 'The slides', says: `The whole story in ${all} slides, with the words of each one.`, needs: [], madeFrom: { repository: 'handbook', file: 'slides/words.md' }, body: body.join('\n') }
+  return { file: 'slides/index.md', kind: 'understand', title: 'The slides', says: `The whole story in ${all} slides, with the words of each one.`, needs: [], saysItself: true, madeFrom: { repository: 'handbook', file: 'slides/words.md' }, body: body.join('\n') }
 }
 
 /** Everything that lies beside the page: a picture of each slide, the PDF and the drawing. A file with something private in it stops the build. */

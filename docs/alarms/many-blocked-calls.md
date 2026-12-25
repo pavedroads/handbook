@@ -8,7 +8,7 @@ needs: [alarms, more-alarms]
 
 # Alarm: many blocked calls
 
-**It says:** "payouts was blocked 214 times in ten minutes."
+**It says:** "payouts-api was blocked 214 times in five minutes." It rings from thirty on, and each new try of the same call counts.
 
 ## Do this first
 

@@ -20,6 +20,8 @@ export type Page = {
   lookAgain?: string
   /** What has to run before the page is true: names from runs.yaml. What a command on the page tells by itself does not have to stand here (needsOf in runs.ts). */
   needs: string[]
+  /** A page that says itself what runs and what does not, such as "What runs today". A note on top would call the page itself unfinished. */
+  saysItself?: true
   /** The file it was made from. Then nobody changes the page by hand. */
   madeFrom?: { repository: string, file: string }
   /** For a page out of a wiki: whose it is, its file there, and which version of it. */

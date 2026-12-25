@@ -191,9 +191,12 @@ async function pagesFrom(source: Source, others: Page[], files: Set<string>, set
   }
 
   // ---- where each link leads
-  const byAddress = new Map(others.map(page => [addressOf(page.file), page.file])), headings = new Map([...shown.values()].map(({ place, read }) => [place, read.headings]))
+  // The page about all teams is made last, out of these notes. A wiki may lead there as well.
+  const fixed = new Set([...others.map(({ file }) => file), 'teams/index.md'])
+  const byAddress = new Map([...fixed].map(file => [addressOf(file), file])), headings = new Map([...shown.values()].map(({ place, read }) => [place, read.headings]))
   const partOf = (place: string, part: string): string | undefined => {
-    if (!headings.has(place)) headings.set(place, reading(new Map([[place, others.find(page => page.file === place)!.body]])).get(place)!.headings)
+    const other = headings.has(place) ? undefined : others.find(page => page.file === place)
+    if (!headings.has(place)) headings.set(place, other ? reading(new Map([[place, other.body]])).get(place)!.headings : [])
     // GitHub names a second heading with the same words with -1, and our reader with _1.
     const seen = new Map<string, number>()
     for (const { id, says } of headings.get(place)!) {
@@ -243,7 +246,7 @@ async function pagesFrom(source: Source, others: Page[], files: Set<string>, set
   // ---- once more, as it will be built: every link that is left has to lead somewhere
   const last = reading(ready), out = new Map<string, Buffer>(), lostOnes: string[] = []
   for (const [place, { wrong, made }] of last) {
-    const lost = made.find(([, to]) => !/^(https?:|mailto:|#)/i.test(to) && !shown.has(join2(place, to)) && !pictures.has(join2(place, to)) && !files.has(join2(place, to)) && !others.some(page => page.file === join2(place, to)))
+    const lost = made.find(([, to]) => !/^(https?:|mailto:|#)/i.test(to) && !shown.has(join2(place, to)) && !pictures.has(join2(place, to)) && !files.has(join2(place, to)) && !fixed.has(join2(place, to)))
     if (!wrong.length && !lost) continue
     lostOnes.push(`${place} ${shown.get(place)!.version.commit}`)
     ready.delete(place)
