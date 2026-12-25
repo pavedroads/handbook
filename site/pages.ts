@@ -9,7 +9,8 @@ export type Kind = keyof typeof kinds
 export type Page = {
   /** Where it stands below docs/, such as do/go-back-a-version.md. */
   file: string
-  kind: Kind
+  /** One of the four kinds, or a page out of the wiki of a team. */
+  kind: Kind | 'team'
   title: string
   body: string
   /** One sentence for search machines and for lists of pages. */
@@ -21,6 +22,8 @@ export type Page = {
   needs: string[]
   /** The file it was made from. Then nobody changes the page by hand. */
   madeFrom?: { repository: string, file: string }
+  /** For a page out of a wiki: whose it is, its file there, and which version of it. */
+  wiki?: { team: string, title: string, file: string, commit: string, at: string }
 }
 
 const known = ['kind', 'says', 'owner', 'look-again', 'needs']

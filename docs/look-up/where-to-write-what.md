@@ -13,7 +13,7 @@ needs: []
 | how this app works, and what to do at three in the morning | `README.md` and `docs/` beside the code |
 | what this app has to do | `openspec/` beside the code |
 | why you made this change | the pull request |
-| how your team works, what it decided, the words it uses | the wiki of your team |
+| how your team works, what it decided, the words it uses | [the wiki of your team](https://pavedroads.github.io/handbook/teams/) |
 | what your team does next | the board of your team |
 | what every team follows | this handbook |
 | what two repositories agreed on | [specs](https://github.com/pavedroads/specs) |

@@ -12,8 +12,8 @@ test('every address that another repository of ours names has a page', async () 
   const { pages, files } = await made(new Map())
   const there = new Set([...[...readPages('docs'), ...pages].map(page => addressOf(page.file)), ...[...files.keys()].map(file => `/${file}`)].map(address => address.replace(/\/$/, '')))
   const list = parse((await onMain('org'))['repositories.yaml']!) as Record<string, { visibility?: string, retired?: string }>
-  // A practice app is there to try things out, so a wrong address in one is nobody's mistake.
-  const open = Object.entries(list).filter(([name, { visibility, retired }]) => name !== 'handbook' && !name.startsWith('practice-') && visibility !== 'private' && !retired).map(([name]) => name)
+  // A practice app is there to try things out, so a wrong address in one is nobody's mistake. And a team changes its wiki without us: a link there that leads nowhere is named in the run of the site.
+  const open = Object.entries(list).filter(([name, { visibility, retired }]) => name !== 'handbook' && !/^(practice|team)-/.test(name) && visibility !== 'private' && !retired).map(([name]) => name)
   const found = (await Promise.all(open.map(async name => Object.entries(await onMain(name).catch(notYet)).filter(([file]) => !/(^|\/)tests?\//.test(file)).flatMap(([file, text]) => [...text.matchAll(named)].map(([, address]) => ({ address: address!, by: `${name}/${file}` })))))).flat()
   assert.ok(found.length > 20, 'the pattern still finds what others write')
   const lost = Map.groupBy(found.filter(({ address }) => !there.has(address)), ({ address }) => address)

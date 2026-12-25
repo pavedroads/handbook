@@ -7,13 +7,15 @@ import { fileURLToPath } from 'node:url'
 import { stringify } from 'yaml'
 import { withFacts } from './lists.ts'
 import { made } from './made.ts'
-import { nav, toToml } from './nav.ts'
+import { nav, toToml, type Entry } from './nav.ts'
 import { addressOf, kinds, readPages, type Page } from './pages.ts'
 import { missing, readRuns, type Thing } from './runs.ts'
 import { slideFiles } from './slides.ts'
+import { wikiPages, type Note, type Source } from './wikis.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const out = join(root, '.made')
+/** MADE leads a test to a folder of its own. */
+export const out = process.env.MADE || join(root, '.made')
 const github = 'https://github.com/pavedroads'
 
 /** The address comes from GitHub when it publishes, so nothing changes here on the day the site gets a name of its own. */
@@ -21,6 +23,7 @@ const siteUrl = (process.env.SITE_URL || 'https://pavedroads.github.io/handbook'
 const version = (process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' })).trim().slice(0, 7)
 
 export function onTop(page: Page): Record<string, string> {
+  if (page.wiki || page.kind === 'team') return onTopOfWiki(page, page.wiki!)
   const report = new URLSearchParams({ template: 'wrong.yml', where: `${page.title}, ${addressOf(page.file)}`, version })
   const { repository, file } = page.madeFrom ?? { repository: 'handbook', file: `docs/${page.file}` }
   return {
@@ -34,6 +37,17 @@ export function onTop(page: Page): Record<string, string> {
     facts: page.madeFrom
       ? `Made from ${file} in ${repository} each time the site is built. Version ${version}.`
       : `${page.owner![0]!.toUpperCase()}${page.owner!.slice(1)} answers for this page, and looks at it again on ${page.lookAgain}. Version ${version}.`
+  }
+}
+
+/** A page of a wiki says whose it is, and everything on it leads to that team: the pen, and "This did not work". */
+function onTopOfWiki({ file: place, title, says }: Page, { team, title: name, file, commit, at }: NonNullable<Page['wiki']>): Record<string, string> {
+  const wiki = `${github}/team-${team}`, report = new URLSearchParams({ template: 'wrong.yml', where: `${title}, ${addressOf(place)}`, version: commit.slice(0, 7) })
+  return {
+    title, description: says, kind: 'team', kind_says: `Wiki of ${name}`,
+    edit: `${wiki}/edit/main/${file.split('/').map(encodeURIComponent).join('/')}`, edit_says: `Change this page in the wiki of ${name}`,
+    report: `${wiki}/issues/new?${report}`,
+    facts: `${name} writes this page, and nobody else has to read it first.${at && ` Last changed on ${at}.`} Version ${commit.slice(0, 7)}.`
   }
 }
 
@@ -76,22 +90,29 @@ function write(file: string, text: string | Buffer) {
   writeFileSync(join(out, file), text)
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+/** Puts everything into .made/. `bad` and `from` are for the case that a wiki stops the site: site/build.ts then makes it again without what was wrong. */
+export async function make(bad?: Set<string>, from: Source = 'git'): Promise<{ notes: Note[], wikis: Page[] }> {
   rmSync(out, { recursive: true, force: true })
   cpSync(join(root, 'docs'), join(out, 'docs'), { recursive: true, filter: from => !from.endsWith('.md') && !from.endsWith('nav.yaml') })
   cpSync(join(root, 'parts'), join(out, 'parts'), { recursive: true })
+  const settings = (list: Entry[]) => write('zensical.toml', readFileSync(join(root, 'zensical.toml'), 'utf8')
+    .replace(/^site_url = .*$/m, () => `site_url = ${JSON.stringify(siteUrl)}`)
+    .replace(/^nav = \[\]$/m, () => `nav = ${toToml(list)}`))
+  settings([])
 
   const things = readRuns(join(root, 'runs.yaml'))
-  const { pages: fromContracts, files } = await made(things)
+  const { pages: fromContracts, files } = await made(things), ours = new Map<string, string | Buffer>([...files, ...await slideFiles()])
   const pages = [...await Promise.all(readPages(join(root, 'docs')).map(withFacts)), ...fromContracts]
   const twice = pages.map(page => page.file).filter((file, i, all) => all.indexOf(file) !== i)
   if (twice.length) throw new Error(`${twice.join(', ')} is written by hand and made from a contract. Take one away.`)
-  for (const page of pages) write(`docs/${page.file}`, `---\n${stringify(onTop(page))}---\n\n${withDrawings(withoutComments(withOurLinks(page, pages, withNote(page, things))))}`)
-  for (const [file, text] of [...files, ...await slideFiles()]) write(`docs/${file}`, text)
+  const guests = await wikiPages(pages, new Set(ours.keys()), join(out, 'zensical.toml'), siteUrl, bad, from), all = [...pages, ...guests.pages]
+  for (const page of pages) write(`docs/${page.file}`, `---\n${stringify(onTop(page))}---\n\n${withDrawings(withoutComments(withOurLinks(page, all, withNote(page, things))))}`)
+  for (const page of guests.pages) write(`docs/${page.file}`, `---\n${stringify(onTop(page))}---\n\n${page.body}`)
+  for (const [file, inside] of [...ours, ...guests.files]) write(`docs/${file}`, inside)
 
-  const settings = readFileSync(join(root, 'zensical.toml'), 'utf8')
-    .replace(/^site_url = .*$/m, `site_url = ${JSON.stringify(siteUrl)}`)
-    .replace(/^nav = \[\]$/m, `nav = ${toToml(nav(readFileSync(join(root, 'docs/nav.yaml'), 'utf8'), pages))}`)
-  write('zensical.toml', settings)
-  console.log(`${pages.length} pages, ${fromContracts.length} of them made from contracts, for ${siteUrl}`)
+  settings([...nav(readFileSync(join(root, 'docs/nav.yaml'), 'utf8'), pages), ...guests.nav])
+  console.log(`${all.length} pages, ${fromContracts.length} of them made from contracts and ${guests.pages.length} from the wikis, for ${siteUrl}`)
+  return { notes: guests.notes, wikis: guests.pages.filter(page => page.wiki) }
 }
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await make()

@@ -12,7 +12,7 @@
     "tools": "python3 -m venv .venv && .venv/bin/pip install --quiet --disable-pip-version-check --require-hashes --no-deps --only-binary :all: -r requirements.txt",
     "drawings": "node drawings/write.ts",
     "make": "node site/make.ts",
-    "build": "node site/make.ts && .venv/bin/zensical build --clean --strict --config-file .made/zensical.toml",
+    "build": "node site/build.ts",
     "serve": "node site/serve.ts",
     "test": "node --test 'test/*.test.ts'",
     "look": "npm run build && node --test --test-reporter=spec 'test/browser/*.test.ts'",

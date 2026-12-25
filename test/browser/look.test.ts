@@ -120,12 +120,13 @@ describe('With the keyboard only', () => {
     // The search needs a moment until it has read its list. Before that the key does nothing.
     const open = () => page.evaluate(() => document.activeElement?.shadowRoot?.activeElement?.tagName === 'INPUT')
     for (let tries = 0; tries < 20 && !await open(); tries++) { await page.keyboard.press('Control+k'); await page.waitForTimeout(200) }
-    await page.keyboard.type('payout file', { delay: 20 })
+    // Words of a page of ours. The wikis are in the same list, and their teams change them whenever they like.
+    await page.keyboard.type('job that failed or was missed', { delay: 20 })
     const found = page.locator('a[href*="?h="]')
     await found.filter({ hasText: 'A job that failed or was missed' }).waitFor()
     await page.keyboard.press('ArrowDown')
     await Promise.all([page.waitForURL(address => address.href !== at), page.keyboard.press('Enter')])
-    await page.locator('main', { hasText: /payout/i }).waitFor()
+    await page.locator('main', { hasText: /job/i }).waitFor()
     await end()
   })
   test('dark and light can be chosen', async () => {

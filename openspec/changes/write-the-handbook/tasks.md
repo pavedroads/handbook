@@ -2,21 +2,21 @@
 
 ## 1. Try what nobody has tried
 
-- [ ] 1.1 Build a site with Zensical from this repository and two wikis. See that one search finds pages of all three, and that the button on a page opens its file in the right repository. Open: the wikis were empty while the site was built, so they come later. The button on a page does open its file in the right repository.
-- [ ] 1.2 Collect 100 pages that hide HTML, or a link that starts something. The test passes when our reader finds every one, and lets 100 harmless pages through. Open: nobody has collected them yet. It is needed before the first wiki is read.
-- [ ] 1.3 Let a wiki ask Pave for a build. Compare the time until the page is there with the 10 minutes that we promise. Open: no wiki is read yet.
+- [x] 1.1 Build a site with Zensical from this repository and two wikis. See that one search finds pages of all three, and that the button on a page opens its file in the right repository. Seen 2026-12-25: the site is built from this repository and all five wikis. A search for "payout file" shows the page of Settlement and one of ours in one list (`test/browser/wikis.test.ts`), and the pen on a page of a wiki opens its file in the repository of that team.
+- [x] 1.2 Collect 100 pages that hide HTML, or a link that starts something. The test passes when our reader finds every one, and lets 100 harmless pages through. Seen 2026-12-25: 112 of 112 nasty pages are refused, and 165 harmless ones pass, among them 45 that only look like trouble (`test/guests.test.ts`). A real browser opened, touched and searched all of them, and nothing ran.
+- [ ] 1.3 Let a wiki ask Pave for a build. Compare the time until the page is there with the 10 minutes that we promise. Open: the site takes the wikis once an hour. Pave takes the request of a wiki already, and does not start the build here yet.
 - [ ] 1.4 Run all commands of one page by themselves, with a practice app. Break one step, and see that the run names it. Open: the commands of every page run by themselves against the stand-in of `specs`, and a broken one is named with its page and its line. A real practice app waits for Pave on the clusters.
 
 ## 2. One site
 
-- [ ] 2.1 Read the wikis in a job without rights, and publish in another. Test that the first one can neither publish nor read a secret. Open: the site is built without rights and published by another job, and the first one can do neither. The wikis are missing.
-- [ ] 2.2 Put a script, a form, an SVG picture and a setting into a wiki. See that none of them reaches the site, and that none ran during the build. Open: no wiki is read yet.
-- [ ] 2.3 Break one page. See that its last good version stays, that all others go on, and that the team has a card. Open: a broken page stops the whole build, and the last good site stays. Leaving out only that page, and the card, are missing.
-- [ ] 2.4 Switch Pave off for an hour, and change three wikis. See that the site answers all the time, and that all three changes are there an hour after Pave is back. Open: no wiki is read yet.
+- [x] 2.1 Read the wikis in a job without rights, and publish in another. Test that the first one can neither publish nor read a secret. Seen 2026-12-25: `site.yml` reads the wikis in a job that may only read and gets no secret, and another job publishes (`test/wikis.test.ts`).
+- [x] 2.2 Put a script, a form, an SVG picture and a setting into a wiki. See that none of them reaches the site, and that none ran during the build. Seen 2026-12-25: a whole site was built with a wiki full of them. No script, form, SVG picture or setting was in it, and the program for our build never ran (`test/wikis.test.ts`, "Somebody has Ben's account").
+- [ ] 2.3 Break one page. See that its last good version stays, that all others go on, and that the team has a card. Open: the last good version stays, all other pages go on, and the run and the page about the teams name the line (`test/wikis.test.ts`). The card for the team is missing.
+- [ ] 2.4 Switch Pave off for an hour, and change three wikis. See that the site answers all the time, and that all three changes are there an hour after Pave is back. Open: while GitHub does not give us a wiki, its pages stay (`test/wikis.test.ts`). An hour without Pave has not been tried.
 - [x] 2.5 Publish `/schemas/` and `/evidence/`. Each night a test asks for every address and compares the answer with the file in `specs`. Seen on 25 December: `node site/live.ts` asked the public site for 295 addresses, and each file was the one of `specs`. It runs after each publishing and each night.
 - [x] 2.6 Publish the slides under `/slides/`, as one file and as a page with their words. Put an invented address into the properties of a test file, and see that it is refused. Seen on 25 December: `/slides/` shows all 64 with their words. A PDF with an invented address in its properties was refused, and so were a name, a folder and a place in seven other files.
 - [ ] 2.7 By hand, by an owner, once: prove `pavedroads.dev` to GitHub, write into its records who may issue certificates and that it sends no mail, and only then point it there. See that GitHub calls it proven, and that `www` leads to the site. Until then the site stands at the address that GitHub gives us. Open: it waits for the owner.
-- [ ] 2.8 Close a practice team. See that its pages stay, and that each one names the team to ask now. Open: no practice team has been closed yet.
+- [ ] 2.8 Close a practice team. See that its pages stay, and that each one names the team to ask now. Open: each page of a team that has ended says so and leads to the list of who answers now (`test/wikis.test.ts`). No practice team has been closed yet.
 
 ## 3. Pages made from the contracts
 

@@ -41,7 +41,7 @@ laptop:
 boards:
   what: A board and a wiki for each team
   runs: 2026-12-25
-  seen: Five boards and five wikis are open to everybody. New issues do not come onto a board by themselves yet
+  seen: Five boards are open to everybody. The five wikis are pages of this site, below "Teams". New issues do not come onto a board by themselves yet
 install:
   what: A version of `pave` that you can download
   runs: no

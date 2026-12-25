@@ -66,6 +66,8 @@ pymdownx.highlight.anchor_linenums = false
 pymdownx.inlinehilite = {}
 pymdownx.superfences = {}
 pymdownx.tasklist.custom_checkbox = true
+# Ours, in site/guests.py: how a page of a wiki is read.
+guests = {}
 
 [project.validation]
 invalid_links = true
