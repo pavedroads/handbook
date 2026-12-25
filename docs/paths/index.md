@@ -3,7 +3,7 @@ kind: do
 says: "Three golden paths: what you give, what we promise, and how to undo it."
 owner: platform
 look-again: 2027-06-25
-needs: []
+needs: [custom, night]
 ---
 
 # Golden paths

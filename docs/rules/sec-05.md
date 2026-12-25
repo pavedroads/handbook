@@ -3,7 +3,7 @@ kind: do
 says: Data and secrets of production stay in production. What to do when a file crosses the line.
 owner: security
 look-again: 2027-03-25
-needs: []
+needs: [signatures]
 ---
 
 # SEC-05: production kept apart from the rest

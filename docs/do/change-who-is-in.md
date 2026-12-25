@@ -35,7 +35,7 @@ The same command with `--role approver`. One person from Security agrees. Nobody
 $ pave team move leila-haddad --team settlement
 ```
 
-An approver of each team agrees, and one of the two may be the one who asks. The old rights end first. The request lists the open cards that need a new name.
+An approver of each team agrees, and one of the two may be the one who asks. The old rights end first.
 
 ## Somebody is away
 

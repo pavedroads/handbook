@@ -3,7 +3,7 @@ kind: understand
 says: Three clusters, and one machine that says yes. What each one does, and why they are apart.
 owner: platform
 look-again: 2027-03-25
-needs: []
+needs: [signatures]
 ---
 
 # How it is built

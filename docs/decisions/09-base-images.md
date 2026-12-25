@@ -3,7 +3,7 @@ kind: understand
 says: "Distroless images for Java and Node, copied and signed again by us."
 owner: security
 look-again: 2027-06-24
-needs: []
+needs: [custom]
 ---
 
 # Base images without a shell
