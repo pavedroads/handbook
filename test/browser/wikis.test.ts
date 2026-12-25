@@ -59,6 +59,9 @@ test("no page runs anything, whatever the mouse and the keys do", { timeout: 120
         return [...found, ...[...main.querySelectorAll('script,iframe,form,object,embed,style,link,base,svg script,meta')].map(({ outerHTML }) => outerHTML.slice(0, 200))]
       })
       // The look of the site writes a title into the page when the mouse rests on it. So here the mouse is a real one.
+      // The same happens with a name in a menu that is too long for its place.
+      const long = await page.evaluate(() => { let count = 0; for (const one of document.querySelectorAll<HTMLElement>('.md-ellipsis')) if (one.offsetWidth < one.scrollWidth) one.dataset.long = String(count++); return count })
+      for (let i = 0; i < long; i++) { await page.locator(`[data-long="${i}"]`).hover({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(400) }
       for (const titled of await page.locator('article :is(a, img)[title]:not(.headerlink)').all()) { await titled.hover({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(400) }
       wrong.push(...[...odd, ...heard.splice(0)].map(one => `/${path}: ${one}`))
     }

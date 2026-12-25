@@ -32,6 +32,7 @@ export const nasty: string[] = [
 ]
 
 export const tricky: string[] = [
+  `# A\n\n## \`<img/src="x"onerror="${A}"/${'a'.repeat(80)}>\`\n\nWords`, `# A\n\n## \\<img/src="x"onerror="${A}"/${'b'.repeat(80)}>\n\nWords`, `# <img/src="x"onerror="${A}"/${'c'.repeat(80)}\n\nWords`,
   `<img\nsrc=x\nonerror=${A}\n>`, `<img src=x onerror=${A} `, `<script`, `<script\n\n>${A}`,
   `[x](https://a.example){ onclick=${A} }`, `# Heading { onclick="${A}" }`, `A paragraph\n{: onclick="${A}" style="position: fixed" }`, `![x](a.png){ onerror=${A} }`, `\`x\`{ .md-overlay onclick=${A} }`,
   `[x](https://a.example "\\" onmouseover=${A} \\"")`, `[x](https://a.example '" onmouseover=${A} x="')`, `![" onerror=${A} x="](a.png)`, `[x](https://a.example/"onmouseover="${A})`,
