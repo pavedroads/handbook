@@ -8,7 +8,7 @@ needs: [blocks, alarms, more-alarms]
 
 # Alarm: a blocked image still runs
 
-**It says:** only where to look, because strangers read our issues too. Behind our sign-in it names the program, the cluster and the blocked image.
+**It says:** only where to look, because strangers read our issues too. Behind our sign-in, on [the first page of the approval machine](http://approve.pavedroads.localhost:7080), Security reads the program, the cluster and the blocked image.
 
 **It means:** Security blocked this image. It starts nowhere any more. But what ran already goes on, because a block stops nothing by itself.
 

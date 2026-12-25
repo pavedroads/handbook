@@ -10,7 +10,7 @@ needs: [alarms]
 
 **It says:** "merchant-app does not open from outside since 02:36."
 
-We open the page from outside every minute, as a visitor would.
+We open the page from outside every minute, as a visitor would. The page of a new app calls somebody only when it has never opened for half an hour.
 
 ## Do this first
 
