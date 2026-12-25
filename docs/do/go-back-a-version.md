@@ -44,6 +44,10 @@ Software goes back in minutes. Money does not. It is put right with a new entry.
 - **The version is blocked:** Security stopped that image. Take the one before it, or mend forward.
 - **Pave does not answer:** [go back by hand](go-back-by-hand.md).
 
+## You want the same version live again
+
+Nothing was wrong with it after all? A number is used only once, so Pave does not give the same version to your customers a second time. Merge the next change, also a small one. Its build stands on top of the version that went back, and gets a new number. Building `main` again does not help: it makes no new version.
+
 ## The next morning
 
 The team reads the run record. It has every step, so nobody has to ask you what happened. The number of the bad version is not used again.
