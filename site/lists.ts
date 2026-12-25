@@ -1,5 +1,6 @@
 // Pages made from the lists of other repositories: every command, exit codes, addresses, repositories, base images.
 import { words } from '@pavedroads/specs'
+import { appOf, appRepository } from '@pavedroads/specs/words'
 import { parse } from 'yaml'
 import { folderOf, onMain, type Files } from './on-main.ts'
 import { addressOf, type Page } from './pages.ts'
@@ -105,18 +106,44 @@ const inside: Record<string, [group: 'use' | 'make', what: string]> = {
   'porthos-results': ['make', 'what Porthos finds. The only private one, because an open list of flaws helps the wrong people first']
 }
 
+export const notDescribed = 'nobody has described it here yet'
+
+/** How a repository is called stands here and nowhere else. Every other page leads here. */
+const called = [
+  '## How they are called', '', 'The first word of a name says what you are looking at:', '',
+  ...table(['Name', 'What it is', 'For example'], [
+    [code(appRepository('<type>', '<app>')), 'the code of one app', code(appRepository('api', 'payments'))],
+    [code('team-<team>'), 'the wiki of one team', code('team-checkout')],
+    ['any other', 'a part of the platform itself', code('pave')]
+  ]),
+  'So all apps stand together in a list, and you know what each one is before you open it.', '',
+  '- **The app keeps its short name.** You type `payments`, and it stands like that in `app.yaml`, in addresses and in run records. The long name is only for what lies on GitHub: links, the folder of a clone, and the images of a build.',
+  '- **The [type](types.md) is the one that the app was made with.** It stays, also when the app gets other parts later, such as a page beside its api. A name that changes would break links.',
+  '- **Old links still work.** The first apps had a repository with their short name, and GitHub leads on from it. That lasts only while nobody takes the old name. So the list keeps it, as `was`, and nobody gets it again. An image from that time has the old name in its signature, and it still counts. [What else goes on, and what does not](https://github.com/pavedroads/org/blob/main/docs/a-repository-gets-a-new-name.md).', ''
+]
+
+type Repository = { name: string, team: string, was?: string, visibility?: string, retired?: string }
+
 async function repositories(): Promise<Page> {
-  const list = parse((await onMain('org'))['repositories.yaml']!) as Record<string, string | { team: string, visibility?: string, retired?: string }>
-  const all = Object.entries(list).map(([name, value]) => ({ name, ...(typeof value === 'string' ? { team: value } : value) }) as { name: string, team: string, visibility?: string, retired?: string })
-  const wikis = all.filter(({ name }) => name.startsWith('team-')), ours = all.filter(({ name }) => name in inside), apps = all.filter(one => !wikis.includes(one) && !ours.includes(one))
-  const link = ({ name, visibility }: typeof all[number]) => visibility === 'private' ? `${name} (private)` : `[${name}](https://github.com/pavedroads/${name})`
+  return repositoryPage((await onMain('org'))['repositories.yaml']!)
+}
+
+/** `text` is the list as it stands in org. */
+export function repositoryPage(text: string): Page {
+  const list = parse(text) as Record<string, string | Omit<Repository, 'name'>>
+  const all: Repository[] = Object.entries(list).map(([name, value]) => ({ name, ...(typeof value === 'string' ? { team: value } : value) }))
+  const wikis = all.filter(({ name }) => name.startsWith('team-')), apps = all.filter(({ name }) => appOf(name)), ours = all.filter(one => !wikis.includes(one) && !apps.includes(one))
+  const link = ({ name, visibility }: Repository) => visibility === 'private' ? `${name} (private)` : `[${name}](https://github.com/pavedroads/${name})`
   const team = (name: string) => `${name[0]!.toUpperCase()}${name.slice(1)}`
-  const group = (which: 'use' | 'make') => table(['Repository', 'What is in it', 'Team'], ours.filter(({ name }) => inside[name]![0] === which).map(one => [link(one), inside[one.name]![1], team(one.team)]))
+  // A new one without words here still gets its row, because a list of somebody else never stops the site. A test asks for the words.
+  const about = (name: string) => inside[name] ?? ['make', notDescribed] as const
+  const group = (which: 'use' | 'make') => table(['Repository', 'What is in it', 'Team'], ours.filter(({ name }) => about(name)[0] === which).map(one => [link(one), about(one.name)[1], team(one.team)]))
   return {
-    file: 'look-up/repositories.md', kind: 'look-up', title: 'Repositories', says: 'Which repository holds what, and which team answers for it.', needs: [], madeFrom: { repository: 'org', file: 'repositories.yaml' },
-    body: ['# Repositories', '', 'Each repository belongs to one team, and only that team may write in it. The list stands in [org](https://github.com/pavedroads/org), and a program compares GitHub with it every hour.', '',
+    file: 'look-up/repositories.md', kind: 'look-up', title: 'Repositories', says: 'Which repository holds what, how it is called, and which team answers for it.', needs: [], madeFrom: { repository: 'org', file: 'repositories.yaml' },
+    body: ['# Repositories', '', 'Each repository belongs to one team, and only that team may write in it. The list stands in [org](https://github.com/pavedroads/org/blob/main/repositories.yaml), and a program compares GitHub with it every hour.', '',
+      ...called,
       '## You will need these', '', ...group('use'), '## They make the platform', '', ...group('make'),
-      ...(apps.length ? ['## Apps', '', ...table(['Repository', 'Team'], apps.map(one => [one.retired ? `${one.name}, ended ${one.retired}` : link(one), team(one.team)]))] : ['## Apps', '', 'None yet. Pave makes a repository for each app.', '']),
+      ...(apps.length ? ['## Apps', '', ...table(['App', 'Repository', 'Team'], apps.map(one => [`${code(appOf(one.name)!)}${one.retired ? `, ended ${one.retired}` : ''}`, link(one), team(one.team)]))] : ['## Apps', '', 'None yet. Pave makes a repository for each app.', '']),
       '## Wikis', '', ...table(['Repository', 'Team'], wikis.map(one => [link(one), team(one.team)]))].join('\n')
   }
 }
@@ -154,7 +181,7 @@ async function types(): Promise<Page> {
   const rows = (words: typeof runs) => Object.entries(words).map(([type, [first, second]]) => [code(type), first, second])
   return {
     file: 'look-up/types.md', kind: 'look-up', title: 'Types', says: 'Five types for a part that runs, and three for what it keeps.', needs: ['create', 'custom'], madeFrom: { repository: 'golden-paths', file: 'versions.yaml' },
-    body: ['# Types', '', 'A type says what a part of your app is, and the platform then knows how to run it. A type is for good. To change it, add a new part and take the old one out.', '',
+    body: ['# Types', '', 'A type says what a part of your app is, and the platform then knows how to run it. A type is for good. To change it, add a new part and take the old one out. The one that you make an app with also stands in [the name of its repository](repositories.md#how-they-are-called).', '',
       '## Parts that run', '', 'Ask: who starts the work?', '', ...table(['Type', 'Who starts the work', 'It gets'], rows(runs)),
       '## What it keeps', '', ...table(['Type', 'For', 'Good to know'], rows(keeps)),
       '## Sizes', '', 'You choose a word and never a number. A part may take more computing time than this while nobody else needs it, but never more memory.', '',

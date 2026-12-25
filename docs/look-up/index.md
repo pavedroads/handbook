@@ -17,7 +17,7 @@ needs: []
 - [Addresses](https://pavedroads.github.io/handbook/look-up/addresses/)
 - [Our words](words.md): one word for one thing
 - [Where to write what](where-to-write-what.md)
-- [Repositories](https://pavedroads.github.io/handbook/look-up/repositories/): which one holds what
+- [Repositories](https://pavedroads.github.io/handbook/look-up/repositories/): which one holds what, and how they are called
 - [Images](https://pavedroads.github.io/handbook/look-up/images/): what an app may stand on
 - [Contracts](https://pavedroads.github.io/handbook/schemas/): every key of every file, such as [app.yaml](https://pavedroads.github.io/handbook/schemas/app-file/v1/)
 - [The ten rules](../rules/index.md)

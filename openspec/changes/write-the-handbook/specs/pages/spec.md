@@ -39,6 +39,12 @@ Pages about commands, keys, exit codes, the API, rules, types and paths SHALL be
 - **WHEN** Tom wants to add an exit code to the page of exit codes
 - **THEN** the check refuses, and names the file in `specs`
 
+#### Scenario: Owen looks for the code of payments
+
+- **WHEN** Owen wants to clone payments on the first day
+- **THEN** one page names its repository, `app-api-payments`, and says what the name is made of
+- **AND** every other page leads there, and none explains it again
+
 ### Requirement: Every example is run
 
 Each command and each file that a page shows SHALL be tried every night against what teams use now. One that no longer works SHALL be a card for Platform in the morning, with its page and line.

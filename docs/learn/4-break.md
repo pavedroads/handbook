@@ -28,7 +28,7 @@ In `app.yaml`, write `{type: api, calls: [ledger]}` in place of `{type: api}`. T
 <!-- try: pave app check answers, with {type: api, calls: [ledger]} in place of {type: api} -->
 ```text
 app.yaml line 9: ledger is not open to practice-owen.
-Ask settlement to add 'practice-owen: [...]' under openTo in ledger/app.yaml.
+Ask settlement to add 'practice-owen: [...]' under openTo in app-api-ledger/app.yaml.
 ```
 
 It says no, and whom you would have to ask. Nothing was sent anywhere. Take the call out again.

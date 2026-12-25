@@ -19,7 +19,9 @@ In all commands of this morning put your own first name in place of `owen`.
 $ pave app create practice-owen --type api --plan
 ```
 
-`--plan` shows everything and makes nothing. You see a repository, an owner, a pipeline, three environments and what it costs a month. Every command that changes something knows `--plan`. Use it whenever you are not sure.
+`--plan` shows everything and makes nothing. You see a repository, an owner, the first code, an address, and what it costs a month. Every command that changes something knows `--plan`. Use it whenever you are not sure.
+
+The repository is called `app-api-practice-owen`, and your app stays `practice-owen` in every command. [Why the two differ](https://pavedroads.github.io/handbook/look-up/repositories/#how-they-are-called).
 
 ## Now make it
 

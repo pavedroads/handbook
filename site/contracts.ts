@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { kindOfPlace, readCompany, words } from '@pavedroads/specs'
+import { appOf } from '@pavedroads/specs/words'
 import { parse } from 'yaml'
 import type { Page } from './pages.ts'
 
@@ -142,10 +143,17 @@ function examples(contract: string): [string, string][] {
   return [...found.values()]
 }
 
+/** The app.yaml of an app in the example company. Its folder has the name of the repository. */
+export function fileOfApp(app: string): [file: string, text: string] {
+  const found = Object.entries(readCompany(join(specs, 'company'))).find(([file]) => file.endsWith('/app.yaml') && appOf(file.split('/')[0]!) === app)
+  if (!found) throw new Error(`The example company in specs has no app called ${app}`)
+  return found
+}
+
 /** For an example of app.yaml we take refunds, because all pages speak of it. */
 function best(contract: string): [string, string][] {
   if (contract !== 'app-file') return examples(contract)
-  return [['refunds/app.yaml', readFileSync(join(specs, 'company/refunds/app.yaml'), 'utf8')]]
+  return [fileOfApp('refunds')]
 }
 
 // Examples and mistakes stay out of the search. Whoever looks for "payout file" wants the page that helps, not the tenth example that names it.

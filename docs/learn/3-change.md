@@ -12,11 +12,11 @@ Now you do what you will do every day: change something, and see it run.
 
 ## Get the code
 
-Pave has already copied the repository into a folder with the name of the app.
+Pave has already copied the repository into a folder of the same name.
 
 <!-- try: run in the app -->
 ```console
-$ cd practice-owen
+$ cd app-api-practice-owen
 $ git switch -c say-hello
 ```
 

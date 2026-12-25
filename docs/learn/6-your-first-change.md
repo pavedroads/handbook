@@ -19,7 +19,7 @@ $ pave team open checkout
 
 Read it twice, and say in one sentence what will be different for whom. If you can't, ask your guide. That sentence becomes the first line of your pull request.
 
-Clone the repository of the app and run `pave doctor` in it. Then start the app on your laptop:
+Clone the repository of the app and run `pave doctor` in it. The one of `payments` is called `app-api-payments`, and the others stand in [the list](https://pavedroads.github.io/handbook/look-up/repositories/#apps). Then start the app on your laptop:
 
 <!-- try: read, because it needs Docker and the code of an app -->
 ```console
