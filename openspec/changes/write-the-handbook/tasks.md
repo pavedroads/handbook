@@ -38,7 +38,7 @@
 
 - [ ] 5.1 Write the page for leads, the first week of a new lead, and how somebody learns to read the changes of others. Follow the first one for an invented person, and see that every right works on the first morning, their yes included. Open: the pages are there. Following one for an invented person waits for `org` and Pave.
 - [ ] 5.2 Write the tutorial, and let the night run of `golden-paths/paths` play it: each night on the practice app that stays, once a month from the first page to the last. See that each step ends as its page says, and that nothing runs after the last page. Open: the tutorial is there. Each night a test plays its first morning as the pages say, with the code that a new app begins with, and what needs Pave goes to the stand-in. The night run on a real app waits for Pave on the clusters.
-- [ ] 5.3 Put "This did not work" on every page. Test that the issue names the page and its version, and lands in Platform's Inbox. Open: the issue names the page and its version. Nobody has sent one yet, so nobody has seen it land in the Inbox.
+- [x] 5.3 Put "This did not work" on every page. Test that the issue names the page and its version, and lands in Platform's Inbox. Seen on 25 December: issue 32, opened with the link of a page, named the page and its version. It stood in Platform's Inbox after 20 minutes, with the next run of `people.yml`, and nobody moved it.
 
 ## 6. Decisions
 
