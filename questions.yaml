@@ -300,7 +300,7 @@ questions:
     page: understand/when-something-is-down.md
     test: An empty answer from Git stops nothing
     in: pave/cells/test/main.test.ts
-    seen: Somebody set three copies by hand. Within a minute there was one again, as the file says.
+    seen: Somebody set three copies by hand. Within a minute there was one again, as the file says. Later GitHub was out of reach for seven minutes, and everything ran on as it was.
     needs: [clusters]
     passed: 2026-12-25
 

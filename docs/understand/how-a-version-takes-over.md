@@ -35,7 +35,7 @@ After 2 minutes and 34 seconds 3 of its 59 calls had failed, and none of the 456
 ## What it can't notice
 
 - **A wrong amount.** If a payment is booked twice, no call fails. Only a test, a reader or the daily look at the books finds that. This is why somebody still reads each change.
-- **A very quiet app.** Below 50 calls a minute each step takes longer. After a day an approver is asked whether to go on.
+- **A very quiet app.** Each step needs 200 calls to the new version. In the first one it gets only a tenth of them. So below 200 calls a minute that step takes longer, and with 50 a minute it takes about 40 minutes. After a day an approver is asked whether to go on.
 
 ## Two versions at the same time
 

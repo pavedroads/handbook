@@ -27,7 +27,7 @@ The owner of this organisation.
 
 ## Since when
 
-24 December 2026. The address does not lead here yet. Until then the site has the address that GitHub gives us, and each link works at both.
+24 December 2026. The address is ours, but it does not lead here yet: on 25 December 2026 it showed a page of the registrar, whatever stood behind it. Until that changes the site has the address that GitHub gives us.
 
 ## When we look again
 

@@ -21,7 +21,9 @@ Nobody can pay here. There is no card number in any test, and none would be acce
 
 ## One real person
 
-One real person owns this organisation today. The rule that two people stand behind each change can't hold for them, so each of their changes says "no second person". We say that openly, because a rule that looks kept and is not would be worse.
+One real person owns this organisation today. Nearly all of it was put in place in one night, from 24 to 25 December 2026, through one account. So no second real person has read it yet, and you may be the first to find a mistake.
+
+The rule that two people stand behind each change can't hold for them, so each of their changes says "no second person". We say that openly, because a rule that looks kept and is not would be worse.
 
 Between the invented people the rule runs as it would for real, played by programs with keys of their own. Each yes of this kind says "rehearsal", and never counts as a real one.
 
