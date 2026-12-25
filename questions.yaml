@@ -425,7 +425,7 @@ questions:
 
   F9:
     question: Where does a person still have to say yes, and what passes without one?
-    answer: Every change, every right and every release to customers wants a person. The steps to development and staging do not, and neither does the way back to a healthy version.
+    answer: Practice apps aside, a pull request waits for a person, and so does a secret for production. Only five kinds that Pave opens itself pass alone, such as the line for a new app, a release to development or staging, and the way back to a healthy version.
     page: understand/two-people.md
     test: These pass without a yes from anybody, and nothing else does
     in: guardrails/approval/test/judge.test.ts
@@ -473,7 +473,7 @@ questions:
     page: do/set-a-secret.md
     test: Somebody sets a secret with `pave`. The app can use it, and a search through Git and the logs does not find it.
     passed: no
-    built: A made-up value was in the store for staging after 5 seconds, and in the one for production right after a second yes. A search through 124,000 log lines and Pave's database did not find it.
+    built: A made-up value was in the store for staging after 5 seconds, and in the one for production right after a second yes. A search through 126,000 log lines and Pave's database did not find it.
 
   G5:
     question: What keeps one busy team from taking the room of the others?
@@ -576,7 +576,7 @@ questions:
     page: slides/index.md#slide-63
     test: After one quarter each team says whether it would choose the paths again. What was promised then happens.
     passed: no
-    built: The sentence stood on our slides before the first line of code. No product team works here yet, so nobody could choose.
+    built: The sentence stood on our slides before the first repository was made. No product team works here yet, so nobody could choose.
 
   J2:
     question: What do you build yourselves, what do you take from others, and why?
