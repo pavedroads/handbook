@@ -37,7 +37,8 @@ You still have to look inside? Then:
     The words are `state`, `health`, `memory`, `connections`, `files`, `settings` and `lines`. It is no shell, and it changes nothing. A setting that could be a secret reads `(hidden)`.
 
 4. Each word that the tool answers goes into the run record. One that it does not know goes nowhere, so nothing that you type by mistake is kept.
-5. The look ends by itself, also when Pave is down. The word `end` ends it sooner. You closed the window? Ask once more, and you are back in the same look.
+5. While you may look, an issue in the app's repository tells whoever is on call. It names the app and the time, and neither you nor your reason. Some minutes after the look it closes by itself.
+6. The look ends by itself, also when Pave is down. The word `end` ends it sooner. You closed the window? Ask once more, and you are back in the same look.
 
 ## Afterwards
 

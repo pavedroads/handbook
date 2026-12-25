@@ -18,6 +18,8 @@ For one week you are the first who is called, for every app of ours. You don't h
 4. If that does not help, open the runbook of the app: `docs/` in its repository.
 5. When it is calm again, write two sentences into the issue, and go back to bed. The team reads it in the morning.
 
+"Somebody may look into refunds in production" is no alarm. A second person agreed to it, and `pave why` with the number in the issue says who looks, and why. Can nobody tell you what it is for? Then call that person.
+
 ## What you may do alone, for any app
 
 - go back to one of its last two healthy versions
