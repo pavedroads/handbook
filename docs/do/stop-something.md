@@ -1,9 +1,9 @@
 ---
 kind: do
-says: Pause an app or a job, and start it again.
+says: Pause an app, a job or an agent, and start it again.
 owner: platform
 look-again: 2027-06-25
-needs: [stop, messages]
+needs: [stop, agent-switch, messages]
 ---
 
 # Stop something
@@ -19,7 +19,7 @@ You may pause an app of your team, or any app while you are on call. You need no
 
     Without the part behind the slash the whole app stops.
 
-2. The team is told, with your reason. It stays stopped, also when a new version comes.
+2. The team is told on the pull request that brought the version there. Strangers can read that, so your reason stands in the run record only. The app stays stopped, also when a new version comes.
 
 3. Start it again. One person of the team is enough:
 
@@ -36,6 +36,21 @@ $ pave app start payouts/payout-file --reason "The run of last night failed"
 ```
 
 It runs with the same key as the missed one, so nothing is sent twice. An extra run in production takes two people.
+
+## An agent
+
+Everybody of ours may stop one, alone and at once:
+
+<!-- try: run -->
+```console
+$ pave agent pause upkeep --reason "Too many pull requests"
+```
+
+With `all` in place of the name every agent stops. No command at hand? One touch on [the page for a bad hour](http://approve.pavedroads.localhost:7080/hurry) does the same.
+
+The agent takes no other step, and a person of the app's team gets what is there. Apps, releases and Dependabot go on.
+
+To let it go on takes two people, and one of them is from a team that uses it or from Security: `pave agent resume upkeep`.
 
 ## If it does not work
 

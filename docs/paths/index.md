@@ -16,9 +16,11 @@ A golden path is the ready-made, safe way to do something that teams do often. I
 | [Ship a change](ship-a-change.md) | "I changed something. Get it to customers safely" | with customers within an hour of the yes, and back in 5 minutes if it does worse |
 | [Connect a partner](connect-a-partner.md) | "Our app has to call another company" | an answer on the same working day |
 
-The numbers are goals. No program walks the paths at night yet, so their pages can't say how often a promise was kept.
+The numbers are goals. Nothing walks the paths by the clock yet, so no page can say how often a promise was kept. This is what we saw on 25 December 2026:
 
-On 25 December somebody walked them once by hand, as a plan, which changes nothing. "Start an app" went through. The two others stopped at their first command, because they need an app in staging and a partner to practise with.
+- **Start an app:** the first one ran after 7 minutes and 37 seconds. Four more began within the same ten seconds and had to share GitHub's machines: 10 minutes and 43 seconds was the fastest, 17 minutes and 11 seconds the slowest. So we kept the promise once in five times.
+- **Ship a change:** the first versions of three apps went live. All their customers had them 11 minutes after the yes. A change of an app that has customers already has not gone this way yet.
+- **Connect a partner:** four teams asked. The answer has to come from a real person of Security, and they still wait for it.
 
 ## You may leave the path
 

@@ -3,7 +3,7 @@ kind: do
 says: Your team would spend more in a month than its file allows.
 owner: platform
 look-again: 2027-06-25
-needs: [create, retire]
+needs: [create, retire, portal]
 ---
 
 # Over the budget
@@ -14,9 +14,9 @@ needs: [create, retire]
 
 **What to do now**
 
-- See what costs the most: `pave app list` shows the cost of each app.
+- See what costs the most. The page of [your team](http://portal.pavedroads.localhost:7080/teams) in the portal shows what each app costs.
 - End what nobody uses. [Give an app back](../do/give-an-app-back.md) says how.
-- Take a smaller size, or fewer copies, outside production.
+- Take a smaller size, or fewer copies, where the app runs for customers. What it uses in development and staging is in the price already, so less of that saves nothing.
 - Ask for more: one person of the team asks, and an approver of the team or its buddy team agrees. The budget is one line in the team file.
 
 **Nothing was made.**
