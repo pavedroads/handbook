@@ -13,7 +13,7 @@ An exception lets one app wait with one rule, for 30 days at most. It is for the
 1. Look first whether there is a fix. The answer of Pave names it when there is one.
 2. Ask:
 
-    <!-- try: run, and answer --reason "The new library breaks our file" --protects "Nobody can call the job" --until 2027-01-20 -->
+    <!-- try: run, as chloe-dubois, and answer --reason "The new library breaks our file" --protects "Nobody can call the job" --until 2027-01-20 -->
     ```console
     $ pave exception request SEC-04 --app payouts
     ```

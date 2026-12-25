@@ -15,9 +15,9 @@ Your team does not want an app any more. There are two ways: another team takes 
 1. Talk to them first. They get the code, the alarms, the cost and the questions.
 2. Ask:
 
-    <!-- try: run -->
+    <!-- try: run, as ines-carvalho -->
     ```console
-    $ pave app move reports --team checkout
+    $ pave app move merchant-app --team checkout
     ```
 
 3. An approver of each team says yes. One of the two may be the person who asked.
@@ -30,9 +30,9 @@ Nothing stops while this happens, and no customer notices.
 
 1. See who still calls it, and what would be lost:
 
-    <!-- try: run, exit 6 -->
+    <!-- try: run, as marta-nowak, exit 6 -->
     ```console
-    $ pave app retire fees --plan
+    $ pave app retire ledger --plan
     ```
 
 2. Talk to every team on that list. They take the line out of `calls` and put that live. Pave refuses to end an app while [somebody still calls it](../no/still-called.md).

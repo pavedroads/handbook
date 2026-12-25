@@ -39,24 +39,23 @@ An approver of each team agrees, and one of the two may be the one who asks. The
 
 ## Somebody is away
 
-Everybody may mark themselves, alone. Open the file of your team in [org](https://github.com/pavedroads/org/tree/main/teams), and give your own line the first day on which you are back:
+Everybody may say it for themselves, alone. Name the day on which you are back:
 
-<!-- try: lines of team-file -->
-```yaml
-members:
-  yuki-tanaka: {role: approver, away: 2027-01-15}
+<!-- try: run -->
+```console
+$ pave team away --until 2027-01-15
 ```
 
-The access stops and the place stays, until that day.
+The access stops and the place stays, until that day. Back earlier? `pave team away --back`. For somebody else a second person has to agree.
 
 ## Somebody leaves
 
 <!-- try: run -->
 ```console
-$ pave team remove owen-price --leaves
+$ pave team remove owen-price
 ```
 
-Without `--leaves` they only leave this team, and stay with us.
+They leave us for good, and their account goes too. Somebody who only changes team goes with `pave team move`.
 
 Sign-ins end within five minutes, GitHub with the merge. In a hurry Security does it alone, at once.
 

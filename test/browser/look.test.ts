@@ -37,6 +37,8 @@ async function each(list: string[], open: () => ReturnType<typeof tab>, look: (p
   await Promise.all(Array.from({ length: 6 }, async () => {
     const { page, heard, end } = await open()
     for (let path = waiting.shift(); path !== undefined; path = waiting.shift()) {
+      // A file for programs is no page: a browser would store it.
+      if (/\.(json|ya?ml)$/.test(path)) { const { ok, status } = await fetch(at + path); if (!ok) wrong.push(`/${path}: it answers ${status}`); continue }
       const answer = await page.goto(at + path, { waitUntil: 'load' })
       if (answer?.status() !== 200) wrong.push(`/${path}: it answers ${answer?.status()}`)
       wrong.push(...[...await look(page, path), ...heard.splice(0)].map(one => `/${path}: ${one}`))
@@ -64,7 +66,7 @@ describe('Every link opens', () => {
         for (const link of links) if (link.startsWith(at)) found.add(link.slice(at.length).split('#')[0]!)
         return []
       }))
-      next = [...found].filter(path => !seen.has(path) && !path.endsWith('.json'))
+      next = [...found].filter(path => !seen.has(path))
       for (const path of next) seen.add(path)
     }
     none(broken)

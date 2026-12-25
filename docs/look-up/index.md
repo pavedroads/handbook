@@ -10,6 +10,7 @@ needs: []
 
 - [What runs today](what-runs-today.md), and what does not
 - [Every command](commands.md) of `pave`, and its [exit codes](exit-codes.md)
+- [Pave's API](api.md): the same, for a program
 - [Types](types.md): api, web, worker, job, custom, and database, topic, files
 - [Who can do what](who-can-do-what.md)
 - [Addresses](addresses.md)

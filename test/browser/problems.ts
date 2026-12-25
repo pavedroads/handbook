@@ -35,6 +35,12 @@ export function problems(): string[] {
   }
 
   // ---- drawings: words stay in their box, and can be read on it
+  // Another computer may have wider letters than this one. The widest usual ones are those of DejaVu Sans: 26 letters of it are 14.6 wide, or 16.5 in bold.
+  // So we spread our letters until they are as wide.
+  const spread = ({ fontWeight, fontFamily }: CSSStyleDeclaration) => {
+    pen.font = `${fontWeight} 100px ${fontFamily}`
+    return Math.max(0, ((Number(fontWeight) >= 700 ? 16.5 : 14.6) - pen.measureText('abcdefghijklmnopqrstuvwxyz').width / 100) / 26)
+  }
   for (const drawing of document.querySelectorAll('.drawing svg')) {
     const boxes = [...drawing.querySelectorAll('rect')].map(rect => ({ at: rect.getBoundingClientRect(), fill: colour(getComputedStyle(rect).fill) }))
     for (const text of drawing.querySelectorAll<SVGTextElement>('text')) {
@@ -44,8 +50,7 @@ export function problems(): string[] {
         return { own, fits: !nearest || (at.left >= nearest.at.left && at.right <= nearest.at.right && at.top >= nearest.at.top - 1 && at.bottom <= nearest.at.bottom + 1) }
       }
       const { own, fits } = inside()
-      // The letters of another computer are up to a sixth wider than ours. Spreading ours has the same effect.
-      text.style.letterSpacing = '0.09em'
+      text.style.letterSpacing = `${spread(getComputedStyle(text.querySelector('tspan') ?? text))}em`
       if (!fits || !inside().fits) wrong.push(`in the drawing "${text.textContent}" leaves its box${fits ? ' where letters are wider' : ''}`)
       text.style.letterSpacing = ''
       const back = own.reduce((below, { fill }) => over(fill, below), behind(drawing.parentElement))
