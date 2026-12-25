@@ -3,7 +3,7 @@ kind: do
 says: Pave has not worked for some minutes. Apps run, and only changes wait.
 owner: platform
 look-again: 2027-03-25
-needs: [alarms, more-alarms]
+needs: [alarms, more-alarms, by-hand]
 ---
 
 # Alarm: Pave is silent
@@ -14,7 +14,9 @@ needs: [alarms, more-alarms]
 
 1. Take a breath. Every app runs without Pave.
 2. Is a release on its way? The shares of the calls stay where they are. If the new version does worse, [go back by hand](../do/go-back-by-hand.md).
-3. Look at what is silent. Pave tells the last good moment of each part: `http://api.pavedroads.localhost:7080/v1/heartbeat`.
+3. Look at what is silent. Pave tells the last good moment of each part: `http://api.pavedroads.localhost:7080/v1/heartbeat`. Two of the names need a word:
+    - `papers` are the orders that end a sign-in. **Somebody who was put out may still be in, so tell Security at once.**
+    - `outside` is the copy of our run records. They are still written, and the copy waits.
 4. Call Platform, in working hours or at once when somebody waits for a fix.
 
 ## What waits, and what does not
@@ -22,7 +24,7 @@ needs: [alarms, more-alarms]
 | Waits | Goes on |
 |---|---|
 | new apps, releases, yeses that Pave asks for | every app |
-| the hourly checks, which GitHub's own timer starts later | going back and stopping by hand |
+| the hourly checks. GitHub's own timer should start them later, and has not done it once so far | going back and stopping by hand |
 
 ## Afterwards
 

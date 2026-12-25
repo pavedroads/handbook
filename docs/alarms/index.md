@@ -31,6 +31,7 @@ You are on call for the first time? Read [You are on call](../do/be-on-call.md) 
 | [Pave is silent](pave-is-silent.md) | Pave has not worked for some minutes |
 | [Nobody looks from outside](nobody-looks.md) | the machine that sends all alarms has given no sign for half an hour |
 | [A timed run is missing](timed-run-missing.md) | something that starts by the clock did not end well, or did not start |
+| [The copies of a database stopped](copies-stopped.md) | a change has waited in a database for 15 minutes, or there is no whole copy of the last 26 hours |
 
 ## Somebody may be where they should not be
 

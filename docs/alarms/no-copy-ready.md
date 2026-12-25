@@ -23,7 +23,7 @@ Customers get an error now.
     $ pave app logs refunds --env production
     ```
 
-3. "refused by the last check" in the status: the image has no permit, or it was blocked. Security is called already. Go back to a version that is not blocked.
+3. "refused by the last check" in the status: the image has no permit, or Security blocked it. Go back to a version that is not blocked, and tell Security. A refusal alone calls nobody.
 
 ## If other apps have the same alarm
 
