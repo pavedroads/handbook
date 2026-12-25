@@ -2,6 +2,7 @@
 //   try: run                              each command runs, the real one, against the stand-in of Pave in specs, and has to end well
 //   try: run, as marta-nowak              the same, but not as Leila, who is an engineer in Checkout
 //   try: run, and answer --purpose "..."  the same, and these are the answers to what Pave asks
+//   try: run, and type some words         the same, and this is typed where the command shows nothing
 //   try: run, exit 6                      the page shows a no, so the command has to end with this code
 //   try: read, because ...                the command can't run here, so only its words and flags are checked
 //   try: app check, with A in place of B  the page shows what pave app check says to this mistake in the file of refunds
@@ -21,7 +22,7 @@ import { readPages } from '../site/pages.ts'
 
 type Example = { page: string, at: string, how: string, text: string }
 
-const forms = /^(run(, as [a-z-]+)?(, and answer --.+|, exit \d+)?|read, because .+|app check, with \S+ in place of \S+|lines of (app-file( of \S+)?|team-file)|shown, because .+)$/
+const forms = /^(run(, as [a-z-]+)?(, and answer --.+|, and type .+|, exit \d+)?|read, because .+|app check, with \S+ in place of \S+|lines of (app-file( of \S+)?|team-file)|shown, because .+)$/
 const company: Record<string, string> = readCompany(fileURLToPath(new URL('company', import.meta.resolve('@pavedroads/specs'))))
 
 const examplesOf = (page: string, body: string): Example[] => [...body.matchAll(/(?:^ *<!-- try: ([^\n]*?) -->\n)?^( *)```\w*\n([\s\S]*?)\n *```$/gm)].map(found => ({
@@ -66,7 +67,9 @@ describe('Every example is run', () => {
         const person = /^run, as ([a-z-]+)/.exec(how)?.[1] ?? 'leila-haddad'
         if (it.person !== person || line === lines[0]!.line) await signIn(person)
         const wanted = Number(/exit (\d+)/.exec(how)?.[1] ?? 0), answers = /and answer (.+)/.exec(how)?.[1] ?? ''
-        const { exit, out, err } = await pave(`${line} ${answers}`.trim())
+        const hidden = /, and type (.+)$/.exec(how)?.[1]
+        // A secret is sealed with the real public keys of our clusters. Only they could open it, and it never gets there.
+        const { exit, out, err } = await pave(`${line} ${answers}`.trim(), { input: hidden && `${hidden}\n`, more: { PAVE_LETTERS: undefined } })
         // 10 is "accepted, and not ready yet": a good end as well.
         if (exit !== wanted && !(wanted === 0 && exit === 10)) bad.push(`${at}: pave ${line}\n    ended with ${exit}: ${err || out}`)
       }

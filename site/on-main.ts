@@ -1,7 +1,9 @@
 // What the other repositories have on main right now. Pages about their files are made from it each time the site is built.
+import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { promisify } from 'node:util'
 import { unpack } from '@pavedroads/specs'
 
 export type Files = Record<string, string>
@@ -19,7 +21,8 @@ export async function onMain(repository: string): Promise<Files> {
   return unpack(readFileSync(copy))
 }
 
-/** The same files in a folder, for a program of theirs that we want to run. Several of us may ask at once, so a folder is put there whole or not at all. */
+/** The same files in a folder, for a program of theirs that we want to run. Several of us may ask at once, so a folder is put there whole or not at all.
+ *  It gets the packages that its own lock file names. With ours it would stop on the day it takes a new one. */
 export async function folderOf(repository: string): Promise<string> {
   const files = Object.entries(await onMain(repository))
   const folder = join(kept, `${repository}-${createHash('sha256').update(JSON.stringify(files)).digest('hex').slice(0, 12)}`)
@@ -28,6 +31,10 @@ export async function folderOf(repository: string): Promise<string> {
   for (const [file, text] of files) {
     mkdirSync(dirname(join(mine, file)), { recursive: true })
     writeFileSync(join(mine, file), text)
+  }
+  if (files.some(([file]) => file === 'package-lock.json')) {
+    await promisify(execFile)('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: mine, timeout: 120_000 })
+      .catch(error => { throw new Error(`We could not get the packages of ${repository}. Try again in a minute. npm says:\n${error.stderr || error.message}`) })
   }
   try { renameSync(mine, folder) } catch (error) {
     if (!existsSync(folder)) throw error

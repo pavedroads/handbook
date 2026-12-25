@@ -33,6 +33,10 @@ An agent goes up one level after 50 runs of which people accepted 95%, when the 
 
 Three tries, 30 minutes, £2. Then it stops, and says how far it got. An agent that never gives up costs more than one that asks.
 
+## Everybody may stop one
+
+One person stops an agent, alone and at once: `pave agent pause upkeep --reason "Too many pull requests"`. With `all` in place of the name every agent stops. To let it go on, a second person has to agree. It is the same as everywhere here: stopping is easy, and going forward takes two.
+
 ## What no agent gets
 
 - **A yes.** Two people stand behind each change, and an agent is never one of them.
