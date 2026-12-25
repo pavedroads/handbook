@@ -3,7 +3,7 @@ kind: do
 says: Pave does not know this app, team, partner or number.
 owner: platform
 look-again: 2027-06-25
-needs: [command]
+needs: [pave]
 ---
 
 # There is no such thing

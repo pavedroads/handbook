@@ -34,4 +34,4 @@ Between the invented people the rule runs as it would for real, played by progra
 
 ## What is not there yet
 
-The platform is young, and these pages were written before all of it ran. A page that leans on something missing says so at its top. [What runs today](../look-up/what-runs-today.md) is the whole list.
+The platform is young, and these pages were written before all of it ran. A page that leans on something missing says so at its top. [What runs today](https://pavedroads.github.io/handbook/look-up/what-runs-today/) is the whole list.

@@ -3,7 +3,7 @@ kind: do
 says: "A new team starts with one line: its lead."
 owner: platform
 look-again: 2027-06-25
-needs: [command, people, boards]
+needs: [pave, people]
 ---
 
 # Start a team

@@ -3,7 +3,7 @@ kind: do
 says: The same ask is open, or something else has to end first.
 owner: platform
 look-again: 2027-06-25
-needs: [command]
+needs: [pave]
 ---
 
 # Somebody asked for this already

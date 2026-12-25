@@ -3,7 +3,7 @@ kind: do
 says: From an idea to a running app in ten minutes, without asking anybody.
 owner: platform
 look-again: 2027-03-25
-needs: [command, create]
+needs: [create]
 ---
 
 # Start an app

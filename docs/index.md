@@ -36,5 +36,5 @@ A small payments firm that does not exist, on a developer platform that does. A 
 - [When Pave says no](no/index.md): find the answer you got, and what to do now.
 - [When it rings](alarms/index.md): you are on call, and an alarm sent you here.
 - [Go back a version](do/go-back-a-version.md): one person, no approval.
-- [What runs today](look-up/what-runs-today.md): the platform is young. This list says what somebody saw running, and what is not there yet.
+- [What runs today](https://pavedroads.github.io/handbook/look-up/what-runs-today/): the platform is young. This list says what was seen running, and what is not there yet.
 - [Security in one page](understand/security-in-one-page.md): what an engineer has to know.

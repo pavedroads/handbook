@@ -3,7 +3,7 @@ kind: do
 says: Your sign-in has ended, or production asks for your second factor once more.
 owner: security
 look-again: 2027-06-25
-needs: [command]
+needs: [pave]
 ---
 
 # Sign in again

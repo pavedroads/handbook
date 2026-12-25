@@ -3,7 +3,7 @@ kind: do
 says: From your laptop to every customer, and back if it does worse.
 owner: platform
 look-again: 2027-03-25
-needs: [command, create, release]
+needs: [create, release]
 ---
 
 # Ship a change

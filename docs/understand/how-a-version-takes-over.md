@@ -3,7 +3,7 @@ kind: understand
 says: A new version gets a few calls first. What it has to prove before it gets more, and what brings it back.
 owner: platform
 look-again: 2027-03-25
-needs: [release]
+needs: [steps]
 ---
 
 # How a new version takes over

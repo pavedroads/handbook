@@ -2,7 +2,7 @@
 // Then Zensical turns .made/docs into .made/site. Nothing in .made/ is ever stored.
 import { execFileSync } from 'node:child_process'
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, join, posix } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { stringify } from 'yaml'
 import { withFacts } from './lists.ts'
@@ -59,6 +59,14 @@ export const withDrawings = (text: string) =>
     return `<div class="drawing" tabindex="0" role="group" aria-label="Drawing">${svg.replace('<svg ', '<svg data-page="" ').replace(/\n\s*/g, '')}</div>`
   })
 
+/** A page that is made does not lie in docs/, so other pages name it by its whole address. That link works on GitHub too. Here it becomes a link inside the site, whatever address the site has. */
+export const withOurLinks = (page: Page, pages: Page[], text = page.body) =>
+  text.replace(/\]\(https:\/\/pavedroads\.github\.io\/handbook(\/[^)#\s]*)(#[^)\s]*)?\)/g, (_, address, part = '') => {
+    const to = pages.find(one => addressOf(one.file) === address)
+    if (!to) throw new Error(`docs/${page.file} leads to ${address}, and no page of ours has that address.`)
+    return `](${posix.relative(posix.dirname(page.file), to.file)}${part})`
+  })
+
 /** Comments are notes from us to us. None of them goes out. */
 const withoutComments = (text: string) => text.replace(/^[ \t]*<!--[\s\S]*?-->[ \t]*\n/gm, '')
 
@@ -77,7 +85,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const pages = [...await Promise.all(readPages(join(root, 'docs')).map(withFacts)), ...fromContracts]
   const twice = pages.map(page => page.file).filter((file, i, all) => all.indexOf(file) !== i)
   if (twice.length) throw new Error(`${twice.join(', ')} is written by hand and made from a contract. Take one away.`)
-  for (const page of pages) write(`docs/${page.file}`, `---\n${stringify(onTop(page))}---\n\n${withDrawings(withoutComments(withNote(page, things)))}`)
+  for (const page of pages) write(`docs/${page.file}`, `---\n${stringify(onTop(page))}---\n\n${withDrawings(withoutComments(withOurLinks(page, pages, withNote(page, things))))}`)
   for (const [file, text] of files) write(`docs/${file}`, text)
 
   const settings = readFileSync(join(root, 'zensical.toml'), 'utf8')

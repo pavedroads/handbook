@@ -3,7 +3,7 @@ kind: learn
 says: Build an app of your own in ten minutes. It is for practice, and nothing real can reach it.
 owner: platform
 look-again: 2027-03-25
-needs: [command, create]
+needs: [create]
 ---
 
 # 2. Build your practice app

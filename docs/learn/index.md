@@ -3,7 +3,7 @@ kind: learn
 says: What happens on your first day, from the invitation to a change that customers use.
 owner: platform
 look-again: 2027-03-25
-needs: [command, create, release, people, boards]
+needs: [install, create, release, people]
 ---
 
 # Your first day
