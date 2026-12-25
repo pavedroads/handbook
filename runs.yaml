@@ -203,8 +203,8 @@ dependabot:
   words: [Dependabot]
 ends:
   what: A word before something ends, such as an exception, a partner, a guest or a base image
-  runs: no
-  so-far: Pave looks at every last day each morning at eight. Its first look found nothing that ends soon, so nobody has got such a word yet
+  runs: 2026-12-25
+  seen: Pave looks at every last day each morning at eight. It found two days in the calendar of Platform that come within 30 days, and 47 seconds after eight a card for each lay there. No exception, partner or guest ends soon, so nobody has got such a word about one of these yet
 night:
   what: The nightly run of the tutorial and the paths
   runs: no
