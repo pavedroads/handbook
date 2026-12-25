@@ -45,7 +45,7 @@ After every no but 9, nothing was made and nothing was changed. After a 9 the an
 - [Something would be lost](would-be-lost.md)
 - [Something private is in the change](something-private.md)
 - [A key got out](a-key-got-out.md)
-- [Porthos could not look](not-looked.md)
+- [Porthos, our scanner, could not look](not-looked.md)
 - [This base is not ours](base-not-ours.md)
 - [An action without its commit](action-without-commit.md)
 

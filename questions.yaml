@@ -420,7 +420,7 @@ questions:
     page: rules/sec-08.md
     test: Somebody takes an old release, and finds its record, the version of each rule on that day, and the answer.
     passed: no
-    built: What Porthos signs names the version of each rule. The record of the first release names the commit, the image, who asked and who agreed, and no rule yet.
+    built: What Porthos, our scanner, signs names the version of each rule. The record of the first release names the commit, the image, who asked and who agreed, and no rule yet.
 
   F5:
     question: Who notices when a program that was let in begins to behave oddly, and who is called?
