@@ -6,7 +6,7 @@ look-again: 2027-06-25
 needs: [porthos]
 ---
 
-# Porthos could not look
+# Porthos, our scanner, could not look
 
 **You read:** a finding of Porthos, our scanner, that names one of our repositories, or an image that others made. It says that Porthos could not look at it, or that there are more keys in a repository than Porthos can list.
 
