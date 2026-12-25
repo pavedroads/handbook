@@ -7,17 +7,17 @@
   file: portal-first-page.webp
   taken: 2026-12-25 09:10
   shows: "The first page of the portal. At its top: Leila Haddad, engineer in Checkout. Nothing waits for them. Below stand the apps of their team, payments, practice-letters and refunds, and the apps of the others, ledger, merchant-app and payouts. Each says what it does and whose it is."
-  says: The first page of the portal, as Leila Haddad sees it. Leila and their team are invented.
+  says: The first page of the portal, as Leila Haddad sees it. Leila and their team are invented. The firm has five apps, and `practice-letters` is a sixth one to try things with.
 - title: One app in the portal
   file: portal-refunds.webp
   taken: 2026-12-25 09:10
-  shows: "The page of the app refunds in the portal. Version 1.1.0 runs in production, and 1.2.1 in staging and development. 99.97% of its calls were answered without an error, and the goal is 99.9%. The slowest 1 in 100 took 22 milliseconds, and the goal is 500. A curve shows up to 175 calls a minute since six in the morning, and a red dot for 5 that failed. It is made of api with 3 copies, sender with 2 copies, a database and a topic. It costs £38 a month."
-  says: The page of `refunds`. Programs play the customers who call it. What it costs is an estimate, and nobody gets a bill.
+  shows: "The page of the app refunds in the portal. At its top something waits: Leila asked for a partner, and u-ways can say yes. Version 1.1.0 runs in production, and 1.2.1 in staging and development. 99.97% of its calls were answered without an error, and the goal is 99.9%. The slowest 1 in 100 took 22 milliseconds, and the goal is 500. A curve shows up to 175 calls a minute since six in the morning, and a red dot for 5 that failed. It is made of api with 3 copies, sender with 2 copies, a database and a topic. It costs £38 a month."
+  says: The page of `refunds`. Programs play the customers who call it. The 5 calls that failed are from two trials. 4 of them met the version with a mistake, which you see below, and 1 came while we stopped programs on purpose. What it costs is an estimate, and nobody gets a bill.
 - title: The page for a yes
   file: page-for-a-yes.webp
   taken: 2026-12-25 07:23
   shows: "The page Put refunds v1.2.0 live. It waits: Leila asked for it, and Sofia and Yuki are asked. The version goes from 1.1.0 to 1.2.0. Five things were looked at and are fine: how it was built, its 40 parts, its changes, its time in staging, and Porthos. Below stand the image, the run record R-1214, the pull request and the commit. Then it says: You are asked. Your passkey signs the lines above, and nothing else. There is a green button, Say yes, and below it Say no."
-  says: Sofia Marques is asked to put a new version of `refunds` live. Leila, Sofia and Yuki are invented. A program said the yes a minute later, as a rehearsal.
+  says: Sofia Marques is asked to put a new version of `refunds` live. Leila, Sofia and Yuki are invented. A program said the yes at 07:24, as a rehearsal.
 - title: The same release goes back by itself
   file: record-of-a-release-that-went-back.webp
   taken: 2026-12-25 09:10
@@ -47,7 +47,7 @@
   file: cafe-its-money.webp
   taken: 2026-12-25 09:09
   shows: "The page Corner Café (invented). £393.18 is on its way to its bank: taken since the payout of Friday 25 December, and it leaves on Monday 28 December. Below stand its newest payments, each with its time. One was declined, and of another one a part was given back. One payout of £662.82 was sent to its bank. Of its refunds one did not work, and the page says why, and what to ask the customer."
-  says: The money of Corner Café, in the app `merchant-app` in production. The café and its customers are invented, and no real money moves.
+  says: The money of Corner Café, in the app `merchant-app` in production. The café, its customers and their banks are invented, and no real money moves. In the two red places such a bank said no, once to a payment and once to a refund.
 - title: What our own people see
   file: payouts-page-for-our-own-people.webp
   taken: 2026-12-25 09:09
