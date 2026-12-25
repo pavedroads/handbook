@@ -44,7 +44,7 @@ About three minutes in each environment. `pave app status refunds` says what it 
 
 ## If it fails
 
-- **"not ready, waiting for the database" for longer than ten minutes:** it is not you. No alarm rings for it, so tell Platform. [Ask Platform](https://pavedroads.github.io/handbook/teams/platform/ask-us/).
+- **"not ready, waiting for the database" for longer than ten minutes:** it is not you. No alarm rings for it, so tell Platform. [Ask Platform](https://github.com/pavedroads/team-platform/blob/main/ask-us.md).
 - **The app does not start after a new step:** the step failed. `pave app logs refunds --env staging` shows it. Mend the step in a new pull request. Never change a step that ran already.
 
 ## Good to know
