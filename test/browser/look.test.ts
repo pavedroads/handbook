@@ -47,7 +47,8 @@ async function each(list: string[], open: () => ReturnType<typeof tab>, look: (p
   }))
   return wrong
 }
-const none = (wrong: string[]) => assert.deepEqual(wrong, [], `\n${wrong.slice(0, 60).join('\n')}\n${wrong.length} in all`)
+/** Only the number is compared: to show how two long lists differ, Node took more memory than the computer had. */
+const none = (wrong: string[]) => assert.equal(wrong.length, 0, `\n${wrong.slice(0, 60).join('\n')}\n${wrong.length} in all`)
 
 describe('Everybody can read it', () => {
   for (const screen of screens) for (const scheme of schemes) test(`every page on a ${screen.name}, ${scheme}`, { timeout: 120_000 }, async () => {

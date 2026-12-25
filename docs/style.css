@@ -49,3 +49,6 @@ body[data-md-color-scheme="default"] { --md-accent-fg-color: #3a4bb0; --md-accen
 body[data-md-color-scheme="slate"] { --md-accent-fg-color: #a3b1ff; --md-accent-fg-color--transparent: #a3b1ff1a; }
 /* The switch for light and dark is a hidden box with a label. Its mark goes around the label. */
 .md-option:focus-visible + label { outline: 3px solid var(--kind-look-up); outline-offset: 2px; border-radius: .15rem; }
+
+/* A day stays in one line. */
+.md-typeset time { white-space: nowrap; }

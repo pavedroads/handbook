@@ -1,4 +1,5 @@
-// Runs inside the page. Says what a visitor would trip over: a page that is too wide, words that are too pale, and words that leave their box.
+// Runs inside the page. Says what a visitor would trip over: a page that is too wide, words that are too pale or too small, words that leave their box,
+// and what makes no sense to somebody who hears the page.
 
 export function problems(): string[] {
   const wrong: string[] = [], root = document.documentElement
@@ -33,6 +34,15 @@ export function problems(): string[] {
     const back = behind(element), size = parseFloat(look.fontSize), big = size >= 24 || (size >= 18.6 && Number(look.fontWeight) >= 700)
     say(node.textContent!, contrast(over(colour(look.color), back, share), back), big ? 3 : 4.5)
   }
+
+  // ---- for somebody who hears the page: one title, no level left out, and words for every link, button and picture
+  const headings = [...document.querySelectorAll('article :is(h1, h2, h3, h4, h5, h6)')].map(one => ({ level: Number(one.tagName[1]), text: one.textContent!.trim() }))
+  if (headings.filter(({ level }) => level === 1).length !== 1) wrong.push(`it has ${headings.filter(({ level }) => level === 1).length} titles`)
+  headings.forEach(({ level, text }, i) => { if (i && level > headings[i - 1]!.level + 1) wrong.push(`the heading "${text}" leaves out a level`) })
+  for (const one of document.querySelectorAll<HTMLElement>('a[href], button')) {
+    if (one.checkVisibility() && !`${one.textContent}${one.getAttribute('aria-label') ?? ''}${one.title}`.trim()) wrong.push(`no words for ${one.outerHTML.slice(0, 80)}`)
+  }
+  for (const one of document.querySelectorAll('img:not([alt]), [role="img"]:not([aria-label])')) wrong.push(`no words for the picture ${one.outerHTML.slice(0, 80)}`)
 
   // ---- drawings: words stay in their box, and can be read on it
   // Another computer may have wider letters than this one. The widest usual ones are those of DejaVu Sans: 26 letters of it are 14.6 wide, or 16.5 in bold.
