@@ -154,7 +154,7 @@ questions:
     passed: 2026-12-25
 
   B6:
-    question: Is it as easy to change and remove a thing as to make it, and do trial copies end by themselves?
+    question: How do I change a thing later, or get rid of it? And do trial copies end by themselves?
     answer: One command gives an app back, and its data stays. A pull request gets a trial copy, but nobody has seen yet that one ends by itself.
     page: do/give-an-app-back.md
     test: A trial copy comes up, somebody uses it, and it is gone after its last day. Nothing of it is left, and nobody touched it.
@@ -172,8 +172,8 @@ questions:
   # C: API contracts
 
   C1:
-    question: How do you know that an interface fits its users, before you build it?
-    answer: We write the description first, and a small program plays it. The command `pave` was built and tested against that program before Pave itself ran.
+    question: Can somebody try an interface before you have built what stands behind it?
+    answer: Yes. We write the description first, and a small program plays it. The command `pave` was built and tested against that program before Pave itself ran.
     page: look-up/api.md
     test: Every command asks as the contract says, and shows the answer
     in: pave/command/test/contract.test.ts
@@ -196,7 +196,7 @@ questions:
     built: Tests show it for the command and for the door that agents use. The portal is not there yet.
 
   C4:
-    question: Can somebody find a function and try it safely, with the documentation alone?
+    question: I have only your pages. Do I find what I need, and can I try it without breaking anything?
     answer: Yes. Every command stands on one page, and a small program plays the platform, so nothing can break. A test types what our pages show, and compares the end.
     page: look-up/commands.md
     test: each command runs against the stand-in of Pave, and ends as the page says
@@ -204,15 +204,15 @@ questions:
     passed: 2026-12-25
 
   C5:
-    question: Does the platform speak the words of its users, or those of its machines?
-    answer: Those of its users. Whoever types a word from another tool, such as `deploy`, reads ours, "Did you mean promote?"
+    question: Do I meet my own words there, or those of your machines?
+    answer: Yours. Whoever types `deploy`, a word from another tool, is asked "Did you mean promote?"
     page: look-up/words.md
     test: A word from another tool
     in: pave/command/test/command-line.test.ts
     passed: 2026-12-25
 
   C6:
-    question: Can you change an interface without breaking whoever uses it today?
+    question: You want to change an interface. Does everything that uses it today still work tomorrow?
     answer: Yes, a contract only grows. A check on each pull request names the line that takes something away. It does not notice yet when a limit gets tighter.
     page: schemas/index.md
     test: "as a program: it names the line that hurts, and ends with 3"
@@ -222,7 +222,7 @@ questions:
   # D: The command line
 
   D1:
-    question: Can a script use your command while nobody sits at the keyboard?
+    question: Does your command also work in a script, at night, with nobody there to answer it?
     answer: Yes. With `--json` it gives data, asks no questions, and ends with a number that the script can read.
     page: look-up/exit-codes.md
     test: "For scripts: the answer as it came, no colours, no questions"
@@ -230,7 +230,7 @@ questions:
     passed: 2026-12-25
 
   D2:
-    question: When a command fails, does it say whose turn it is, and what to do now?
+    question: Something went wrong. Does the command say whose turn it is, and what to do now?
     answer: Yes. It says whether it is you or us, what is done, what is not, and what to type next.
     page: no/index.md
     test: The image registry is down
@@ -308,7 +308,7 @@ questions:
     built: The machine went off and on, and Pave answered after 37 seconds, with its database. For an app a whole backup was written.
 
   E6:
-    question: If a job of many steps stops halfway, what is left behind?
+    question: A long job breaks off in the middle. What is left behind?
     answer: Nothing half done. Each step is written down, so the job goes on where it stopped, also after a crash.
     page: no/our-turn.md
     test: "Killed at any moment, again and again: it goes on where it was"
@@ -409,8 +409,8 @@ questions:
     passed: 2026-12-25
 
   F7:
-    question: Can you prove from which code and which build a running program came?
-    answer: Yes. The build signs where an image came from. A signature for another repository, branch, version or image does not count.
+    question: Which code and which build is behind a running program, and what proves it?
+    answer: The build signs where an image came from, and we check that signature. One for another repository, branch, version or image does not count.
     page: evidence/build-record/v1/index.md
     test: another workflow, version, repository, branch, kind of statement or organisation does not count
     in: pave/api/test/proofs.test.ts
@@ -435,7 +435,7 @@ questions:
     passed: 2026-12-25
 
   F10:
-    question: When a flaw becomes known tonight, how fast do you find and replace every program that has it?
+    question: A serious flaw becomes known tonight. How long until no program of yours has it any more?
     answer: Porthos opens every image once a day, so we would find it by the next morning. We have never replaced an app because of a flaw.
     page: rules/sec-04.md
     test: A flaw gets known. Every app with it is named, gets a new version, and the finding closes.
@@ -478,7 +478,7 @@ questions:
     built: A made-up value was in the store for staging after 5 seconds, and in the one for production right after a second yes. A search through 126,000 log lines and Pave's database did not find it.
 
   G5:
-    question: What keeps one busy team from taking the room of the others?
+    question: One team suddenly needs a lot. Do the others still get their share?
     answer: Each team has a budget, and each program a size. A limit for a whole app, forty programs at a time, is written and not switched on.
     page: no/over-the-budget.md
     test: One team asks for more than its share and is refused. Another team can still start something.
@@ -539,7 +539,7 @@ questions:
     passed: 2026-12-25
 
   I3:
-    question: When does a program that mends things by itself stop, and call a person?
+    question: A program tries to mend something, and it does not work. When does it give up and fetch somebody?
     answer: After three tries, 30 minutes or £2. A person then gets what it tried, and what the checks said each time.
     page: understand/agents.md
     test: Ledger fails three times
@@ -547,7 +547,7 @@ questions:
     passed: 2026-12-25
 
   I4:
-    question: What can happen when a text that an agent reads contains an order?
+    question: Somebody hides an order in a text, and your agent reads it. What can happen?
     answer: Little. In the test an agent obeyed every order it read, and only its own pull request changed. It has no tool for a yes, a secret or a shell.
     page: understand/agents.md
     test: "Notes of a new version, and an agent that obeys: only its own pull request has changed"
@@ -573,7 +573,7 @@ questions:
   # J: Funding and adoption
 
   J1:
-    question: What would make you stop, and did you write it down before you began?
+    question: At which point would you give it up, and was that written down before you began?
     answer: We stop and ask why, if two of three product teams would not choose the paths again after one quarter. They decide, not Platform.
     page: slides/index.md#slide-63
     test: After one quarter each team says whether it would choose the paths again. What was promised then happens.
@@ -589,7 +589,7 @@ questions:
     passed: 2026-12-25
 
   J3:
-    question: Does it save more than it costs, with every cost counted?
+    question: If you count everything, do you get back more than you spend?
     answer: Not at our size. In our model, 50 people who each save 4 hours a week pay for the platform team, and for nothing else.
     page: slides/index.md#slide-63
     test: Real hours from before and after are held against a year of people, machines, tools and upkeep.
@@ -597,7 +597,7 @@ questions:
     because: The firm is invented, so nobody has saved a real hour. The figures come from a model.
 
   J4:
-    question: How would you notice that teams go around the platform?
+    question: If somebody builds their own way past the platform, how do you find out?
     answer: A program compares GitHub with our list. A repository that nobody asked for turns it red, and Security hears of it.
     page: look-up/repositories.md
     test: A repository made with a click
