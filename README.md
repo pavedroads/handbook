@@ -30,7 +30,7 @@ Two commands try it:
 | `runs.yaml` | what runs today. A page that needs something else says so at its top, by itself |
 | `questions.yaml` | 65 questions to ask any platform, our answers, and the test behind each. Its top says how to add a day |
 | `slides/` | the slides: the drawing, the PDF that draw.io made from it, and what we say to each slide |
-| `site/` | puts the site together, and makes the pages that nobody writes by hand: the 65 questions, commands, contracts, exit codes, repositories, images, signed statements |
+| `site/` | puts the site together, and makes the pages that nobody writes by hand: the 65 questions, commands, the API, contracts, types, exit codes, repositories, images, signed statements |
 | `drawings/` | the program that draws. `npm run drawings` writes the pictures |
 | `parts/` | the few parts of Zensical's look that we changed |
 

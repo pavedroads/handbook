@@ -13,7 +13,7 @@ Ask one question: who starts the work?
 - A message starts it: it is a **worker**.
 - The clock starts it, or one of us by hand: it is a **job**.
 
-If another program calls it, it is an `api`. If a person opens it in a browser, it is a `web`. [All types](../look-up/types.md) stand on one page.
+If another program calls it, it is an `api`. If a person opens it in a browser, it is a `web`. [All types](https://pavedroads.github.io/handbook/look-up/types/) stand on one page.
 
 ## A worker
 

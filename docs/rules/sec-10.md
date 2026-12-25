@@ -3,7 +3,7 @@ kind: do
 says: An image stands on a base that somebody checked, copied and signed. How to use one.
 owner: security
 look-again: 2027-03-25
-needs: []
+needs: [signatures, custom]
 ---
 
 # SEC-10: an approved base, or our own copy

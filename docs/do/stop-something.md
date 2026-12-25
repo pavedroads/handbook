@@ -3,7 +3,7 @@ kind: do
 says: Pause an app or a job, and start it again.
 owner: platform
 look-again: 2027-06-25
-needs: [release]
+needs: [release, messages]
 ---
 
 # Stop something

@@ -22,7 +22,7 @@ Your team does not want an app any more. There are two ways: another team takes 
 
 3. An approver of each team says yes. One of the two may be the person who asked.
 4. After the merge the other team owns it: the repository, the rights, the alarms and the budget. Your team can no longer change it.
-5. Go through the open cards together. Pave lists them in the request.
+5. Go through the open cards on the board together.
 
 Nothing stops while this happens, and no customer notices.
 

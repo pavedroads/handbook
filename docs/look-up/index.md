@@ -12,7 +12,7 @@ needs: []
 - [65 questions](https://pavedroads.github.io/handbook/look-up/questions/) to ask any platform, with the test behind each of our answers
 - [Every command](https://pavedroads.github.io/handbook/look-up/commands/) of `pave`, and its [exit codes](https://pavedroads.github.io/handbook/look-up/exit-codes/)
 - [Pave's API](https://pavedroads.github.io/handbook/look-up/api/): the same, for a program
-- [Types](types.md): api, web, worker, job, custom, and database, topic, files
+- [Types](https://pavedroads.github.io/handbook/look-up/types/): api, web, worker, job, custom, and database, topic, files
 - [Who can do what](who-can-do-what.md)
 - [Addresses](https://pavedroads.github.io/handbook/look-up/addresses/)
 - [Our words](words.md): one word for one thing
