@@ -2,7 +2,7 @@
 
 How to learn, do, look up and understand everything on the platform, from the invitation to a first change live on the same day. What it promises, and how far it is: [the spec](openspec/changes/write-the-handbook/proposal.md), [how it is built](openspec/changes/write-the-handbook/design.md), and [what is done and what is not](openspec/changes/write-the-handbook/tasks.md).
 
-**Read it at <https://pavedroads.github.io/handbook/>.** On the day the name `pavedroads.dev` leads there, that is its address. Every link works at both.
+**Read it at <https://pavedroads.github.io/handbook/>.** Later its address is `pavedroads.dev`. That name is ours, and shows only a page of the registrar for now.
 
 It is for everybody who builds on the platform, and most of all for somebody on their first day. When `pave` says no or an alarm rings, the address in the message leads to a page here.
 
@@ -19,7 +19,7 @@ $ npm run serve       # then open http://127.0.0.1:8123/handbook/
 
 Two commands try it:
 
-- `npm test` builds the site for both addresses and follows every link. It types the commands of the pages: the real `pave` against a small program that plays Pave. Four blocks need a laptop or a real app, and the commands inside a sentence are only named, so of those it checks the words. It also looks at the language.
+- `npm test` builds the site for both addresses and follows every link. It also looks at the language. And it types the commands of the pages: the real `pave` asks a small program that plays Pave. It does not type all of them. Four blocks need a laptop or a real app. A command inside a sentence is only named there. Of these it checks the words.
 - `npm run look` opens every page in a real browser: phone and big screen, light and dark, and with the keyboard only. It opens no window. Get the browser once, with `npx playwright-core install chromium-headless-shell`.
 
 ## What is where

@@ -1,6 +1,6 @@
 ---
 kind: understand
-says: Who works here, what the five apps do, and where £20 go.
+says: Who works here, what the five apps do, and where £20 goes.
 owner: platform
 look-again: 2027-06-25
 needs: [apps]
@@ -32,7 +32,7 @@ A buddy team reads changes when nobody of the own team can. It is how somebody w
 | `payouts` | sends each café its money, once a night |
 | `merchant-app` | shows the café what came in |
 
-## Where £20 go
+## Where £20 goes
 
 ![A guest pays £20 for lunch. £0.33 stay with the firm, and £19.67 go to the café.](../drawings/payment.svg){ .wide }
 

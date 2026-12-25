@@ -3,7 +3,7 @@ kind: do
 says: A cluster can't read the list of blocked images, or a line is gone from it. What was blocked stays blocked.
 owner: security
 look-again: 2027-03-25
-needs: [blocks, alarms, more-alarms]
+needs: [blocks, alarms]
 ---
 
 # Alarm: the list of blocked images can't be read

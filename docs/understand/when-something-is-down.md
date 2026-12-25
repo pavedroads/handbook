@@ -12,11 +12,13 @@ The platform is built so that customers do not need it. If all of our own progra
 
 | Down | Apps | New versions | Going back | What you do |
 |---|---|---|---|---|
-| **GitHub** | run | wait | works with `pave` | wait |
+| **GitHub** | run | wait | works with `pave` when GitHub refuses at once. When it is silent, [see below](#what-we-have-seen) | wait |
 | **Pave** | run | wait. One that is on its way goes on | by hand, whoever is on call | wait, or [go back by hand](../do/go-back-by-hand.md) |
 | **Platform cluster** | run | wait | by hand | as above |
 | **Approval machine** | run | wait, because nobody can say yes | works with `pave` | wait |
 | **Figures** | run | wait, and a release on its way goes back | works | call Platform |
+| **Our store of images** | run, but no new copy starts | wait | nobody has tried it | call Platform |
+| **Development and staging** | run in production | wait, because a version has to be healthy in staging first | nobody has tried it | wait |
 | **Porthos** | run | two named people sign in its place | works | nothing |
 | **Internet** | run, but partners are out of reach | wait | by hand | wait |
 | **Production cluster** | **down** | wait | does not help | the steps of Platform |
@@ -28,6 +30,23 @@ The platform is built so that customers do not need it. If all of our own progra
 **A date is checked when a person decides, never when a machine starts.** So nothing stops at midnight because a paper has run out.
 
 **Going back needs less than going forward.** The version that ran an hour ago has its yes already.
+
+## What we have seen
+
+On 25 December 2026 we stopped parts of the platform on purpose, one after the other. Meanwhile a made-up café took a payment every second. Its customers were programs of ours.
+
+| Stopped | For | Customers | Who was told |
+|---|---|---|---|
+| Pave | 10 minutes | noticed nothing. A release went on by itself, from 10% to 50% of the calls | whoever is on call, after 1 minute and 40 seconds |
+| the database of Pave, in the second in which somebody said yes | 17 seconds | noticed nothing. The yes was kept, and counted once | nobody |
+| the platform cluster, with the portal, the sign-in, Pave and all figures | 10 minutes | one of 3,860 pages that they opened lacked a part for a moment, and said so. Each payment went through at the first press. A copy of an app died, and a new one was ready after 3 seconds | whoever is on call, after 1 minute and 25 seconds |
+| GitHub, for our clusters | 7 minutes | noticed nothing. A copy of an app died, and a new one was ready after 3 seconds | whoever is on call, after 6 and a half minutes |
+| our store of images | 4 minutes | noticed nothing. One of two copies of a program died. The other one served, and the new one came 2 and a half minutes after the store was back | whoever is on call, after 1 minute and 18 seconds |
+| development and staging | 5 minutes | noticed nothing | nobody. The alarm waits for five minutes without figures |
+
+**GitHub was silent, and so was Pave.** It waited for GitHub again and again. `pave app status` gave up after 45 seconds, and nobody could go back a version. An app was stopped with `pave app pause`, but whoever asked for it got no answer. Pave does not wait like that any more. Nobody has cut GitHub off again since then.
+
+What stands only in the first table is how it is built. It was not part of this day.
 
 ## Who notices
 

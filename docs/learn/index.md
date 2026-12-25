@@ -23,7 +23,7 @@ The times are goals. Nobody has measured them with a real person yet.
 
 ## What you can't do on the first day
 
-You can't say yes to your own change, and you can't put it live alone. Nobody can, however long they have been here. [Two people are enough](../understand/two-people.md), and it takes two.
+You can't bring in a change or put it live alone. Nobody can, however long they have been here. Somebody else has to read it, and an approver of your team says yes to production. An approver may do that for a change of their own too, once somebody else has read it. [Two people are enough](../understand/two-people.md), and it takes two.
 
 ## When you are stuck
 
