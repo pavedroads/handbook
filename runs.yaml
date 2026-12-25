@@ -1,0 +1,80 @@
+# What runs today, and what does not. The page "What runs today" is made from this file.
+# A page names what it leans on with `needs: [...]`. While one of them does not run, the page says so at its top.
+# Write the day on which somebody saw it running, and how they saw it. Nobody writes a day because it should work.
+site:
+  what: This handbook
+  runs: 2026-12-25
+  seen: You are reading it
+clusters:
+  what: Three clusters with the engine OpenRiti, on one machine
+  runs: 2026-12-25
+  seen: 42 checks on clusters made from nothing, all of them well
+sharing-calls:
+  what: Sharing the calls between two versions of an app
+  runs: 2026-12-25
+  seen: 4,000 calls to a test app at 10, 50 and 100%. None was lost, and none came twice
+signatures:
+  what: The clusters start only what our own build signed
+  runs: 2026-12-25
+  seen: A right signature started, and a wrong version, branch or owner was refused, also without the internet
+command:
+  what: The command `pave`
+  runs: no
+create:
+  what: Making an app, from the command to an address in development
+  runs: no
+  leans: [command]
+release:
+  what: Putting a version live, at 10, 50 and 100% of the calls
+  runs: no
+  leans: [command, yes-page]
+yes-page:
+  what: The page for a yes, with a second factor
+  runs: no
+rollback:
+  what: Going back a version with `pave`
+  runs: no
+  leans: [command]
+by-hand:
+  what: Going back or stopping by hand, while Pave is silent
+  runs: no
+people:
+  what: Joining, moving and leaving through a line in a file
+  runs: no
+boards:
+  what: A board and a wiki for each team
+  runs: no
+partners:
+  what: Asking for a partner or an exception with `pave`
+  runs: no
+  leans: [command, yes-page]
+look-inside:
+  what: A look inside production, for one hour
+  runs: no
+  leans: [command, yes-page]
+secrets:
+  what: Setting a secret with `pave`
+  runs: no
+  leans: [command]
+laptop:
+  what: "`pave app run`, an app on your laptop"
+  runs: no
+  leans: [command]
+portal:
+  what: The portal with our own tabs
+  runs: no
+alarms:
+  what: Alarms that open an issue for whoever is on call
+  runs: no
+porthos:
+  what: Porthos, which looks at every image
+  runs: no
+agents:
+  what: Agents with a card and levels
+  runs: no
+night:
+  what: The nightly run of the tutorial and the paths
+  runs: no
+domain:
+  what: The address pavedroads.dev
+  runs: no

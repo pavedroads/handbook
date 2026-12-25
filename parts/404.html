@@ -1,0 +1,13 @@
+{#- What somebody reads who followed a wrong or old address. Derived from Zensical (MIT). -#}
+{% extends "main.html" %}
+{% block htmltitle %}<title>This page is not here - {{ config.site_name }}</title>{% endblock %}
+{% block content %}
+  <h1>This page is not here</h1>
+  <p>The address is wrong, or the page has moved. That is our mistake, not yours.</p>
+  <ul>
+    <li>Did Pave say no and send you here? <a href="{{ 'no/' | url }}">When Pave says no</a> lists every answer.</li>
+    <li>Did something ring? <a href="{{ 'alarms/' | url }}">When it rings</a> lists every alarm.</li>
+    <li>Anything else: search at the top, or begin at <a href="{{ '.' | url }}">the first page</a>.</li>
+  </ul>
+  <p><a href="https://github.com/pavedroads/handbook/issues/new/choose">Tell us where you found the address</a>, and we mend it.</p>
+{% endblock %}

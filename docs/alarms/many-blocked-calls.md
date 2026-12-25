@@ -1,0 +1,25 @@
+---
+kind: do
+says: One app knocks on many closed doors. A wrong setting, or somebody who looks around.
+owner: security
+look-again: 2027-03-25
+needs: [alarms]
+---
+
+# Alarm: many blocked calls
+
+**It says:** "payouts was blocked 214 times in ten minutes."
+
+## Do this first
+
+1. See what it tried to reach:
+
+    <!-- try: run -->
+    ```console
+    $ pave app logs payouts --env production
+    ```
+
+2. **One name, again and again:** a line is missing, or a setting is wrong. Was there a release today? [Go back a version](../do/go-back-a-version.md), and mend it in the morning.
+3. **Many names, or addresses that nobody knows:** somebody may be inside. Do not restart the app, because that would wipe the traces. Call Security. They pause it.
+
+The doors held. Nothing got out.

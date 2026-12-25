@@ -1,0 +1,28 @@
+---
+kind: do
+says: Pave, GitHub or the platform cluster is silent, and an app has to go back.
+owner: platform
+look-again: 2027-03-25
+needs: [by-hand]
+---
+
+# Go back by hand, while Pave is silent
+
+The apps run without us. Only changes wait. So first ask yourself whether anything has to change now.
+
+If one app does worse than before, one person who is on call can bring back a healthy version, or stop the app, with the emergency key. The key does nothing else.
+
+1. Open the door of the production cluster for this, `by-hand`, through your connection to the machine. Its address stands in the runbook of Platform.
+2. Choose the app. The page offers only versions that ran healthy, and "stop".
+3. Touch your key. Each use calls Security. That is on purpose, and no mark for you.
+4. Look at the app itself. Our figures may be missing now.
+
+Production still checks the permit of that version. The platform then leaves this app alone until Git names the same version, or it would bring the bad one back.
+
+## When Pave is back
+
+Pave writes into Git what runs, and gives your step a run record. If it does not within an hour, tell Platform.
+
+## If a new version has to go out while Pave is down
+
+That is rare. It takes two people together, one from Security and one from Platform, at the console of the approval machine. The steps stand in Platform's own documents.

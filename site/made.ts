@@ -1,0 +1,25 @@
+// Pages that nobody writes: each is made from a contract or a list, every time the site is built.
+import type { Page } from './pages.ts'
+import type { Thing } from './runs.ts'
+
+type Made = { pages: Page[], files: Map<string, string> }
+
+export function made(things: Map<string, Thing>): Made {
+  return { pages: [whatRuns(things)], files: new Map() }
+}
+
+function whatRuns(things: Map<string, Thing>): Page {
+  const all = [...things.values()]
+  const row = (thing: Thing) => `| ${thing.what} | ${thing.runs} | ${thing.seen} |`
+  return {
+    file: 'look-up/what-runs-today.md', kind: 'look-up', title: 'What runs today', needs: [], says: 'What somebody saw running, and what is not there yet.',
+    madeFrom: { repository: 'handbook', file: 'runs.yaml' },
+    body: [
+      '# What runs today', '',
+      'Many pages here were written before the thing they describe was finished. Each of those pages says so at its top. This is the whole list.', '',
+      'Something stands in the first table only after a person saw it running.', '',
+      '## It runs', '', '| What | Since | How we saw it |', '|---|---|---|', ...all.filter(thing => thing.runs).map(row), '',
+      '## Not there yet', '', ...all.filter(thing => !thing.runs).map(thing => `- ${thing.what}`), ''
+    ].join('\n')
+  }
+}

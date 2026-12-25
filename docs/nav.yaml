@@ -1,0 +1,73 @@
+# The order of the pages at the side. An entry that ends with / stands for all other pages of that folder.
+- Home: index.md
+- Learn:
+    - learn/index.md
+    - learn/1-get-ready.md
+    - learn/2-build.md
+    - learn/3-change.md
+    - learn/4-break.md
+    - learn/5-mend.md
+    - learn/6-your-first-change.md
+    - learn/read-along.md
+- Do:
+    - do/index.md
+    - Golden paths:
+        - paths/index.md
+        - paths/start-an-app.md
+        - paths/ship-a-change.md
+        - paths/connect-a-partner.md
+    - Your app:
+        - do/add-a-database.md
+        - do/add-a-worker-or-a-job.md
+        - do/call-another-app.md
+        - do/set-a-secret.md
+        - do/bring-an-app-that-runs.md
+        - do/give-an-app-back.md
+    - Changes and yeses:
+        - do/read-a-change.md
+        - do/say-yes.md
+        - do/nobody-is-there.md
+        - do/my-key-is-gone.md
+        - do/ask-for-more-time.md
+        - do/that-was-not-me.md
+    - When something is wrong:
+        - do/go-back-a-version.md
+        - do/stop-something.md
+        - do/look-inside-production.md
+        - do/be-on-call.md
+        - do/go-back-by-hand.md
+    - People and teams:
+        - do/start-a-team.md
+        - do/change-who-is-in.md
+        - do/prepare-a-first-day.md
+        - do/change-this-handbook.md
+    - When Pave says no:
+        - no/index.md
+        - no/
+        - The ten rules:
+            - rules/index.md
+            - rules/
+    - When it rings:
+        - alarms/index.md
+        - alarms/
+- Look up:
+    - look-up/index.md
+    - look-up/what-runs-today.md
+    - look-up/commands.md
+    - look-up/types.md
+    - look-up/who-can-do-what.md
+    - look-up/addresses.md
+    - look-up/words.md
+    - look-up/where-to-write-what.md
+    - look-up/repositories.md
+- Understand:
+    - understand/index.md
+    - understand/what-is-real.md
+    - understand/the-company.md
+    - understand/how-it-is-built.md
+    - understand/the-way-of-a-change.md
+    - understand/two-people.md
+    - understand/how-a-version-takes-over.md
+    - understand/security-in-one-page.md
+    - understand/when-something-is-down.md
+    - understand/agents.md

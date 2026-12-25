@@ -1,0 +1,41 @@
+---
+kind: do
+says: What you may do alone, what to do first, and when to wake somebody.
+owner: platform
+look-again: 2027-03-25
+needs: [alarms, rollback]
+---
+
+# You are on call
+
+For one week you are the first who is called, for every app of ours. You don't have to know them all.
+
+## When it rings
+
+1. Open the issue. It says what fails, since when, and what the last release was. It links to the page of that alarm and to the runbook of the app.
+2. Answer in the issue: "I am looking at it". Without an answer the second call is asked after ten minutes.
+3. Was there a release in the last days? [Go back a version](go-back-a-version.md). Do this before you look for the cause.
+4. If that does not help, open the runbook of the app: `docs/` in its repository.
+5. When it is calm again, write two sentences into the issue, and go back to bed. The team reads it in the morning.
+
+## What you may do alone, for any app
+
+- go back to one of its last two healthy versions
+- pause an app or a job
+- start a run that failed or was missed
+- read its lines, with names hidden
+- wake one approver for an urgent fix
+
+## What nobody does alone, also at night
+
+- put a version live that nobody else has read
+- look inside production without a second person
+- change a customer's data by hand
+
+## Before your week
+
+- Swap a week with a colleague if it does not fit. One asks, the other agrees.
+- Check that your phone shows what GitHub sends you, also at night.
+- Go back a version of your practice app once, so that your hands know the way.
+
+[When it rings](../alarms/index.md) lists every alarm.

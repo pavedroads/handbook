@@ -1,0 +1,85 @@
+// Puts the site together in .made/: the pages from docs/, the pages made from contracts, the list of pages and the settings.
+// Then Zensical turns .made/docs into .made/site. Nothing in .made/ is ever stored.
+import { execFileSync } from 'node:child_process'
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { stringify } from 'yaml'
+import { made } from './made.ts'
+import { nav, toToml } from './nav.ts'
+import { addressOf, kinds, readPages, type Page } from './pages.ts'
+import { missing, readRuns, type Thing } from './runs.ts'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const out = join(root, '.made')
+const github = 'https://github.com/pavedroads'
+
+/** The address comes from GitHub when it publishes, so nothing changes here on the day the site gets a name of its own. */
+const siteUrl = (process.env.SITE_URL || 'https://pavedroads.github.io/handbook').replace(/\/*$/, '/')
+const version = (process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' })).trim().slice(0, 7)
+
+export function onTop(page: Page): Record<string, string> {
+  const report = new URLSearchParams({ template: 'wrong.yml', where: `${page.title}, ${addressOf(page.file)}`, version })
+  const { repository, file } = page.madeFrom ?? { repository: 'handbook', file: `docs/${page.file}` }
+  return {
+    title: page.title.replaceAll('`', ''),
+    description: page.says,
+    kind: page.kind,
+    kind_says: kinds[page.kind],
+    edit: `${github}/${repository}/edit/main/${file}`,
+    edit_says: page.madeFrom ? `Change the file behind this page: ${file} in ${repository}` : 'Change this page',
+    report: `${github}/handbook/issues/new?${report}`,
+    facts: page.madeFrom
+      ? `Made from ${file} in ${repository} each time the site is built. Version ${version}.`
+      : `${page.owner![0]!.toUpperCase()}${page.owner!.slice(1)} answers for this page, and looks at it again on ${page.lookAgain}. Version ${version}.`
+  }
+}
+
+/** The note about what does not run yet stands right below the title. */
+export function withNote(page: Page, things: Map<string, Thing>): string {
+  const not = missing(page.needs, things)
+  if (!not.length) return page.body
+  const up = '../'.repeat(page.file.split('/').length - 1)
+  const note = [
+    '!!! warning "Not there yet"', '',
+    '    This page shows how it will be. Today this does not run yet:', '',
+    ...not.map(thing => `    - ${thing.what}`), '',
+    `    [What runs today](${up}look-up/what-runs-today.md) has the whole list.`, ''
+  ].join('\n')
+  return page.body.replace(/^(# .+\n)/, `$1\n${note}\n`)
+}
+
+/** A drawing goes into the page itself, so that it follows the switch for light and dark, and its words can be searched and copied. */
+export const withDrawings = (text: string) =>
+  text.replace(/^!\[[^\]]*\]\(\S*drawings\/([a-z-]+)\.svg\)(\{[^}]*\})?$/gm, (_, name) => {
+    const svg = readFileSync(join(root, `docs/drawings/${name}.svg`), 'utf8')
+    return `<div class="drawing" tabindex="0" role="group" aria-label="Drawing">${svg.replace('<svg ', '<svg data-page="" ').replace(/\n\s*/g, '')}</div>`
+  })
+
+/** Comments are notes from us to us. None of them goes out. */
+const withoutComments = (text: string) => text.replace(/^[ \t]*<!--[\s\S]*?-->[ \t]*\n/gm, '')
+
+function write(file: string, text: string | Buffer) {
+  mkdirSync(dirname(join(out, file)), { recursive: true })
+  writeFileSync(join(out, file), text)
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  rmSync(out, { recursive: true, force: true })
+  cpSync(join(root, 'docs'), join(out, 'docs'), { recursive: true, filter: from => !from.endsWith('.md') && !from.endsWith('nav.yaml') })
+  cpSync(join(root, 'parts'), join(out, 'parts'), { recursive: true })
+
+  const things = readRuns(join(root, 'runs.yaml'))
+  const { pages: fromContracts, files } = made(things)
+  const pages = [...readPages(join(root, 'docs')), ...fromContracts]
+  const twice = pages.map(page => page.file).filter((file, i, all) => all.indexOf(file) !== i)
+  if (twice.length) throw new Error(`${twice.join(', ')} is written by hand and made from a contract. Take one away.`)
+  for (const page of pages) write(`docs/${page.file}`, `---\n${stringify(onTop(page))}---\n\n${withDrawings(withoutComments(withNote(page, things)))}`)
+  for (const [file, text] of files) write(`docs/${file}`, text)
+
+  const settings = readFileSync(join(root, 'zensical.toml'), 'utf8')
+    .replace(/^site_url = .*$/m, `site_url = ${JSON.stringify(siteUrl)}`)
+    .replace(/^nav = \[\]$/m, `nav = ${toToml(nav(readFileSync(join(root, 'docs/nav.yaml'), 'utf8'), pages))}`)
+  write('zensical.toml', settings)
+  console.log(`${pages.length} pages, ${fromContracts.length} of them made from contracts, for ${siteUrl}`)
+}

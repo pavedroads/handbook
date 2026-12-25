@@ -1,0 +1,49 @@
+# Builds the site and publishes it on GitHub Pages: on each change of main, when Pave says that a wiki has changed, and once a night.
+name: site
+on:
+  push: {branches: [main]}
+  repository_dispatch: {types: [site]}
+  schedule: [{cron: '17 4 * * *'}]
+  workflow_dispatch:
+
+permissions: {}
+
+# One after the other. A run that publishes is never stopped half way.
+concurrency: {group: site, cancel-in-progress: false}
+
+jobs:
+  # This job reads what people wrote, so it has no right to change anything.
+  build:
+    if: github.event_name != 'repository_dispatch' || github.event.sender.login == 'pavedroads-pave[bot]'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    cache-mode: none
+    permissions: {contents: read, pages: read}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 26.15.1, package-manager-cache: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: '3.12'}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run tools
+      # GitHub knows the address of the site. It changes by itself on the day the site gets a name of its own.
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - run: npm run build
+        env: {SITE_URL: '${{ steps.pages.outputs.base_url }}'}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with: {path: .made/site}
+
+  # This job may publish, so it runs nothing of ours and reads nothing that a person wrote.
+  publish:
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    cache-mode: none
+    permissions: {pages: write, id-token: write}
+    environment: {name: github-pages, url: '${{ steps.site.outputs.page_url }}'}
+    steps:
+      - id: site
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

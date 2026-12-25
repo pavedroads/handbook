@@ -1,0 +1,49 @@
+---
+kind: do
+says: Every alarm, whom it calls, and what to do first.
+owner: platform
+look-again: 2027-03-25
+needs: [alarms]
+---
+
+# When it rings
+
+An alarm opens one issue with the label `alarm`. It says what fails, since when, and what was released last. It names whoever is on call.
+
+You are on call for the first time? Read [You are on call](../do/be-on-call.md) before your week begins.
+
+## An app is not well
+
+| Alarm | It rings when |
+|---|---|
+| [Calls fail](calls-fail.md) | more calls fail than the goal of the app allows |
+| [Calls are slow](calls-are-slow.md) | calls take longer than the app promises |
+| [No copy is ready](no-copy-ready.md) | nothing answers any more |
+| [The page does not open](page-does-not-open.md) | a page can't be reached from outside |
+| [A message waits](message-waits.md) | the oldest message of a worker waits longer than its goal |
+| [A job did not end well](job-did-not-end.md) | a job has no good end by its time |
+
+## The platform is not well
+
+| Alarm | It rings when |
+|---|---|
+| [No figures arrive](no-figures.md) | a cluster has sent nothing for five minutes |
+| [Pave is silent](pave-is-silent.md) | Pave has not worked for some minutes |
+| [A timed run is missing](timed-run-missing.md) | something that runs every hour or night did not end well |
+
+## Somebody may be where they should not be
+
+| Alarm | It rings when |
+|---|---|
+| [A start without a permit worked](start-without-permit-worked.md) | the hourly test got something started that should have been refused |
+| [Many blocked calls](many-blocked-calls.md) | one app knocks on many closed doors |
+| [A commit came past us](commit-came-past-us.md) | `main` of `org` or `guardrails` holds something that nobody agreed to |
+| [A strong account was used](strong-account-used.md) | somebody signed in with an emergency account |
+
+In public these three say only where to look. The rest stands behind our sign-in, because strangers read our issues too.
+
+## Good to know
+
+- Critical apps call day and night, standard ones in working hours. Low ones wait on the morning list. Development and staging call nobody.
+- The same trouble opens no second issue. A partner that is down gives one alarm, not one for each app.
+- Close the issue when it is over. It opens again by itself when the trouble goes on.

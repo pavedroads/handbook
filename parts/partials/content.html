@@ -1,0 +1,7 @@
+{#- The kind of page above the title, and below it what does not run yet. Derived from Zensical (MIT). -#}
+{% include "partials/actions.html" %}
+{% if page.meta and page.meta.kind and not page.is_homepage %}
+  <p class="kind kind--{{ page.meta.kind }}">{{ page.meta.kind_says }}</p>
+{% endif %}
+{{ page.content }}
+{% include "partials/feedback.html" %}
