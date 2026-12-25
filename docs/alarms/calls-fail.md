@@ -8,7 +8,7 @@ needs: [alarms]
 
 # Alarm: calls fail
 
-**It says:** "4 in 100 calls to refunds have failed since 02:36."
+**It says:** "refunds-api: calls fail 40 times faster than its goal allows."
 
 **It rings when** a month's allowed failures would be used up in days: 14.4 times too fast over one hour and five minutes, or 6 times too fast over six hours and 30 minutes. At least ten calls went wrong.
 

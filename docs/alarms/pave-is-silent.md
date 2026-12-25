@@ -8,7 +8,7 @@ needs: [alarms, more-alarms, by-hand]
 
 # Alarm: Pave is silent
 
-**It says:** "Pave has not asked GitHub since 02:36", or another part of its work.
+**It says:** "Pave does not say that it is alive: it answers 503." Or: "Pave does not answer." Or it names what stands still: "A part of Pave stands still: papers."
 
 ## Do this first
 

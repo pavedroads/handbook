@@ -8,7 +8,7 @@ needs: [alarms]
 
 # Alarm: no copy is ready
 
-**It says:** "No copy of refunds is ready since 02:36."
+**It says:** "refunds-api: no copy is ready."
 
 Customers get an error now.
 

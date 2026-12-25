@@ -8,7 +8,7 @@ needs: [alarms]
 
 # Alarm: a job did not end well
 
-**It says:** "payouts/payout-file has no good end since 02:30. It should have ended by 03:15."
+**It says:** "payouts-payout-file: no good end 45m 0s after its time."
 
 ## Do this first
 

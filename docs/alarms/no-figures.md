@@ -8,7 +8,7 @@ needs: [alarms]
 
 # Alarm: no figures arrive
 
-**It says:** "No figures from production for five minutes."
+**It says:** "No figures arrive from production: the sign that rings all the time is missing. Until they do, the other alarms there are blind."
 
 This silence is an alarm because every other alarm comes from figures. While they are missing, nothing else can ring.
 

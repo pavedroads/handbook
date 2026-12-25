@@ -8,7 +8,7 @@ needs: [alarms, more-alarms]
 
 # Alarm: calls are slow
 
-**It says:** "Calls to refunds take 2.1 s. The goal is 500 ms."
+**It says:** "refunds-api: 5 of 100 calls take longer than 2.6 seconds."
 
 ## Do this first
 
