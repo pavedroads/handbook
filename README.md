@@ -1,16 +1,14 @@
 # handbook
 
-How to learn, do, look up and understand everything on the platform, from the invitation to a first change live on the same day.
+How to learn, do, look up and understand everything on the platform, from the invitation to a first change live on the same day. What it promises, and how far it is: [the spec](openspec/changes/write-the-handbook/proposal.md), [how it is built](openspec/changes/write-the-handbook/design.md), and [what is done and what is not](openspec/changes/write-the-handbook/tasks.md).
 
 **Read it at <https://pavedroads.github.io/handbook/>.** On the day the name `pavedroads.dev` leads there, that is its address. Every link works at both.
 
 It is for everybody who builds on the platform, and most of all for somebody on their first day. When `pave` says no or an alarm rings, the address in the message leads to a page here.
 
-**Start with the spec.** [Why and what](openspec/changes/write-the-handbook/proposal.md), [how](openspec/changes/write-the-handbook/design.md), [what is done and what is not](openspec/changes/write-the-handbook/tasks.md). It was written first, and it is what we build against.
-
 ## Try it in five minutes
 
-You need Node 26 and Python 3.12.
+You need Node 26 and Python 3.12, on Debian and Ubuntu with the package `python3-venv`.
 
 ```console
 $ npm ci --ignore-scripts
