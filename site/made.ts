@@ -1,11 +1,14 @@
 // Pages that nobody writes: each is made from a contract or a list, every time the site is built.
+import { contractPages } from './contracts.ts'
+import { lists } from './lists.ts'
 import type { Page } from './pages.ts'
 import type { Thing } from './runs.ts'
 
-type Made = { pages: Page[], files: Map<string, string> }
+export type Made = { pages: Page[], files: Map<string, string> }
 
-export function made(things: Map<string, Thing>): Made {
-  return { pages: [whatRuns(things)], files: new Map() }
+export async function made(things: Map<string, Thing>): Promise<Made> {
+  const { pages, files } = contractPages()
+  return { pages: [whatRuns(things), ...await lists(), ...pages], files }
 }
 
 function whatRuns(things: Map<string, Thing>): Page {

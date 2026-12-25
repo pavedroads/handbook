@@ -54,12 +54,18 @@
     - look-up/index.md
     - look-up/what-runs-today.md
     - look-up/commands.md
+    - look-up/exit-codes.md
     - look-up/types.md
     - look-up/who-can-do-what.md
     - look-up/addresses.md
     - look-up/words.md
     - look-up/where-to-write-what.md
     - look-up/repositories.md
+    - look-up/images.md
+    - Contracts:
+        - schemas/index.md
+        - schemas/app-file/v1/index.md
+        - schemas/
 - Understand:
     - understand/index.md
     - understand/what-is-real.md

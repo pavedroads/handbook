@@ -40,3 +40,5 @@
 .md-typeset table:not([class]) th { min-width: 5rem; }
 /* Whoever uses the keyboard always sees where they are. */
 :focus-visible { outline: 3px solid var(--kind-look-up); outline-offset: 2px; border-radius: .15rem; }
+/* A key or a command in the first column stays in one piece. */
+.md-typeset table:not([class]) td:first-child code { white-space: nowrap; word-break: normal; }

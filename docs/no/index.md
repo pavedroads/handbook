@@ -8,17 +8,7 @@ needs: [command]
 
 # When Pave says no
 
-A good no says whose turn it is. Look at the exit code first. It stands at the end of the answer, and a script reads it with `$?`.
-
-| Exit code | Whose turn | In one sentence |
-|---|---|---|
-| 0 | nobody's | It is done |
-| 3 | yours | Mend what you typed or wrote, and try again |
-| 4 | yours | Sign in again |
-| 5 | somebody else's | They have the role, you don't |
-| 6 | a rule's, or a limit's | The answer names the rule, the fix and who decides |
-| 9 | ours | The platform failed. It is not you |
-| 10 | time's | Accepted, and not ready yet |
+A good no says whose turn it is. Look at the [exit code](../look-up/exit-codes.md) first: it is the number at the end of the answer.
 
 After every no but 9, nothing was made and nothing was changed. After a 9 the answer says what is done and what is not.
 
