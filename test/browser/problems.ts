@@ -1,0 +1,51 @@
+// Runs inside the page. Says what a visitor would trip over: a page that is too wide, words that are too pale, and words that leave their box.
+
+export function problems(): string[] {
+  const wrong: string[] = [], root = document.documentElement
+  if (root.scrollWidth > innerWidth + 1) wrong.push(`it is ${root.scrollWidth} wide on a screen of ${innerWidth}`)
+
+  // ---- colours, as the browser paints them
+  const pen = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true })!
+  const known = new Map<string, number[]>()
+  const colour = (text: string) => {
+    if (!known.has(text)) { pen.clearRect(0, 0, 1, 1); pen.fillStyle = text; pen.fillRect(0, 0, 1, 1); const [r, g, b, a] = pen.getImageData(0, 0, 1, 1).data; known.set(text, [r!, g!, b!, a! / 255]) }
+    return known.get(text)!
+  }
+  const over = (top: number[], below: number[], share = 1) => { const a = top[3]! * share; return [0, 1, 2].map(i => top[i]! * a + below[i]! * (1 - a)).concat(1) }
+  const light = (c: number[]) => { const [r, g, b] = c.slice(0, 3).map(v => v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4); return 0.2126 * r! + 0.7152 * g! + 0.0722 * b! }
+  const contrast = (a: number[], b: number[]) => { const [x, y] = [light(a), light(b)].sort((m, n) => n - m) as [number, number]; return (x + 0.05) / (y + 0.05) }
+  const behind = (element: Element | null): number[] => {
+    if (!element) return colour(getComputedStyle(document.documentElement).backgroundColor)[3] ? colour(getComputedStyle(document.documentElement).backgroundColor) : [255, 255, 255, 1]
+    const own = colour(getComputedStyle(element).backgroundColor)
+    return own[3] === 1 ? own : own[3] === 0 ? behind(element.parentElement) : over(own, behind(element.parentElement))
+  }
+  const pale = new Set<string>()
+  const say = (text: string, ratio: number, needs: number) => { if (ratio < needs - 0.05) pale.add(`"${text.trim().replace(/\s+/g, ' ').slice(0, 40)}" is too pale: ${ratio.toFixed(1)}, it needs ${needs}`) }
+
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+  for (let node = texts.nextNode(); node; node = texts.nextNode()) {
+    const element = node.parentElement!
+    if (!node.textContent!.trim() || element.closest('svg, script, style, noscript, [hidden], [aria-hidden="true"], [inert]')) continue
+    const box = element.getBoundingClientRect(), look = getComputedStyle(element)
+    if (!box.width || !box.height || look.visibility !== 'visible' || !element.checkVisibility({ opacityProperty: true })) continue
+    let share = 1
+    for (let up: Element | null = element; up; up = up.parentElement) share *= Number(getComputedStyle(up).opacity)
+    const back = behind(element), size = parseFloat(look.fontSize), big = size >= 24 || (size >= 18.6 && Number(look.fontWeight) >= 700)
+    say(node.textContent!, contrast(over(colour(look.color), back, share), back), big ? 3 : 4.5)
+  }
+
+  // ---- drawings: words stay in their box, and can be read on it
+  for (const drawing of document.querySelectorAll('.drawing svg')) {
+    const boxes = [...drawing.querySelectorAll('rect')].map(rect => ({ at: rect.getBoundingClientRect(), fill: colour(getComputedStyle(rect).fill) }))
+    for (const text of drawing.querySelectorAll('text')) {
+      const at = text.getBoundingClientRect(), x = at.left + at.width / 2, y = at.top + at.height / 2
+      const own = boxes.filter(({ at: box }) => x > box.left && x < box.right && y > box.top && y < box.bottom)
+      const nearest = own.at(-1)
+      if (nearest && (at.left < nearest.at.left || at.right > nearest.at.right || at.top < nearest.at.top - 1 || at.bottom > nearest.at.bottom + 1)) wrong.push(`in the drawing "${text.textContent}" leaves its box`)
+      const back = own.reduce((below, { fill }) => over(fill, below), behind(drawing.parentElement))
+      const parts = text.querySelector('tspan') ? text.querySelectorAll('tspan') : [text]
+      for (const part of parts) say(part.textContent!, contrast(over(colour(getComputedStyle(part).fill), back), back), 4.5)
+    }
+  }
+  return [...wrong, ...[...pale].slice(0, 6)]
+}

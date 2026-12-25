@@ -142,6 +142,7 @@ function best(contract: string): [string, string][] {
   return [['refunds/app.yaml', readFileSync(join(specs, 'company/refunds/app.yaml'), 'utf8')]]
 }
 
+// Examples and mistakes stay out of the search. Whoever looks for "payout file" wants the page that helps, not the tenth example that names it.
 function page(contract: string): Page {
   const [title, says] = titles[contract] ?? []
   if (!title || !says) throw new Error(`The contract ${contract} of specs has no title for its page. Add it to site/contracts.ts.`)
@@ -149,7 +150,7 @@ function page(contract: string): Page {
   const files = readdirSync(home).filter(name => name.endsWith('.schema.json')).sort()
   const body = [`# ${title}`, '', says, '']
   const shown = best(contract)
-  if (shown.length) body.push('## Example', '', ...shown.flatMap(([file, text]) => [`From the invented company, \`${file}\`:`, '', '```yaml', text.trimEnd(), '```', '']))
+  if (shown.length) body.push('## Example { data-search-exclude }', '', ...shown.flatMap(([file, text]) => [`From the invented company, \`${file}\`:`, '', '```yaml', text.trimEnd(), '```', '']))
   for (const name of files) {
     const schema = read(join(home, name))
     if (schema.description && files.length > 1) body.push(`## ${schema.title}`, '', schema.description, '')
@@ -163,7 +164,7 @@ function page(contract: string): Page {
     body.push(...all.flatMap(table => show(table, 'At the top of the file')))
   }
   const wrong = readdirSync(home).includes('mistakes.yaml') ? (parse(readFileSync(join(home, 'mistakes.yaml'), 'utf8')) as { what: string, says?: string[] }[]).filter(one => one.says?.length) : []
-  if (wrong.length) body.push('## What people get wrong', '', 'Each of these is a test. The answer comes with the line.', '', '| What somebody wrote | What they read |', '|---|---|', ...wrong.map(({ what, says = [] }) => `| ${cell(what)} | ${cell(says.map(one => one.replace(/^line \d+: /, '')).join(' '))} |`), '')
+  if (wrong.length) body.push('## What people get wrong { data-search-exclude }', '', 'Each of these is a test. The answer comes with the line.', '', '| What somebody wrote | What they read |', '|---|---|', ...wrong.map(({ what, says = [] }) => `| ${cell(what)} | ${cell(says.map(one => one.replace(/^line \d+: /, '')).join(' '))} |`), '')
   body.push('## For programs', '', `The same as JSON Schema: ${files.map(name => `[${name}](${name})`).join(', ')}. The address of this page does not change while the version is \`v1\`.`, '')
   return { file: `schemas/${contract}/v1/index.md`, kind: 'look-up', title, says, needs: [], madeFrom: { repository: 'specs', file: `contracts/${contract}/v1/${files[0] ?? ''}` }, body: body.join('\n') }
 }
