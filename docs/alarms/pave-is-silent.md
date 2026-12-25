@@ -3,7 +3,7 @@ kind: do
 says: Pave has not worked for some minutes. Apps run, and only changes wait.
 owner: platform
 look-again: 2027-03-25
-needs: [alarms, more-alarms, by-hand]
+needs: [alarms, by-hand]
 ---
 
 # Alarm: Pave is silent
@@ -13,8 +13,8 @@ needs: [alarms, more-alarms, by-hand]
 ## Do this first
 
 1. Take a breath. Every app runs without Pave.
-2. Is a release on its way? The shares of the calls stay where they are. If the new version does worse, [go back by hand](../do/go-back-by-hand.md).
-3. Look at what is silent. Pave tells the last good moment of each part: `http://api.pavedroads.localhost:7080/v1/heartbeat`. Two of the names need a word:
+2. Is a release on its way? A program of its own takes its steps, and goes on while the rest of Pave is away. It is called `releases` in the list of step 3. If that one is silent too, the shares of the calls stay where they are. If the new version then does worse, [go back by hand](../do/go-back-by-hand.md).
+3. Look at what is silent. Pave tells the last good moment of each part: `http://api.pavedroads.localhost:7080/v1/heartbeat`. Two more of the names need a word:
     - `papers` are the orders that end a sign-in. **Somebody who was put out may still be in, so tell Security at once.**
     - `outside` is the copy of our run records. They are still written, and the copy waits.
 4. Call Platform, in working hours or at once when somebody waits for a fix.
@@ -23,7 +23,7 @@ needs: [alarms, more-alarms, by-hand]
 
 | Waits | Goes on |
 |---|---|
-| new apps, releases, yeses that Pave asks for | every app |
+| new apps, new releases, yeses that Pave asks for | every app, and a release that is on its way |
 | the hourly checks. GitHub's own timer should start them later, and has not done it once so far | going back and stopping by hand |
 
 ## Afterwards

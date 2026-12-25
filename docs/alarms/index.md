@@ -51,6 +51,6 @@ In public these alarms say only where to look. The rest stands behind our sign-i
 ## Good to know
 
 - Critical apps open an issue day and night, standard ones in working hours. Low ones wait on the morning list. Development and staging open none.
-- The same trouble opens no second issue. A partner that is down gives one alarm, not one for each app.
+- The same trouble opens no second issue. A program without a copy and its page that does not open are one. No alarm knows our partners yet: when a bank is down, each app that needs it rings by itself.
 - An issue closes by itself five minutes after the trouble is over, and says how long it took. You close nothing by hand.
 - The trouble comes back within a day? Then the same issue opens again. A program that falls over all night is one issue, not ten.

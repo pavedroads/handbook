@@ -13,7 +13,7 @@ The platform is built so that customers do not need it. If all of our own progra
 | Down | Apps | New versions | Going back | What you do |
 |---|---|---|---|---|
 | **GitHub** | run | wait | works with `pave` | wait |
-| **Pave** | run | wait | by hand, whoever is on call | wait, or [go back by hand](../do/go-back-by-hand.md) |
+| **Pave** | run | wait. One that is on its way goes on | by hand, whoever is on call | wait, or [go back by hand](../do/go-back-by-hand.md) |
 | **Platform cluster** | run | wait | by hand | as above |
 | **Approval machine** | run | wait, because nobody can say yes | works with `pave` | wait |
 | **Figures** | run | wait, and a release on its way goes back | works | call Platform |
