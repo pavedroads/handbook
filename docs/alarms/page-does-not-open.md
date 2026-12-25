@@ -15,10 +15,10 @@ We open the page from outside every minute, as a visitor would.
 ## Do this first
 
 1. Open it yourself, from another network than usual, such as your phone.
-2. It opens for you? Then look at where it was asked from. The issue names both places.
+2. It opens for you? We ask from one place, the approval machine. Then the way from there is broken, or the page answers and says that it is not well.
 3. It does not open, and the app is healthy? Then the way in is broken, not the app. Do other pages open? If not, call Platform: it is the gateway.
 4. Was there a release of this app? [Go back a version](../do/go-back-a-version.md).
 
 ## It is over when
 
-The page opens from both places for 30 minutes.
+The page has opened for five minutes. The issue closes by itself and says how long it took.

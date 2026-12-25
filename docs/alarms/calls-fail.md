@@ -31,4 +31,4 @@ needs: [alarms]
 
 ## It is over when
 
-The figures are below the goal for 30 minutes. Write two sentences into the issue, and close it.
+Calls are within the goal again. The issue closes by itself and says how long it took. Write two sentences into it: what was it, and what helped?

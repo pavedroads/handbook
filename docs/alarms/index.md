@@ -29,6 +29,7 @@ You are on call for the first time? Read [You are on call](../do/be-on-call.md) 
 |---|---|
 | [No figures arrive](no-figures.md) | a cluster has sent nothing for five minutes |
 | [Pave is silent](pave-is-silent.md) | Pave has not worked for some minutes |
+| [Nobody looks from outside](nobody-looks.md) | the machine that sends all alarms has given no sign for half an hour |
 | [A timed run is missing](timed-run-missing.md) | something that runs every hour or night did not end well |
 
 ## Somebody may be where they should not be
@@ -48,4 +49,5 @@ In public these alarms say only where to look. The rest stands behind our sign-i
 
 - Critical apps call day and night, standard ones in working hours. Low ones wait on the morning list. Development and staging call nobody.
 - The same trouble opens no second issue. A partner that is down gives one alarm, not one for each app.
-- Close the issue when it is over. It opens again by itself when the trouble goes on.
+- An issue closes by itself five minutes after the trouble is over, and says how long it took. You close nothing by hand.
+- The trouble comes back within a day? Then the same issue opens again. A program that falls over all night is one issue, not ten.
