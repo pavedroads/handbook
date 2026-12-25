@@ -14,9 +14,10 @@ needs: [create]
 
 **What to do now**
 
-- 20 letters at most.
+- 20 letters at most. That is for the app. Its repository gets a longer name by itself, such as `app-api-gift-cards`.
 - Small letters, digits and hyphens. It begins with a letter.
-- Some words are taken: `team`, `partner`, `public`, `staff`, `agents`, the three environments, and our own tools.
+- Some words are taken: `team`, `partner`, `public`, `staff`, `agents`, the three environments, and what our own tools and programs are called.
+- No name begins with `app-` or `team-`. [Our repositories](https://pavedroads.github.io/handbook/look-up/repositories/#how-they-are-called) begin like that.
 - Names that begin with `practice-` are for practice only.
 - "Would clash" means that two names would become the same one inside the engine. Change one letter that people can hear.
 

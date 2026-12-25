@@ -19,7 +19,7 @@ A team can start with one person. That person leads it and is its first approver
     ```
 
 3. One person from Security agrees. The buddy team hears of it, and nothing waits for it.
-4. A minute later you have a team on GitHub, a board and a wiki with five pages to begin with.
+4. A minute later you have a team on GitHub, a board, and a wiki with five pages to begin with. The wiki is the repository `team-merchants`.
 5. Add your people:
 
     <!-- try: run, as ines-carvalho -->

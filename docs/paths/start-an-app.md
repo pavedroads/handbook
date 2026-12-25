@@ -19,7 +19,7 @@ You need: `pave`, and a team in which you are engineer or approver.
     $ pave login
     ```
 
-2. Choose a type. Ask who starts the work: another program (`api`), a person in a browser (`web`), a message (`worker`), or the clock (`job`). Leave `--type` out, and Pave asks you.
+2. Choose a type. Ask who starts the work: another program (`api`), a person in a browser (`web`), a message (`worker`), or the clock (`job`). Leave `--type` out, and Pave asks you. The type also stands in the name of the repository, for good.
 
 3. See what would be made, and what it costs:
 
@@ -27,6 +27,18 @@ You need: `pave`, and a team in which you are engineer or approver.
     ```console
     $ pave app create gift-cards --type api --plan
     ```
+
+    <!-- try: printed by Pave, with gift-cards in place of lunch -->
+    ```text
+    Plan, from the path "start an app":
+    + repository pavedroads/app-api-gift-cards
+    + owner checkout (approvers: Sofia and Yuki)
+    + starter code in Node, with one component api
+    + runs at http://gift-cards.development.pavedroads.localhost:7080
+    + cost about £14 a month
+    ```
+
+    The app is called `gift-cards`. Only its repository has the longer name: [how repositories are called](https://pavedroads.github.io/handbook/look-up/repositories/#how-they-are-called).
 
 4. Make it. Pave asks for the purpose, how much it matters, and what data it holds:
 
@@ -44,7 +56,7 @@ You need: `pave`, and a team in which you are engineer or approver.
 
 ## What you have now
 
-- a repository with working code, tests and a pipeline
+- a repository, `app-api-gift-cards`, with working code, tests and a pipeline, and a copy of it in a folder of that name
 - an app that answers at `http://gift-cards.development.pavedroads.localhost:7080`
 - a page in the portal, with logs and figures
 - an owner: your team

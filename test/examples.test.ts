@@ -4,6 +4,7 @@
 //   try: run, and answer --purpose "..."  the same, and these are the answers to what Pave asks
 //   try: run, and type some words         the same, and this is typed where the command shows nothing
 //   try: run, exit 6                      the page shows a no, so the command has to end with this code
+//   try: printed by Pave, with A in place of B   the page shows what comes out. docs/start.md of pave has the same lines, and a test there compares them with the real Pave
 //   try: read, because ...                the command can't run here, so only its words and flags are checked
 //   try: app check, with A in place of B  the page shows what pave app check says to this mistake in the file of refunds
 //   try: lines of app-file                the lines go into the whole file of refunds, and the contract checks it
@@ -11,18 +12,20 @@
 //   try: shown, because ...               there is nothing to try
 // The pages of the first day have a few more, because somebody works on one app there: see tutorial.test.ts.
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { checkFile, readCompany } from '@pavedroads/specs'
 import { StandIn } from '@pavedroads/specs/stand-in'
 import { parse, stringify } from 'yaml'
+import { fileOfApp } from '../site/contracts.ts'
 import { commandList } from '../site/lists.ts'
 import { folderOf } from '../site/on-main.ts'
 import { readPages } from '../site/pages.ts'
 import { examplesOf, type Example } from './examples.ts'
 
-const forms = /^(run(, as [a-z-]+)?(, and answer --.+|, and type .+|, exit \d+)?|read, because .+|app check, with \S+ in place of \S+|lines of (app-file( of \S+)?|team-file)|shown, because .+|run in the app(, and the last one fails)?|written (at the end of \S+|into \S+, (above|in place of) .+)|the app answers at \S+|pave app check answers, with .+ in place of .+)$/
+const forms = /^(run(, as [a-z-]+)?(, and answer --.+|, and type .+|, exit \d+)?|printed by Pave, with \S+ in place of \S+|read, because .+|app check, with \S+ in place of \S+|lines of (app-file( of \S+)?|team-file)|shown, because .+|run in the app(, and the last one fails)?|written (at the end of \S+|into \S+, (above|in place of) .+)|the app answers at \S+|pave app check answers, with .+ in place of .+)$/
 const company: Record<string, string> = readCompany(fileURLToPath(new URL('company', import.meta.resolve('@pavedroads/specs'))))
 
 const written = readPages(join(import.meta.dirname, '../docs'))
@@ -97,12 +100,27 @@ describe('Every example is run', () => {
     for (const { at, how, text } of examples) {
       const [, now, before] = /^app check, with (\S+) in place of (\S+)$/.exec(how) ?? []
       if (!now || !before) continue
-      const file = company['refunds/app.yaml']!.replace(before, now)
+      const file = fileOfApp('refunds')[1].replace(before, now)
       const { lines } = compared({ folder: '/nowhere', file: '', text: file, app: readApp(file) }, company)
       assert.equal(text, lines.slice(0, text.split('\n').length).join('\n'), at)
     }
   })
+
+  test('what Pave prints is what its own page shows', () => {
+    const start = readFileSync(join(pave, 'docs/start.md'), 'utf8'), shown = examples.filter(({ how }) => how.startsWith('printed by Pave'))
+    assert.ok(shown.length > 0)
+    assert.deepEqual(shown.flatMap(example => notPrinted(example, start)), [])
+    assert.deepEqual(notPrinted({ ...shown[0]!, at: 'here', text: shown[0]!.text.replace('/app-api-', '/') }, start), ['here: Pave says "+ repository pavedroads/app-api-gift-cards"'])
+  })
 })
+
+/** The lines that Pave prints in another way, by its own page. That one cuts a long address: http://lunch.development.… And the price hangs on the answers. */
+function notPrinted({ at, how, text }: Example, page: string): string[] {
+  const [, now, before] = /, with (\S+) in place of (\S+)$/.exec(how)!, mine = text.split('\n'), theirs = page.replaceAll(before!, now!).split('\n'), first = theirs.indexOf(mine[0]!)
+  if (first < 0) return [`${at}: Pave never says "${mine[0]}"`]
+  const same = (line: string, there: string) => line.replace(/£\d+/, '£') === there.replace(/£\d+/, '£') || (there.endsWith('…') && line.startsWith(there.slice(0, -1)))
+  return mine.flatMap((line, i) => (same(line, theirs[first + i]!) ? [] : [`${at}: Pave says "${theirs[first + i]}"`]))
+}
 
 /** An app as it is after its first day: one component, and nothing that it keeps. */
 const begun = 'apiVersion: pavedroads.dev/v1\nkind: App\nname: refunds\nowner: checkout\npurpose: Gives a customer their money back\ntier: critical\ndata: confidential\ncomponents:\n  api:\n    type: api\n'
@@ -115,8 +133,8 @@ const unknown = (list: Example[]) => list.flatMap(example => typed(example).flat
 const wrongLines = (list: Example[]) => list.flatMap(({ at, how, text }) => {
   const [, contract, app = 'refunds'] = /^lines of (\S+)(?: of (\S+))?$/.exec(how) ?? []
   if (!contract) return []
-  const file = contract === 'app-file' ? `${app}/app.yaml` : 'org/teams/checkout.yaml'
-  return checkFile(file, stringify(together(parse(company[file]!), parse(text)))).problems.map(({ message }: { message: string }) => `${at}: ${message}`)
+  const [file, whole] = contract === 'app-file' ? fileOfApp(app) : ['org/teams/checkout.yaml', company['org/teams/checkout.yaml']!]
+  return checkFile(file, stringify(together(parse(whole), parse(text)))).problems.map(({ message }: { message: string }) => `${at}: ${message}`)
 })
 
 function together(whole: any, more: any): any {

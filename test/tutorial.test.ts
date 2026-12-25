@@ -14,16 +14,20 @@ import { createInterface } from 'node:readline'
 import { test, type TestContext } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { readCompany } from '@pavedroads/specs'
+import { appRepository } from '@pavedroads/specs/words'
 import { folderOf } from '../site/on-main.ts'
 import { readPages } from '../site/pages.ts'
 import { examplesOf } from './examples.ts'
+
+/** Pave copies the repository into a folder of the same name. */
+const repository = appRepository('api', 'practice-owen')
 
 test('Owen breaks the practice app, and every step of the first morning works with the code of a new app', { timeout: 100_000 }, async t => {
   const [paths, pave] = await Promise.all([folderOf('golden-paths'), folderOf('pave')])
   const [{ make }, { compared }, { readApp }] = await Promise.all([`${paths}/start/make.js`, `${pave}/command/do/check.ts`, `${pave}/command/app-file.ts`].map(file => import(file)))
   const { folder, app, sh } = appOf(t, make({ name: 'practice-owen', owner: 'checkout', purpose: 'To learn how things work here', tier: 'low', data: 'internal', type: 'api', language: 'node' }))
   const company = readCompany(fileURLToPath(new URL('company', import.meta.resolve('@pavedroads/specs'))))
-  company['org/repositories.yaml'] += 'practice-owen: checkout\n'
+  company['org/repositories.yaml'] += `${repository}: checkout\n`
   const change = (file: string, how: (text: string) => string) => writeFileSync(join(app, file), how(readFileSync(join(app, file), 'utf8')))
   const swap = (text: string, before: string, now: string) => { assert.equal(text.split(before).length, 2, `"${before}" stands there once`); return text.replace(before, () => now) }
 
@@ -44,7 +48,7 @@ test('Owen breaks the practice app, and every step of the first morning works wi
     else if (how.startsWith('the app answers')) assert.equal((await ask(t, app, how.split(' ').at(-1)!)).text, text, at)
     else if (now) {
       const file = swap(readFileSync(join(app, 'app.yaml'), 'utf8'), before!, now)
-      const { lines } = compared({ folder: '/nowhere', file: '', text: file, app: readApp(file) }, company)
+      const { lines } = compared({ folder: app, file: join(app, 'app.yaml'), text: file, app: readApp(file) }, company)
       assert.equal(text, lines.slice(0, text.split('\n').length).join('\n'), at)
     }
     // What the page says next: "Run npm test again. Now every test is green."
@@ -59,7 +63,7 @@ test('Owen breaks the practice app, and every step of the first morning works wi
 
 /** An app in Git, with a stand-in for GitHub beside it. */
 function appOf(t: TestContext, files: Map<string, string>) {
-  const folder = mkdtempSync(join(tmpdir(), 'first-day-')), app = join(folder, 'practice-owen')
+  const folder = mkdtempSync(join(tmpdir(), 'first-day-')), app = join(folder, repository)
   t.after(() => rmSync(folder, { recursive: true, force: true }))
   // Without this the tests of the app think that they are a part of ours.
   const { NODE_TEST_CONTEXT, ...rest } = process.env

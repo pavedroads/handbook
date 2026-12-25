@@ -10,20 +10,22 @@ needs: [bring, custom]
 
 You need: the code in a repository, and a team that owns it.
 
-1. In the repository, ask for what would happen:
+1. Ask an owner of our organisation on GitHub to bring the repository in. It gets [a name like all others](https://pavedroads.github.io/handbook/look-up/repositories/#how-they-are-called) on the way, here `app-api-reports`. Old links to it still work.
+
+2. In the repository, ask for what would happen:
 
     <!-- try: run, and answer --purpose "Counts what we sold" --tier standard --data internal -->
     ```console
     $ pave app create reports --type api --plan
     ```
 
-2. Run it without `--plan`. Pave opens one pull request with two files: `app.yaml` and the pipeline. It touches nothing else.
+3. Run it without `--plan`. Pave opens one pull request with two files: `app.yaml` and the pipeline. It touches nothing else.
 
-3. Read `app.yaml` and fill in what Pave could not know: who may call the app, whom it calls, and what it keeps.
+4. Read `app.yaml` and fill in what Pave could not know: who may call the app, whom it calls, and what it keeps.
 
-4. If your Dockerfile has another shape than ours, the component gets the type `custom`. That leaves the path. The rules stay on, and somebody from Security agrees to that line. Each month we ask you what was missing.
+5. If your Dockerfile has another shape than ours, the component gets the type `custom`. That leaves the path. The rules stay on, and somebody from Security agrees to that line. Each month we ask you what was missing.
 
-5. Merge. The app comes to development, then to staging. Move your data and your users when you are ready.
+6. Merge. The app comes to development, then to staging. Move your data and your users when you are ready.
 
 ## If it fails
 

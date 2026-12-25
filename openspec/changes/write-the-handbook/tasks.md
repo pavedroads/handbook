@@ -26,6 +26,7 @@ A task gets its tick when its whole test has passed. Each open one says what is 
 - [x] 3.2 Make the pages for every kind of file, for the rules, the types and the paths. Compare their number with the files they come from. Seen on 25 December: as many pages as cards, and a test counts them each time.
 - [x] 3.3 Edit a made page by hand. The change is refused, and the answer names the file to change. Seen on 25 December, by the test "Tom mends the wrong file".
 - [ ] 3.4 Write a page for each refusal that Pave can give. Take one away, and see that the next version of Pave can't go out. Open: every refusal has its page, and a test here reads which pages our other repositories name. The check in `pave` before a version is missing.
+- [x] 3.5 Say on one page how a repository is called, and lead there from every page where somebody asks. Put an old name into a link, and a second explanation into another page. See that both are refused. Seen on 25 December, by the tests "Owen looks for the code of payments" and "a link to one of our repositories leads straight there".
 
 ## 4. Pages that people write
 

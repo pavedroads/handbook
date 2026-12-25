@@ -3,10 +3,10 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
 import { pageOf, words } from '@pavedroads/specs'
-import { stringify } from 'yaml'
+import { parse, stringify } from 'yaml'
 import { drawings } from '../drawings/all.ts'
 import { onTop, withNote, withOurLinks } from '../site/make.ts'
-import { commandList, commandPage } from '../site/lists.ts'
+import { commandList, commandPage, notDescribed, repositoryPage } from '../site/lists.ts'
 import { made } from '../site/made.ts'
 import { onMain } from '../site/on-main.ts'
 import { nav } from '../site/nav.ts'
@@ -111,6 +111,22 @@ describe('What a contract says is not written again', () => {
     // Each type stands there twice: what it is for, and which version is new today.
     assert.deepEqual([...body.matchAll(/^\| `([a-z]+)` \| [^0-9]/gm)].map(([, type]) => type).filter(type => all.includes(type!)).sort(), all)
     assert.deepEqual([...body.matchAll(/^\| `([a-z]+)` \| \d+\.\d+\.\d+ \|/gm)].map(([, type]) => type).sort(), all)
+  })
+  test('Owen looks for the code of payments', () => {
+    const { body } = repositoryPage('app-api-payments: {team: checkout, was: payments}\napp-web-old-shop: {team: merchants, retired: 2027-03-01}\npave: platform\nteam-checkout: checkout\n')
+    assert.match(body, /^\| `payments` \| \[app-api-payments\]\(https:\/\/github\.com\/pavedroads\/app-api-payments\) \| Checkout \|$/m)
+    assert.match(body, /^\| `old-shop`, ended 2027-03-01 \| \[app-web-old-shop\]\(\S+\) \| Merchants \|$/m)
+    assert.match(body, /^\| `app-<type>-<app>` \| .+ \| `app-api-payments` \|$/m, 'the pattern is the one of specs')
+    assert.match(repositoryPage('org: security\n.new: security\n').body, /^\| \[\.new\]\(\S+\) \| nobody has described it here yet \| Security \|$/m, 'a new repository never stops the site')
+    assert.ok(!page('look-up/repositories.md').body.includes(notDescribed), 'org has a new repository. Say in site/lists.ts what is in it')
+    // The pages where the question comes up lead to this one, and no page of ours explains it a second time.
+    for (const file of ['paths/start-an-app.md', 'learn/2-build.md', 'no/name-does-not-fit.md', 'look-up/words.md']) assert.match(page(file).body, /look-up\/repositories\/#how-they-are-called\)/, file)
+    assert.deepEqual(written.filter(({ body }) => body.includes('app-<type>-')).map(({ file }) => file), [])
+  })
+  test('a link to one of our repositories leads straight there, by the name that stands in org', async () => {
+    const list = parse((await onMain('org'))['repositories.yaml']!) as Record<string, unknown>
+    const lost = pages.flatMap(({ file, body }) => [...body.matchAll(/github\.com\/pavedroads\/(\.?[\w-]+(?:\.[\w-]+)*)/g)].filter(([, name]) => !Object.hasOwn(list, name!)).map(([link]) => `${file} leads to ${link}`))
+    assert.deepEqual([...new Set(lost)], [], 'org does not know this name. Has the repository got another one? The list: https://github.com/pavedroads/org/blob/main/repositories.yaml')
   })
   test('a link to a made page works on GitHub, and stays inside the site here', () => {
     const at = 'https://pavedroads.github.io/handbook', from = (body: string): Page => ({ file: 'no/x.md', kind: 'look-up', title: 'X', body, says: '', needs: [] })

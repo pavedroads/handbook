@@ -36,7 +36,7 @@ function whatRuns(things: Things): Page {
       'Each picture shows a page of the running platform, at the minute that stands below it. We cut it to the part that matters, and changed nothing. The firm, its people and its customers are invented. Click a picture to see it alone.', '',
       ...picturesPart(),
       '### An alarm', '',
-      'An alarm has no page of its own. It is an issue on GitHub, such as [the one about messages that waited](https://github.com/pavedroads/payments/issues/8). We had stopped the program that reads them, to hear it ring.', ''
+      'An alarm has no page of its own. It is an issue on GitHub, such as [the one about messages that waited](https://github.com/pavedroads/app-api-payments/issues/8). We had stopped the program that reads them, to hear it ring.', ''
     ].join('\n')
   }
 }

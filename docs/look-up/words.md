@@ -12,7 +12,7 @@ We use one word for one thing. If two words mean the same, a new colleague looks
 
 | We say | We mean | We don't say |
 |---|---|---|
-| **app** | what a team builds and answers for. One repository, one file `app.yaml` | service, system, project |
+| **app** | what a team builds and answers for. One [repository](https://pavedroads.github.io/handbook/look-up/repositories/#how-they-are-called), one file `app.yaml` | service, system, project |
 | **component** | a part of an app that runs: an api, a web page, a worker, a job | microservice |
 | **resource** | what an app keeps: a database, a topic, files | dependency |
 | **environment** | development, staging or production | stage, account, zone |

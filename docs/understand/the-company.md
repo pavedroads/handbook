@@ -32,6 +32,8 @@ A buddy team reads changes when nobody of the own team can. It is how somebody w
 | `payouts` | sends each café its money, once a night |
 | `merchant-app` | shows the café what came in |
 
+The code of each one is public, in [a repository of its own](https://pavedroads.github.io/handbook/look-up/repositories/#apps).
+
 ## Where £20 goes
 
 ![A guest pays £20 for lunch. £0.33 stay with the firm, and £19.67 go to the café.](../drawings/payment.svg){ .wide }

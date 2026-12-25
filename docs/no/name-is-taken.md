@@ -14,7 +14,7 @@ needs: [create]
 
 **What to do now**
 
-- Choose another name. Say what the app does: `refund-letters` is better than `refunds2`.
+- Choose another name. Say what the app does: `refund-letters` is better than `refunds2`. Another type does not help: there is only one `payments`.
 - Do you want the app that has the name? Its team stands in the answer. It can [give it to you](../do/give-an-app-back.md).
 
 **Nothing was made.**
