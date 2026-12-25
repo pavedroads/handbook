@@ -564,11 +564,12 @@ questions:
 
   I1:
     question: Can you tell which program acted, for whom, and what it was allowed to do?
-    answer: Yes, but for one thing. The record of a task names the agent, who answers for it, each step and the price. It does not name the level yet.
+    answer: Yes. The record of a task names the agent and who answers for it, its instructions, its level, each step and the price.
     page: understand/agents.md
     test: An agent makes a real change. The record names the agent, the person, the card and the level.
-    passed: no
-    built: A stand-in played the model, and the agent mended a red test of the practice app. Two people read the change, and it is on `main`. The record shows each file that the agent read.
+    seen: "A stand-in played the model, and the agent mended a red test of the practice app. Its record says who answers for it, at which level it stands, and why it might try here. It shows each file that the agent read. Two people read the change, and it is on `main`."
+    needs: [agents]
+    passed: 2026-12-25
 
   I2:
     question: Who checks what an agent has made, and can the agent get around that?
