@@ -37,11 +37,17 @@ export function problems(): string[] {
   // ---- drawings: words stay in their box, and can be read on it
   for (const drawing of document.querySelectorAll('.drawing svg')) {
     const boxes = [...drawing.querySelectorAll('rect')].map(rect => ({ at: rect.getBoundingClientRect(), fill: colour(getComputedStyle(rect).fill) }))
-    for (const text of drawing.querySelectorAll('text')) {
-      const at = text.getBoundingClientRect(), x = at.left + at.width / 2, y = at.top + at.height / 2
-      const own = boxes.filter(({ at: box }) => x > box.left && x < box.right && y > box.top && y < box.bottom)
-      const nearest = own.at(-1)
-      if (nearest && (at.left < nearest.at.left || at.right > nearest.at.right || at.top < nearest.at.top - 1 || at.bottom > nearest.at.bottom + 1)) wrong.push(`in the drawing "${text.textContent}" leaves its box`)
+    for (const text of drawing.querySelectorAll<SVGTextElement>('text')) {
+      const inside = () => {
+        const at = text.getBoundingClientRect(), x = at.left + Math.min(at.width / 2, 20), y = at.top + at.height / 2
+        const own = boxes.filter(({ at: box }) => x > box.left && x < box.right && y > box.top && y < box.bottom), nearest = own.at(-1)
+        return { own, fits: !nearest || (at.left >= nearest.at.left && at.right <= nearest.at.right && at.top >= nearest.at.top - 1 && at.bottom <= nearest.at.bottom + 1) }
+      }
+      const { own, fits } = inside()
+      // The letters of another computer are up to a sixth wider than ours. Spreading ours has the same effect.
+      text.style.letterSpacing = '0.09em'
+      if (!fits || !inside().fits) wrong.push(`in the drawing "${text.textContent}" leaves its box${fits ? ' where letters are wider' : ''}`)
+      text.style.letterSpacing = ''
       const back = own.reduce((below, { fill }) => over(fill, below), behind(drawing.parentElement))
       const parts = text.querySelector('tspan') ? text.querySelectorAll('tspan') : [text]
       for (const part of parts) say(part.textContent!, contrast(over(colour(getComputedStyle(part).fill), back), back), 4.5)

@@ -48,7 +48,7 @@ async function each(list: string[], open: () => ReturnType<typeof tab>, look: (p
 const none = (wrong: string[]) => assert.deepEqual(wrong, [], `\n${wrong.slice(0, 60).join('\n')}\n${wrong.length} in all`)
 
 describe('Everybody can read it', () => {
-  for (const screen of screens) for (const scheme of schemes) test(`every page on a ${screen.name}, ${scheme}`, async () => {
+  for (const screen of screens) for (const scheme of schemes) test(`every page on a ${screen.name}, ${scheme}`, { timeout: 120_000 }, async () => {
     none(await each(pages, () => tab(screen, scheme), page => page.evaluate(problems)))
   })
 })

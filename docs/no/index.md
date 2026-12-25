@@ -43,6 +43,7 @@ After every no but 9, nothing was made and nothing was changed. After a 9 the an
 - [Too old to go back to](too-old-to-go-back-to.md)
 - [Something would be lost](would-be-lost.md)
 - [Something private is in the change](something-private.md)
+- [A key got out](a-key-got-out.md)
 - [This base is not ours](base-not-ours.md)
 - [An action without its commit](action-without-commit.md)
 
