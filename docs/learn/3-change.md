@@ -63,7 +63,7 @@ So far your app answers one question: what it is. Teach it to greet.
 
 ## Check at your desk
 
-<!-- try: read, because it compares with the apps on GitHub, and there are none yet -->
+<!-- try: read, because it compares with the apps on GitHub -->
 ```console
 $ pave app check
 ```

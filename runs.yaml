@@ -15,7 +15,7 @@ clusters:
 steps:
   what: A new version gets 10, 50 and 100% of the calls, and goes back by itself when it fails
   runs: 2026-12-25
-  seen: A practice version that failed 4 of 100 calls on purpose went back after 51 seconds. The first change of an app with customers had a tenth of them one minute after the yes, and all of them after 21 minutes. No call was lost
+  seen: Two changes of apps in production went through all the steps in less than 54 minutes each, and no call was lost. In a third one we had put a mistake on purpose. It got a tenth of the calls and failed 3 of 59, while the old version failed none of 456. After 2 minutes and 34 seconds every call went back by itself, and its team was told. The customers were programs of ours
 stores:
   what: A database, a topic and files for an app, with a login for each component
   runs: 2026-12-25
@@ -28,6 +28,10 @@ signatures:
   what: The last check, so that the clusters start only what our own build signed and what keeps the rules
   runs: 2026-12-25
   seen: 29 ways to start something were asked in production. An app with both signatures was let in. An image that nobody signed, one without a yes, one of another app and a shell in a running program were refused, each with a sentence that says what to do. The two other clusters refuse too. Each hour a small program in production tries two forbidden things again, the first time at 06:17
+locks:
+  what: Locks on GitHub, so that nothing gets into `main` without a yes
+  runs: 2026-12-25
+  seen: In an app and in `deployments` we tried seven ways around the yes, as an owner and as our own program. A push, a merge and a file straight into `main` were among them. GitHub refused all of them. The five apps and `deployments` have this lock. Our own tools and lists don't have it yet
 copies:
   what: Copies of the images of others, signed by us
   runs: 2026-12-25
@@ -37,9 +41,9 @@ blocks:
   runs: 2026-12-25
   seen: A practice image was blocked. The copy that ran went on. When it had to start again, Kubernetes refused it and named the rule
 porthos:
-  what: Porthos, which looks at every image of ours
+  what: Porthos, which looks for flaws in our images
   runs: 2026-12-25
-  seen: It began its first daily round by itself at 05:00, looked at everything of ours that runs, and was through after 34 minutes. What it finds goes into a private list
+  seen: It began its first daily round by itself at 05:00, and was through after 34 minutes. It looked at every image of ours that runs but one, the image of our agents, which it took for somebody else's. The 56 images that others made, such as Keycloak and Cilium, it only names. What it finds goes into a private list
 command:
   what: The command `pave`
   runs: 2026-12-25
@@ -78,10 +82,14 @@ passes:
   what: A pass that says which app is calling, and an app that checks it
   runs: 2026-12-25
   seen: In staging the ledger wrote down who called it, payments and then payouts, each known by its pass. Without a pass it said no, and with a forged one too
+walls:
+  what: Walls around each app, so that only what its file names is open
+  runs: 2026-12-25
+  seen: Six programs of four apps knocked on every door that they could name, in staging and in production. All 516 answers were right. What the file of the app names was open, and nothing else. We also caught what travels between the two machines of production, and could not read a word of any call
 apps:
   what: The five apps with their real work, and a payment that goes through all of them
   runs: 2026-12-25
-  seen: In production a made-up café signed up, a customer paid £12.50, and £2.50 of it went back. The first file went to the pretend bank, and at 06:00 that bank had exactly what the ledger's book says
+  seen: A program of ours played the customers of a made-up bookshop in production. The shop took £6,704.75, gave £164.60 back, and was paid £6,415.71 after our fee of £124.44. Meanwhile we took seven parts of the apps away, one after the other. 21 of 758 customers had to press once more, and none was left without an answer. Afterwards the pretend bank had exactly what the ledger's book says
 logs:
   what: The lines of an app, with `pave app logs`
   runs: 2026-12-25
@@ -117,7 +125,7 @@ rollback:
 stop:
   what: Stopping something and starting it again with `pave`
   runs: 2026-12-25
-  seen: An engineer stopped a practice app in development, and it stayed stopped. A colleague let it go on. Both orders stand in Git, with the names of the two
+  seen: In production whoever was on call stopped a part of an app, and it stood still two seconds later. It went on three and a half minutes after the word, because its line has to leave Git first. The 411 messages that waited were done half a minute later. What Security had stopped, an engineer and whoever was on call could not start again
   leans: [pave]
   words: [pave app pause, pave app resume, pave app start]
 retire:
@@ -133,7 +141,7 @@ by-hand:
 messages:
   what: A message from Pave when something concerns you
   runs: 2026-12-25
-  seen: An app went live, and three seconds later its team could read on GitHub what, why, what runs now and what to do. The one for an app that is stopped is built in the same way, and nobody has seen it yet
+  seen: An app went live, and three seconds later its team could read on GitHub what, why, what runs now and what to do. The same came within four seconds when a bad version had gone back by itself, and when somebody stopped a part of an app
 staff-door:
   what: The company sign-in in front of pages for our own people
   runs: 2026-12-25
@@ -143,10 +151,14 @@ flood:
   runs: 2026-12-25
   seen: 24,000 calls came from one address in two seconds. 240 got through, and the others read "wait a minute". A neighbour who called at the same time got every answer
 people:
-  what: Joining, moving and leaving through a line in a file
+  what: Joining, moving, leaving and being away with one command
   runs: no
-  so-far: Our five teams on GitHub were made from these files. Nobody has joined this way yet
+  so-far: Our five teams on GitHub were made from the files that this command changes. Nobody has joined, moved or left with it yet
   words: [pave team create, pave team add, pave team move, pave team remove, pave team away, pave team status]
+leaving:
+  what: No line in a team's file any more, so no way in anywhere
+  runs: 2026-12-25
+  seen: The line of an invented person was taken out. The page for a yes said no after 10 seconds, and Pave and the portal after 13. The last pass that they still held ended 3 minutes and 58 seconds after the merge. An account on GitHub was not part of it, because the person has none
 partners:
   what: Asking for a partner or an exception with `pave`
   runs: no
@@ -156,7 +168,7 @@ partners:
 look-inside:
   what: A look inside production, for one hour at most
   runs: 2026-12-25
-  seen: Whoever was on call looked into the first live app for 5 minutes, after an approver had agreed in a rehearsal. A setting that could be a secret was hidden, each word that the look answered stands in the record, and the look ended by itself
+  seen: Whoever was on call looked into the first live app for 5 minutes, after an approver had agreed in a rehearsal. A setting that could be a secret was hidden, each word that the look answered stands in the record, and the look ended by itself. At another look an issue told whoever was on call, 36 seconds after the yes
   leans: [pave, yes-page]
   words: [pave access request]
 secrets:
@@ -171,13 +183,13 @@ portal:
   seen: An engineer signed in once and opened 20 pages, such as what waits, the lines, the figures and the cost of an app. Each stood there within four seconds
   words: [pave app open]
 alarms:
-  what: Alarms that open an issue for whoever is on call, when calls fail, no copy is ready, no figures arrive or a page does not open
+  what: Alarms that open an issue for whoever is on call, when calls fail, no copy is ready, a page does not open, a message waits, a job did not end or no figures arrive
   runs: 2026-12-25
-  seen: A program failed every call on purpose. 91 seconds later an issue stood on GitHub, with the two who are on call this week and the way to our page. The three others were tried in the same way, and each issue closed by itself. No phone has rung yet
+  seen: A program failed every call on purpose. 91 seconds later an issue stood on GitHub, with the two who are on call this week and the way to our page. Each of the five others has opened one too, and every issue closed by itself. An alarm is an issue and nothing more. No phone rings, and nobody is woken
 more-alarms:
-  what: The other alarms, such as slow calls, a message that waits or a job that did not end
+  what: The other alarms, such as slow calls, copies that stop or a blocked image that still runs
   runs: no
-  so-far: They are written, and tests ring them. Nobody has seen one of them open an issue yet. The one for many blocked calls can't ring today, because the figures do not say whose call was refused
+  so-far: They are written, and tests ring them. Nobody has seen one of them open an issue yet. The one for many blocked calls can't ring today, because the figures do not say whose call was refused. The one for a commit that came past us begins with the first key of a real person
 agent-switch:
   what: Stopping an agent with `pave`, and letting it go on
   runs: 2026-12-25
@@ -199,8 +211,8 @@ dependabot:
   words: [Dependabot]
 ends:
   what: A word before something ends, such as an exception, a partner, a guest or a base image
-  runs: no
-  so-far: Pave looks at every last day each morning at eight. Its first look found nothing that ends soon, so nobody has got such a word yet
+  runs: 2026-12-25
+  seen: Pave looks at every last day each morning at eight. It found two days in the calendar of Platform that come within 30 days, and 47 seconds after eight a card for each lay there. No exception, partner or guest ends soon, so nobody has got such a word about one of these yet
 night:
   what: The nightly run of the tutorial and the paths
   runs: no

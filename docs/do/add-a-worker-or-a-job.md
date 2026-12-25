@@ -3,7 +3,7 @@ kind: do
 says: Give your app a part that works on messages, or one that the clock starts.
 owner: platform
 look-again: 2027-03-25
-needs: [create, more-alarms]
+needs: [create, alarms]
 ---
 
 # Add a worker or a job
@@ -55,7 +55,7 @@ A worker uses exactly one topic. After five tries a message is put aside, and st
 
     Pave says in words when it runs next: "06:00, Monday to Friday, London time". Write `by hand` when nobody but you starts it.
 
-2. Say by when it has to be done. Without a good end by then somebody is called:
+2. Say by when it has to be done. Without a good end by then an alarm opens an issue:
 
     <!-- try: lines of app-file -->
     ```yaml

@@ -8,7 +8,7 @@ needs: [people, yes-page, release, rollback, stop, retire, logs, look-inside]
 
 # Who can do what
 
-Your role stands in one line of your team's file, in [org](https://github.com/pavedroads/org). Every right follows from it. A right that somebody gives by hand is gone within the hour.
+Your role stands in one line of your team's file, in [org](https://github.com/pavedroads/org). Every right follows from it. On GitHub, a right that somebody gives by hand is gone within the hour.
 
 | | Engineer | Approver | Product | On call |
 |---|---|---|---|---|
@@ -26,6 +26,10 @@ Your role stands in one line of your team's file, in [org](https://github.com/pa
 | End an app or a database | with an approver | with a second person | | |
 
 "The team" is your own team. Your buddy team may read your changes at any time. It says yes in your place only when none of your approvers is there.
+
+"On call" is the first of the two names of this week. The second one has no more rights than on any other day.
+
+One list is still written by hand: which team reads which app on OpenRiti's own pages. An app that changes its team needs a new line there.
 
 ## Two roles that exist once
 

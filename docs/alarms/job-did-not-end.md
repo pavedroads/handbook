@@ -3,7 +3,7 @@ kind: do
 says: A job has no good end by its time, such as the payout file for the bank. It failed, it hangs, or it never started.
 owner: platform
 look-again: 2027-03-25
-needs: [alarms, more-alarms]
+needs: [alarms]
 ---
 
 # Alarm: a job did not end well

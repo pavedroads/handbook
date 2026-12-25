@@ -3,7 +3,7 @@ kind: understand
 says: What an engineer has to know about security, on one page.
 owner: security
 look-again: 2027-03-25
-needs: [signatures, yes-page, passes, dependabot]
+needs: [signatures, walls, yes-page, passes, dependabot]
 ---
 
 # Security in one page

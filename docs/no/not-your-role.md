@@ -21,4 +21,4 @@ needs: [pave, release, people, rollback, stop]
 
 **A page says that it is for another team?** Ask one of them to show you what you need.
 
-**It burns, and you are on call?** Then you can go back a version and stop an app, for every team.
+**It burns, and you are the first one on call?** Then you can go back a version and stop an app, for every team.

@@ -12,6 +12,8 @@ needs: [alarms, more-alarms]
 
 **It means:** the files in `org` say who may do what, those in `guardrails` what nobody may, and those in `deployments` what runs. Every change of them needs a yes on our own page. This one came another way.
 
+**It can't ring yet.** It begins with the first key of a real person at that page, and nobody has one so far. Until then whatever stands on `main` counts, and no issue tells you.
+
 ## Do this first, as Security
 
 1. In `org` and `guardrails` the change counts for nothing yet. Programs go on with the last commit that was agreed to. So there is time to think. **In `deployments` it runs already:** stop the app with `pave app pause`, take the commit back with a pull request, and ask afterwards.

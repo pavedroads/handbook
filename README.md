@@ -6,6 +6,8 @@ How to learn, do, look up and understand everything on the platform, from the in
 
 It is for everybody who builds on the platform, and most of all for somebody on their first day. When `pave` says no or an alarm rings, the address in the message leads to a page here.
 
+**Start with the spec.** [Why and what](openspec/changes/write-the-handbook/proposal.md), [how](openspec/changes/write-the-handbook/design.md), [what is done and what is not](openspec/changes/write-the-handbook/tasks.md). It was written first, and it is what we build against.
+
 ## Try it in five minutes
 
 You need Node 26 and Python 3.12.
@@ -19,7 +21,7 @@ $ npm run serve       # then open http://127.0.0.1:8123/handbook/
 
 Two commands try it:
 
-- `npm test` builds the site for both addresses and follows every link. It types the commands of the pages: the real `pave` against a small program that plays Pave. Five blocks need a laptop or a real app, and the commands inside a sentence are only named, so of those it checks the words. It also looks at the language.
+- `npm test` builds the site for both addresses and follows every link. It types the commands of the pages: the real `pave` against a small program that plays Pave. Four blocks need a laptop or a real app, and the commands inside a sentence are only named, so of those it checks the words. It also looks at the language.
 - `npm run look` opens every page in a real browser: phone and big screen, light and dark, and with the keyboard only. It opens no window. Get the browser once, with `npx playwright-core install chromium-headless-shell`.
 
 ## What is where
@@ -42,7 +44,6 @@ There are no versions. What is on `main` is on the site ten minutes later ([site
 
 ## Where the rest is written
 
-- **The spec:** [why and what](openspec/changes/write-the-handbook/proposal.md), [how](openspec/changes/write-the-handbook/design.md), [what is done and what is not](openspec/changes/write-the-handbook/tasks.md). It was written first, and it is what we build against.
-- **The contracts** between the repositories: [specs](https://github.com/pavedroads/specs).
+The contracts between the repositories stand in [specs](https://github.com/pavedroads/specs).
 
 This repository belongs to Platform. It is one of several that make up [Paved Roads](https://github.com/pavedroads), a small and complete example of a developer platform. Licence: [MIT](LICENSE). The files in `parts/` come from [Zensical](https://github.com/zensical/ui) (MIT).

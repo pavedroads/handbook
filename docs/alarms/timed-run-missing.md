@@ -30,7 +30,7 @@ Nobody is woken for this. The first one calls Platform in working hours. The sec
 | 02:00 | our run records against their copy outside | inside Pave |
 | 03:00 | our copies of the images of others, when one is missing | `copy.yml` in `images` |
 | 04:00 | this handbook is built again, and each page and link is asked for | `site.yml` in `handbook` |
-| 05:00 | Porthos looks at everything of ours that runs | `look.yml` in `porthos` |
+| 05:00 | Porthos looks at our images that run | `look.yml` in `porthos` |
 | 08:00 | what ends soon, such as an exception or a guest | inside Pave |
 | Mondays, 04:00 | the tasks that we try our agents with | `tests.yml` in `agents` |
 

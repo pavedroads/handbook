@@ -10,6 +10,8 @@ needs: [alarms, more-alarms]
 
 An alarm opens one issue with the label `alarm`. It says what fails, since when, and what was released last. It names whoever is on call.
 
+It does nothing more than that. No phone rings, and nobody is woken: everybody on call is invented today, and has no account at GitHub.
+
 You are on call for the first time? Read [You are on call](../do/be-on-call.md) before your week begins.
 
 ## An app is not well
@@ -48,7 +50,7 @@ In public these alarms say only where to look. The rest stands behind our sign-i
 
 ## Good to know
 
-- Critical apps call day and night, standard ones in working hours. Low ones wait on the morning list. Development and staging call nobody.
+- Critical apps open an issue day and night, standard ones in working hours. Low ones wait on the morning list. Development and staging open none.
 - The same trouble opens no second issue. A partner that is down gives one alarm, not one for each app.
 - An issue closes by itself five minutes after the trouble is over, and says how long it took. You close nothing by hand.
 - The trouble comes back within a day? Then the same issue opens again. A program that falls over all night is one issue, not ten.
