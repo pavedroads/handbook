@@ -473,7 +473,7 @@ questions:
     page: rules/sec-04.md
     test: A flaw gets known. Every app with it is named, gets a new version, and the finding closes.
     passed: no
-    built: The first daily round began by itself, took 34 minutes, and wrote down each flaw once. One image of ours, that of the agents, it does not open yet. Replacing is not tried.
+    built: The first daily round began by itself, took 34 minutes, and wrote down each flaw once. It left out what others made, and our image of the agents. Porthos opens these too now, and the first round with them is due on 26 December. Replacing is not tried.
 
   # G: Identity, secrets, isolation
 

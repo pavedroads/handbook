@@ -1,6 +1,6 @@
 # handbook
 
-How to learn, do, look up and understand everything on the platform, from the invitation to a first change live on the same day. What it promises, and how far it is: [the spec](openspec/changes/write-the-handbook/proposal.md), [how it is built](openspec/changes/write-the-handbook/design.md), and [what is done and what is not](openspec/changes/write-the-handbook/tasks.md).
+How to learn, do, look up and understand everything on the platform, from the invitation to a first change live on the same day. What it promises, and how far it is: [the spec](openspec/changes/write-the-handbook/proposal.md), [how it is built](openspec/changes/write-the-handbook/design.md), and [what is done and what is not](openspec/changes/write-the-handbook/tasks.md). What of the whole platform was seen running, and how: [What runs today](https://pavedroads.github.io/handbook/look-up/what-runs-today/).
 
 **Read it at <https://pavedroads.github.io/handbook/>.** Later its address is `pavedroads.dev`. That name is ours, and shows only a page of the registrar for now.
 
