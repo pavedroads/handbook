@@ -15,7 +15,7 @@ A team can start with one person. That person leads it and is its first approver
 
     <!-- try: run -->
     ```console
-    $ pave team create merchants --buddy checkout
+    $ pave team create merchants --buddy checkout --purpose "Brings new merchants in"
     ```
 
 3. One person from Security agrees. The buddy team hears of it, and nothing waits for it.
@@ -24,7 +24,7 @@ A team can start with one person. That person leads it and is its first approver
 
     <!-- try: run -->
     ```console
-    $ pave team add merchants a-real-account --role engineer
+    $ pave team add a-real-account --team merchants --role engineer
     ```
 
 6. [Start your first app](../paths/start-an-app.md).

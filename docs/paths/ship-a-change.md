@@ -14,7 +14,7 @@ You need: a change in the repository of your app.
 
 1. Check it at your desk. The pull request runs the same check:
 
-    <!-- try: run -->
+    <!-- try: read, because it compares with the apps on GitHub, and there are none yet -->
     ```console
     $ pave app check
     ```

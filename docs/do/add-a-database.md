@@ -12,7 +12,7 @@ You need: an app of your team, and its repository on your laptop.
 
 1. Write the block. In the repository of your app:
 
-    <!-- try: run -->
+    <!-- try: run, and answer --purpose "Remembers every refund" --keep "5 years" -->
     ```console
     $ pave app add db --type database
     ```

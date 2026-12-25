@@ -21,7 +21,7 @@ Read it twice, and say in one sentence what will be different for whom. If you c
 
 Clone the repository of the app and run `pave doctor` in it. Then start the app on your laptop:
 
-<!-- try: run -->
+<!-- try: read, because it needs Docker and the code of an app -->
 ```console
 $ pave app run
 ```

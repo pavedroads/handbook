@@ -1,0 +1,109 @@
+// Every example on a page says, in a comment before it, how it is tried:
+//   try: run                              each command runs, the real one, against a stand-in of Pave, and has to end well
+//   try: run, and answer --purpose "..."  the same, and these are the answers to what Pave asks
+//   try: run, exit 6                      the page shows a no, so the command has to end with this code
+//   try: read, because ...                the command can't run here, so only its words and flags are checked
+//   try: app check, with A in place of B  the page shows what pave app check says to this mistake in the file of refunds
+//   try: lines of app-file                the lines go into the whole file of refunds, and the contract checks it
+//   try: lines of app-file of payments    the same with the file of another app. For a team: lines of team-file
+//   try: shown, because ...               there is nothing to try
+import assert from 'node:assert/strict'
+import { join } from 'node:path'
+import { describe, test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { checkFile, readCompany } from '@pavedroads/specs'
+import { parse, stringify } from 'yaml'
+import { commandList } from '../site/lists.ts'
+import { folderOf } from '../site/on-main.ts'
+import { readPages } from '../site/pages.ts'
+
+type Example = { page: string, at: string, how: string, text: string }
+
+const forms = /^(run(, and answer --.+|, exit \d+)?|read, because .+|app check, with \S+ in place of \S+|lines of (app-file( of \S+)?|team-file)|shown, because .+)$/
+const company: Record<string, string> = readCompany(fileURLToPath(new URL('company', import.meta.resolve('@pavedroads/specs'))))
+
+const examplesOf = (page: string, body: string): Example[] => [...body.matchAll(/(?:^ *<!-- try: ([^\n]*?) -->\n)?^( *)```\w*\n([\s\S]*?)\n *```$/gm)].map(found => ({
+  page, at: `docs/${page}, line ${body.slice(0, found.index).split('\n').length} below its facts`, how: found[1] ?? '',
+  text: found[3]!.split('\n').map(line => line.slice(found[2]!.length)).join('\n')
+}))
+const examples = readPages(join(import.meta.dirname, '../docs')).flatMap(({ file, body }) => examplesOf(file, body))
+const typed = ({ text }: Example) => text.split('\n').filter(line => line.startsWith('$ pave ')).map(line => line.slice('$ pave '.length))
+const words = (line: string) => [...line.matchAll(/"([^"]*)"|(\S+)/g)].map(found => found[1] ?? found[2]!)
+
+const { read } = await commandList()
+const pave = await folderOf('pave')
+const [{ platform }, { compared }, { readApp }] = await Promise.all(['test/help.ts', 'do/check.ts', 'app-file.ts'].map(file => import(`${pave}/command/${file}`)))
+
+describe('Every example is run', () => {
+  test('each one says how it is tried', () => {
+    for (const { at, how } of examples) assert.match(how, forms, `${at}: write <!-- try: ... --> before the example`)
+  })
+
+  test('a word or a flag that the command does not know is found, with its page', () => {
+    assert.deepEqual(unknown(examplesOf('do/x.md', '\n```console\n$ pave app status refunds --wat\n```')), ['docs/do/x.md, line 2 below its facts: pave app status refunds --wat: --wat is not a flag of pave app status. Did you mean --wait?'])
+    assert.deepEqual(unknown(examples), [])
+  })
+
+  test('each command runs against the stand-in of Pave, and ends as the page says', { timeout: 60_000 }, async t => {
+    const pages = Map.groupBy(examples.filter(({ how }) => how.startsWith('run')), ({ page }) => page)
+    const wrong = await Promise.all([...pages].map(async ([, some]) => {
+      const { it, pave, write } = await platform(t)
+      write('app.yaml', begun)
+      const signedIn = await pave('login')
+      assert.equal(signedIn.exit, 0, signedIn.err)
+      const lines = some.flatMap(example => typed(example).map(line => ({ example, line })))
+      // The stand-in knows the apps of the slides. An app that this page makes answers as refunds does.
+      for (const { line } of lines) for (const what of ['', '/releases', '/logs']) {
+        const name = /^app create (\S+)/.exec(line)?.[1] ?? /(practice-\S+)/.exec(line)?.[1]
+        if (name) it.says[`GET /v1/apps/${name}${what}`] = () => it.look(`/v1/apps/refunds${what}`, new URLSearchParams(), 'leila-haddad')
+      }
+      const bad: string[] = []
+      for (const { example: { at, how }, line } of lines) {
+        const wanted = Number(/exit (\d+)/.exec(how)?.[1] ?? 0), answers = /and answer (.+)/.exec(how)?.[1] ?? ''
+        const { exit, out, err } = await pave(`${line} ${answers}`.trim())
+        // 10 is "accepted, and not ready yet": a good end as well.
+        if (exit !== wanted && !(wanted === 0 && exit === 10)) bad.push(`${at}: pave ${line}\n    ended with ${exit}: ${err || out}`)
+      }
+      return bad
+    }))
+    assert.deepEqual(wrong.flat(), [], `\n${wrong.flat().join('\n')}`)
+    assert.ok(pages.size > 20)
+  })
+
+  test('An old word', () => {
+    const old = '\n<!-- try: lines of app-file -->\n```yaml\ncomponents:\n  api:\n    environments: {production: {replicas: 3}}\n```'
+    assert.deepEqual(wrongLines(examplesOf('do/x.md', old)), ['docs/do/x.md, line 2 below its facts: replicas is not something that may differ between environments. Did you mean copies?'])
+    assert.deepEqual(wrongLines(examples), [])
+  })
+
+  test('the page shows a mistake as pave app check answers it', () => {
+    for (const { at, how, text } of examples) {
+      const [, now, before] = /^app check, with (\S+) in place of (\S+)$/.exec(how) ?? []
+      if (!now || !before) continue
+      const file = company['refunds/app.yaml']!.replace(before, now)
+      const { lines } = compared({ folder: '/nowhere', file: '', text: file, app: readApp(file) }, company)
+      assert.equal(text, lines.slice(0, text.split('\n').length).join('\n'), at)
+    }
+  })
+})
+
+/** An app as it is after its first day: one component, and nothing that it keeps. */
+const begun = 'apiVersion: pavedroads.dev/v1\nkind: App\nname: refunds\nowner: checkout\npurpose: Gives a customer their money back\ntier: critical\ndata: confidential\ncomponents:\n  api:\n    type: api\n'
+
+const unknown = (list: Example[]) => list.flatMap(example => typed(example).flatMap(line => {
+  try { read(words(line)); return [] } catch (error) { return [`${example.at}: pave ${line}: ${(error as { refusal?: { message: string } }).refusal?.message ?? error}`] }
+}))
+
+/** Puts the lines of an example into a whole file of the example company, and says what the contract finds wrong. */
+const wrongLines = (list: Example[]) => list.flatMap(({ at, how, text }) => {
+  const [, contract, app = 'refunds'] = /^lines of (\S+)(?: of (\S+))?$/.exec(how) ?? []
+  if (!contract) return []
+  const file = contract === 'app-file' ? `${app}/app.yaml` : 'org/teams/checkout.yaml'
+  return checkFile(file, stringify(together(parse(company[file]!), parse(text)))).problems.map(({ message }: { message: string }) => `${at}: ${message}`)
+})
+
+function together(whole: any, more: any): any {
+  if (Array.isArray(whole) && Array.isArray(more)) return [...new Set([...whole, ...more])]
+  if (!whole || !more || typeof whole !== 'object' || typeof more !== 'object') return more
+  return { ...whole, ...Object.fromEntries(Object.entries(more).map(([key, value]) => [key, together(whole[key], value)])) }
+}

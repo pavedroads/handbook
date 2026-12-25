@@ -23,29 +23,29 @@ You need: `pave`, and a team in which you are engineer or approver.
 
 3. See what would be made, and what it costs:
 
-    <!-- try: run -->
+    <!-- try: run, and answer --purpose "Sells gift cards, and takes them as money" --tier standard --data confidential -->
     ```console
-    $ pave app create refunds --type api --plan
+    $ pave app create gift-cards --type api --plan
     ```
 
 4. Make it. Pave asks for the purpose, how much it matters, and what data it holds:
 
-    <!-- try: run -->
+    <!-- try: run, and answer --purpose "Sells gift cards, and takes them as money" --tier standard --data confidential -->
     ```console
-    $ pave app create refunds --type api
+    $ pave app create gift-cards --type api
     ```
 
 5. Wait until it is ready:
 
     <!-- try: run -->
     ```console
-    $ pave app status refunds --wait
+    $ pave app status gift-cards --wait
     ```
 
 ## What you have now
 
 - a repository with working code, tests and a pipeline
-- an app that answers at `http://refunds.development.pavedroads.localhost:7080`
+- an app that answers at `http://gift-cards.development.pavedroads.localhost:7080`
 - a page in the portal, with logs and figures
 - an owner: your team
 

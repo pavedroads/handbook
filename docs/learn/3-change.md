@@ -29,7 +29,7 @@ Open `app.yaml`. It is short, because everything else has a safe default. It say
 
 ## Check at your desk
 
-<!-- try: run -->
+<!-- try: read, because it compares with the apps on GitHub, and there are none yet -->
 ```console
 $ pave app check
 ```
@@ -38,9 +38,10 @@ This is the same check that runs on the pull request, so you learn here what wou
 
 Try a mistake too. Write `openFor:` in place of `openTo:`, and check again:
 
-<!-- try: words of specs -->
+<!-- try: app check, with openFor in place of openTo -->
 ```text
-app.yaml line 11: openFor is not a key. Did you mean openTo?
+app.yaml line 11: openFor is not a key.
+Did you mean openTo?
 ```
 
 A good no says which line, and what you probably meant. Put `openTo` back.

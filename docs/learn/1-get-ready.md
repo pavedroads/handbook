@@ -30,7 +30,7 @@ There is no password of ours, so there is none to forget. You sign in once a day
 
 Go into any repository of your team, and ask:
 
-<!-- try: run -->
+<!-- try: read, because it looks at your own laptop -->
 ```console
 $ pave doctor
 ```

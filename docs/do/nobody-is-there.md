@@ -11,11 +11,12 @@ needs: [yes-page, people]
 First look at what the check `approval` says. It names who can help now, such as "Sofia, Yuki or Owen can read it".
 
 - **You need a reader.** Anybody of your team or your buddy team will do: every engineer, every approver. You do not have to wait for a certain person.
-- **You need an approver, and one of them is ill.** Somebody asks to mark that person as away, and an approver of your team or your buddy team agrees:
+- **You need an approver, and one of them is ill.** Mark that person as away in the file of your team, in [org](https://github.com/pavedroads/org/tree/main/teams). An approver of your team or your buddy team agrees:
 
-    <!-- try: run -->
-    ```console
-    $ pave team add checkout sofia-marques --away 2027-01-15
+    <!-- try: lines of team-file -->
+    ```yaml
+    members:
+      sofia-marques: {role: approver, away: 2027-01-15}
     ```
 
     When no approver of your team is left, the buddy team is asked by itself. The record says why.

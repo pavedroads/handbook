@@ -22,14 +22,14 @@ You need: the value, and a component that lists the name.
 
 2. Set the value for staging. Pave asks for it and does not show what you type:
 
-    <!-- try: run -->
+    <!-- try: read, because the command has no key of a cluster yet, so it can not seal -->
     ```console
     $ pave secret set refunds/CARD_PROCESSOR_KEY --env staging
     ```
 
 3. Try it there. Then set the value for production:
 
-    <!-- try: run -->
+    <!-- try: read, because the command has no key of a cluster yet, so it can not seal -->
     ```console
     $ pave secret set refunds/CARD_PROCESSOR_KEY --env production
     ```

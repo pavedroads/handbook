@@ -14,7 +14,7 @@ Pave tells you when something went live that you wrote, read or put live. If you
 
     <!-- try: run -->
     ```console
-    $ pave refuse R-1077 --reason "That was not me"
+    $ pave refuse R-1077 --not-me
     ```
 
     You need nobody for this.

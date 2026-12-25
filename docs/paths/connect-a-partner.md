@@ -14,7 +14,7 @@ A partner is another company: a bank, a card processor, an identity check. Every
 
 1. Ask:
 
-    <!-- try: run -->
+    <!-- try: run, and answer --reason "Check a business is real" --sends "name, address, company number" -->
     ```console
     $ pave partner request identity-check --app merchant-app
     ```
