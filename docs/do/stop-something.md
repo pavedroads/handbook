@@ -21,7 +21,7 @@ You may pause an app of your team, or any app while you are on call. You need no
 
 2. The team is told on the pull request that brought the version there. Strangers can read that, so your reason stands in the run record only. The app stays stopped, also when a new version comes.
 
-3. Start it again. One person of the team is enough:
+3. Start it again. One person of the team is enough. It goes on as soon as its line has left Git, and that can take some minutes:
 
     <!-- try: run, as chloe-dubois -->
     ```console

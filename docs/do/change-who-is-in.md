@@ -3,7 +3,7 @@ kind: do
 says: One line in one file lets a person in, moves them, or lets them go.
 owner: security
 look-again: 2027-03-25
-needs: [people]
+needs: [people, leaving]
 ---
 
 # Somebody joins, moves, leaves or is away

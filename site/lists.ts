@@ -101,7 +101,7 @@ const inside: Record<string, [group: 'use' | 'make', what: string]> = {
   pave: ['make', 'the command, its API, and the programs that bring a version live'], workflows: ['make', 'the shared build, the check and the release for every repository'],
   images: ['make', 'which base images and tools we use, copied and signed'], clusters: ['make', 'the three clusters, and how to start them on one computer'],
   deployments: ['make', 'what runs where, written by Pave and read by the clusters'], agents: ['make', 'one card for each agent, and its tests'],
-  guardrails: ['make', 'the ten rules, partners, exceptions, and the page for a yes'], porthos: ['make', 'the program that looks at every image of ours'],
+  guardrails: ['make', 'the ten rules, partners, exceptions, and the page for a yes'], porthos: ['make', 'the program that looks for flaws in our images'],
   'porthos-results': ['make', 'what Porthos finds. The only private one, because an open list of flaws helps the wrong people first']
 }
 

@@ -10,7 +10,7 @@ needs: [alarms]
 
 ## What we do
 
-Beside GitHub the demo uses no service of others. The keys lie in OpenBao, on the approval machine. An alarm opens an issue on GitHub, and GitHub's app brings it to a phone.
+Beside GitHub the demo uses no service of others. The keys lie in OpenBao, on the approval machine. An alarm opens an issue on GitHub. GitHub's app can bring it to the phone of whoever has an account there. Today everybody on call is invented and has none, so no phone rings.
 
 ## Why
 

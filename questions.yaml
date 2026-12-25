@@ -260,6 +260,7 @@ questions:
     page: no/our-turn.md
     test: The same key twice is one ask, and a key for another ask is refused
     in: pave/api/test/door.test.ts
+    seen: One ask was sent three times with the same key, and got the same number each time. The key for another ask got a no.
     needs: [pave]
     passed: 2026-12-25
 
@@ -347,7 +348,7 @@ questions:
     page: paths/index.md
     test: The page of each path shows its last 100 walks, and how many of them kept the goal.
     passed: no
-    built: The first real app needed 7 minutes and 37 seconds. Four more, all made at the same moment, needed 11 to 17 minutes. A program can walk all three paths and take the time, and nobody starts it at night yet.
+    built: The first real app needed 7 minutes and 37 seconds. Four more, all made at the same moment, needed 11 to 17 minutes. Two changes reached every customer 21 and 23 minutes after the yes, and the goal is an hour. A program can walk all three paths and take the time, and nobody starts it at night yet.
 
   E8:
     question: How many customers meet a bad version before it is taken back?
@@ -355,7 +356,7 @@ questions:
     page: understand/how-a-version-takes-over.md
     test: Worse than the old one
     in: pave/releases/test/releases.test.ts
-    seen: A practice version that failed 4 of 100 calls was out after 51 seconds. One that never answered was out after 23.
+    seen: In production 66 calls met a version of `refunds` with a mistake that we had put in on purpose, and 4 of them failed. After 2 minutes and 34 seconds every call went to the old one again, and nobody had pressed anything.
     needs: [steps]
     passed: 2026-12-25
 
@@ -381,7 +382,7 @@ questions:
     page: rules/sec-08.md
     test: Somebody picks three things that run, one of them old. `pave why` tells who asked, when, and what the rules said.
     passed: no
-    built: "`pave why` named who asked for an app, for a version in production and for a secret, when, why, and who agreed. Nothing here is older than a day. In a test the database refuses every change to an old entry."
+    built: "`pave why` named who asked for an app, for a version in production and for a secret, when, why, and who agreed. The first record is of 25 December 2026, so there was no old one. In a test the database refuses every change to an old entry."
 
   # F: Rules and security
 
@@ -415,7 +416,7 @@ questions:
 
   F4:
     question: Can you show an auditor why something was allowed last year, by the rule as it was then?
-    answer: Every rule has a version, and old texts stay in Git. The first release went through Pave only today, so there is no old one to show.
+    answer: Every rule has a version, and old texts stay in Git. The first release went through Pave on 25 December 2026, so there is no old one to show.
     page: rules/sec-08.md
     test: Somebody takes an old release, and finds its record, the version of each rule on that day, and the answer.
     passed: no
@@ -468,11 +469,11 @@ questions:
 
   F10:
     question: A serious flaw becomes known tonight. How long until no program of yours has it any more?
-    answer: Porthos opens every image of ours once a day, so we would find it by the next morning. We have never replaced an app because of a flaw.
+    answer: Porthos opens the images of our apps once a day, so we would find it by the next morning. We have never replaced an app because of a flaw.
     page: rules/sec-04.md
     test: A flaw gets known. Every app with it is named, gets a new version, and the finding closes.
     passed: no
-    built: The first daily round began by itself and took 34 minutes for everything of ours that runs. It wrote down each flaw once. Replacing is not tried.
+    built: The first daily round began by itself, took 34 minutes, and wrote down each flaw once. One image of ours, that of the agents, it does not open yet. Replacing is not tried.
 
   # G: Identity, secrets, isolation
 
@@ -499,8 +500,8 @@ questions:
     question: If somebody breaks into one app, what else can they reach?
     answer: Only what the file of that app names. Other apps, the store of secrets, Kubernetes and the internet stay closed.
     page: rules/sec-06.md
-    test: From inside a practice app somebody knocks on the door that its file names, and on many others.
-    seen: The named door opened. The internet, the message service, the store of secrets and Kubernetes did not. A program from elsewhere could not come in.
+    test: From inside an app somebody knocks on the doors that its file names, and on many others.
+    seen: Six programs of four apps, in staging and in production, knocked on every door that they could name. All 516 answers were right. What the file of the app names was open, and nothing else.
     needs: [clusters]
     passed: 2026-12-25
 
@@ -527,7 +528,7 @@ questions:
     page: look-up/who-can-do-what.md
     test: A team reads its own records, and nobody can read or say yes in the name of another
     in: pave/api/test/door.test.ts
-    seen: Pave refused a person at the addresses for machines, and a program of ours at the addresses for people.
+    seen: Twelve kinds of people and programs asked for everything that Pave can do, 768 times. One answer gave Security a right too many, and that is mended. Twelve belong to two calls that are not built yet. All others were as the design says.
     needs: [pave]
     passed: 2026-12-25
 
@@ -535,7 +536,7 @@ questions:
 
   H1:
     question: Does one team answer for each part, from its first day to its last?
-    answer: Yes. Each repository of ours has one line that names one team. The name of an app that is gone is never given again. One repository from a trial has no line, and [question J4](#j4) says who hears of that.
+    answer: Yes. Each repository of ours has one line that names one team. The name of an app that is gone is never given again.
     page: look-up/repositories.md
     test: our own files have no mistake
     in: org/test/files.test.ts
@@ -648,6 +649,6 @@ questions:
     page: look-up/repositories.md
     test: A repository made with a click
     in: org/test/repositories.test.ts
-    seen: On the real GitHub it found two trial repositories that have no line. One is gone since then, and it stays red until the other is gone too.
+    seen: On the real GitHub it found two trial repositories that had no line. Both are gone since then.
     needs: []
     passed: 2026-12-25
