@@ -33,7 +33,7 @@ The site is built from six repositories: this one, and the wiki of each of our f
 
 **The address is `pavedroads.dev`, on GitHub Pages.** An owner sets it up once, by hand, with the steps in `team-platform/org/`. Its records let only Let's Encrypt issue certificates, because GitHub takes them from there. Until that day the site has the address that GitHub gives us. Links inside the site name neither, so no page changes then. Looked at: one name for the handbook and one for the schemas, which is more to keep for nothing.
 
-**The slides are one PDF in this repository,** and a page with their words, so that the search finds them. A check of text can't see into a PDF. So the build reads its words and properties, and looks for private things there too.
+**The slides are one drawing in this repository,** with the PDF that draw.io made from it, and a page with their words, so that the search finds them. A check of text can't see into a PDF. So the build reads its words and properties, and looks for private things there too. The pictures on the page are made from the PDF at every build, 64 in six seconds. Looked at: keeping them in Git, where each new version of the slides would leave 4 MB behind for good.
 
 **A page for each decision, numbered, in this repository.** Looked at: decisions in the wiki of Platform. They bind every team, so another person has to read them first, and a wiki does not ask for that.
 

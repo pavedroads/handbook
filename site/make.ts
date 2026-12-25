@@ -10,6 +10,7 @@ import { made } from './made.ts'
 import { nav, toToml } from './nav.ts'
 import { addressOf, kinds, readPages, type Page } from './pages.ts'
 import { missing, readRuns, type Thing } from './runs.ts'
+import { slideFiles } from './slides.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const out = join(root, '.made')
@@ -86,7 +87,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const twice = pages.map(page => page.file).filter((file, i, all) => all.indexOf(file) !== i)
   if (twice.length) throw new Error(`${twice.join(', ')} is written by hand and made from a contract. Take one away.`)
   for (const page of pages) write(`docs/${page.file}`, `---\n${stringify(onTop(page))}---\n\n${withDrawings(withoutComments(withOurLinks(page, pages, withNote(page, things))))}`)
-  for (const [file, text] of files) write(`docs/${file}`, text)
+  for (const [file, text] of [...files, ...await slideFiles()]) write(`docs/${file}`, text)
 
   const settings = readFileSync(join(root, 'zensical.toml'), 'utf8')
     .replace(/^site_url = .*$/m, `site_url = ${JSON.stringify(siteUrl)}`)

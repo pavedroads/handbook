@@ -38,3 +38,4 @@ A small payments firm that does not exist, on a developer platform that does. A 
 - [Go back a version](do/go-back-a-version.md): one person, no approval.
 - [What runs today](https://pavedroads.github.io/handbook/look-up/what-runs-today/): the platform is young. This list says what was seen running, and what is not there yet.
 - [Security in one page](understand/security-in-one-page.md): what an engineer has to know.
+- [The slides](https://pavedroads.github.io/handbook/slides/): the whole story in pictures. They show how it will be when all of it is built.

@@ -15,7 +15,7 @@
     "build": "node site/make.ts && .venv/bin/zensical build --clean --strict --config-file .made/zensical.toml",
     "serve": "node site/serve.ts",
     "test": "node --test 'test/*.test.ts'",
-    "look": "npm run build && node --test --test-reporter=spec test/browser/look.test.ts",
+    "look": "npm run build && node --test --test-reporter=spec 'test/browser/*.test.ts'",
     "types": "tsc --noEmit"
   },
   "dependencies": {
