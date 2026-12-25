@@ -21,7 +21,7 @@ The platform is built so that customers do not need it. If all of our own progra
 | **Development and staging** | run in production | wait, because a version has to be healthy in staging first | nobody has tried it | wait |
 | **Porthos** | run | two named people sign in its place | works | nothing |
 | **Internet** | run, but partners are out of reach | wait | by hand | wait |
-| **One of the two nodes of production** | wait when their data is on that node, and after six minutes the other node may get too full. [See below](#what-we-have-seen) | wait | nobody has tried it | call Platform |
+| **One of the two machines of production** | wait when their data is on that one, and after six minutes the other one may get too full. [See below](#one-machine-of-production) | wait | nobody has tried it | call Platform |
 | **Production cluster** | **down** | wait | does not help | the steps of Platform |
 
 ## Why it is like this
@@ -34,7 +34,7 @@ The platform is built so that customers do not need it. If all of our own progra
 
 ## What we have seen
 
-On 25 December 2026 we stopped parts of the platform on purpose, one after the other. Meanwhile a made-up café took a payment every second. Its customers were programs of ours.
+On 25 December 2026 we stopped parts of the platform on purpose, one after the other. Meanwhile a made-up café took a payment every second. Its customers were programs of ours. Seven times they noticed next to nothing. The eighth time nobody could finish a payment for ten minutes.
 
 | Stopped | For | Customers | Who was told |
 |---|---|---|---|
@@ -45,17 +45,30 @@ On 25 December 2026 we stopped parts of the platform on purpose, one after the o
 | our store of images | 4 minutes | noticed nothing. One of two copies of a program died. The other one served, and the new one came 2 and a half minutes after the store was back | whoever is on call, after 1 minute and 18 seconds |
 | development and staging | 5 minutes | noticed nothing | nobody. The alarm waits for five minutes without figures |
 | the approval machine, where people say yes | 10 minutes | noticed nothing | nobody. The look from GitHub waits for half an hour |
-| one of the two nodes of production | 8 minutes | **noticed it.** In the first minute most calls failed. Then payments waited for the bank, whose place was on that node. For another two and a half minutes almost nothing answered | whoever is on call, after 6 minutes and 48 seconds |
+| [one of the two machines of production](#one-machine-of-production) | 8 minutes | could not finish a payment for 10 minutes. No payment was lost, and none was taken twice | whoever is on call, after 6 minutes and 48 seconds |
 
-**GitHub was silent, and so was Pave.** It waited for GitHub again and again. `pave app status` gave up after 45 seconds, and nobody could go back a version. An app was stopped with `pave app pause`, but whoever asked for it got no answer. Pave does not wait like that any more. We cut GitHub off again later that morning: `pave app status` and the plan for going back came within half a second.
+**GitHub was silent, and so was Pave.** It waited for GitHub again and again. `pave app status` gave up after 45 seconds, and nobody could go back a version. An app was stopped with `pave app pause`, but whoever asked for it got no answer. Pave does not wait like that any more. We cut GitHub off again later that morning, for 28 seconds: `pave app status` and the plan for going back came within half a second. Nobody has really gone back a version in such a moment.
 
-**Some figures are gone.** Each cluster kept its figures while the platform cluster was away, and sent them later. But it sent too many at once, and the program that sends them broke off. So about two minutes are missing for production, and six and a half for development and staging. That program sends less at once now. We tried it on a laptop, and not yet with the whole platform away. Traces, which show the way of one call, wait for five minutes at most, and about seven minutes of them are gone. That is not mended yet.
+**Some figures are gone.** Each cluster kept its figures while the platform cluster was away, and sent them later. But it sent too many at once, and the program that sends them broke off. So about two minutes are missing for production, and six and a half for development and staging. That program sends less at once now. We tried it on one computer, and not yet with the whole platform away. Traces, which show the way of one call, wait for five minutes at most, and about seven minutes of them are gone. That is not mended yet.
 
 **Without the approval machine Pave refuses at once.** Whoever wanted to set a secret in production read "The approval machine does not answer. Platform is on it. Going back still works", and the command for it. That was so after three and a half minutes. In the first seconds Pave did not know it yet. The machine was well nine seconds after its start, by itself, and a yes went through at once.
 
-**One node died, and later the other one had too much to carry.** Each app has a copy on both nodes, so the doors opened again after 52 seconds. The café's own pages did not, because its data was on the dead node. Its customers read "The bank of this card has not answered yet. Please wait, and do not pay a second time". 101 of them gave up waiting. When the node was back, each of these payments was made once, or refused once.
+### One machine of production
 
-After six minutes Kubernetes moved the programs of the dead node to the other one. It believed that there was more room than there is, and then almost nothing answered for two and a half minutes. This is not mended yet. So a dead node has to be back within five minutes.
+We switched one of the two off, like a computer whose plug is pulled. Each app has copies on both.
+
+| Time since then | What we saw |
+|---|---|
+| the first 52 seconds | most calls failed, because half of them still went to the dead machine |
+| up to 8 minutes | every call went to the living machine. But the data of the café app and the pretend bank of the cards had stood on the dead one. So the café read "That did not work" on its own pages, and no payment came to its end. Its customers read: "The bank of this card has not answered yet. Please wait, and do not pay a second time" |
+| 6 minutes and 48 seconds | an issue called whoever is on call: no figures arrived from production |
+| 8 to 10 minutes | almost nothing answered. Kubernetes had moved the programs of the dead machine to the living one, and believed that there was more room than there is. By then the dead one was starting again |
+| 10 minutes | the payments that had waited were made once, or refused once |
+| 12 minutes and 22 seconds | payments, pages and refunds were well again |
+
+103 customers gave up while they waited. 101 of their payments were still made or refused, each of them once. Two never arrived, so nothing was taken. Afterwards 3,627 payments stood in the café's own list, and none of them twice.
+
+**Not mended yet:** the living machine has no room for the programs of the other one. So a dead one has to be back within five minutes. And each database runs on one machine only. Its copies are there to bring it back, and not to go on without it.
 
 What stands only in the first table is how it is built. It was not part of this day.
 
