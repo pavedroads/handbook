@@ -19,4 +19,6 @@ needs: [pave]
 - [Who can do what](../look-up/who-can-do-what.md) shows all roles in one table.
 - You should have this right? An approver of your team [asks for it](../do/change-who-is-in.md), and somebody from Security agrees.
 
+**A page says that it is for another team?** Ask one of them to show you what you need.
+
 **It burns, and you are on call?** Then you can go back a version and stop an app, for every team.

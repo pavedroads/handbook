@@ -23,6 +23,7 @@ A path is a promise: what you give, what you get and by when, and how to undo it
 - [Add a database](add-a-database.md)
 - [Add a worker or a job](add-a-worker-or-a-job.md)
 - [Call another app](call-another-app.md)
+- [Open a page for your own people](open-a-page-for-your-own-people.md): they sign in, and your app knows who they are
 - [Set a secret](set-a-secret.md)
 - [Bring an app that runs already](bring-an-app-that-runs.md)
 - [Give an app back](give-an-app-back.md): to another team, or for good

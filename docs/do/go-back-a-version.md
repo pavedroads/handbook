@@ -17,7 +17,7 @@ A version does worse than the one before? Go back first, and think afterwards. Y
     $ pave release rollback refunds --reason INC-209
     ```
 
-2. Touch your key when you are asked. For production that is asked again when your last touch is older than five minutes.
+2. Touch your key when you are asked. For production Pave asks each time, after your command, and then the command goes on by itself.
 3. Watch until it is done:
 
     <!-- try: run -->
