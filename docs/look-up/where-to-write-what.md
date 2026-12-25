@@ -10,7 +10,7 @@ needs: []
 
 | What you want to write | Where |
 |---|---|
-| how this app works, and what to do at three in the morning | `docs/` beside the code |
+| how this app works, and what to do at three in the morning | `README.md` and `docs/` beside the code |
 | what this app has to do | `openspec/` beside the code |
 | why you made this change | the pull request |
 | how your team works, what it decided, the words it uses | the wiki of your team |

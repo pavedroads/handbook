@@ -1,12 +1,19 @@
 # On each pull request: the pages, every command on them, their links at both addresses, the language, and a look with a real browser.
+# Each night again, because the pages lean on what our other repositories have on main.
 name: ci
 on:
   pull_request:
   push: {branches: [main]}
+  schedule: [{cron: '47 3 * * *'}]
 
 permissions: {}
 
 jobs:
+  # What every repository of ours goes through: nothing private, no workflow that a stranger could misuse, no link that leads nowhere.
+  repository:
+    uses: pavedroads/workflows/.github/workflows/repository.yml@v1.0.0
+    permissions: {contents: read}
+
   pages:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
