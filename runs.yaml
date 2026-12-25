@@ -167,7 +167,7 @@ secrets:
 portal:
   what: The portal with our own tabs
   runs: 2026-12-25
-  seen: An engineer signed in once and opened 18 pages, such as what waits, the lines, the figures and the cost of an app. Each stood there within four seconds
+  seen: An engineer signed in once and opened 20 pages, such as what waits, the lines, the figures and the cost of an app. Each stood there within four seconds
   words: [pave app open]
 alarms:
   what: Alarms that open an issue for whoever is on call, when calls fail, no copy is ready, no figures arrive or a page does not open
