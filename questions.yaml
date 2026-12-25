@@ -1,0 +1,604 @@
+# 65 questions to ask any platform, and what we can answer today.
+# The page https://pavedroads.github.io/handbook/look-up/questions/ is made from this file, each time the site is built.
+#
+# An answer passes only when there is a test for it, and somebody saw that test pass. Then the day stands in `passed`.
+# Everything else says `passed: no`, also when it is built. A wrong yes is worse than an honest no.
+#
+# ADD A DAY, in five minutes:
+#   1. `node site/questions.ts` lists what is still open, with the test that would prove it.
+#   2. Do what stands in `test`, and look at what answers.
+#   3. Write the day in place of the no:             passed: 2026-12-26
+#   4. Make `built:` or `because:` into `seen:`, and write what answered. One or two short sentences.
+#      Is it a test in one of our repositories? Then its name goes into `test`, and its place into `in:`.
+#   5. Read `answer` again. It may say what the test shows, and not more.
+#   6. `npm test` says what is missing.
+# A test fails later? Put the no back, and write into `built:` what is wrong.
+# Somebody renames a test, or takes it out? Then the page counts that answer as no by itself, and step 1 names it.
+#
+# question  short, so that somebody can ask it about any platform. The page gives this list away without our answers
+# answer    one to three short sentences
+# page      the page of the handbook that says more
+# test      the name of the test. Without `in:` it is what somebody does by hand, and has to see
+# passed    the day on which somebody last saw it pass, or no
+# in        where the test lies: repository/path
+# seen      what answered on the running platform, or on the real GitHub. Not what a test with played neighbours said
+# built     only with a no: what is there, and what nobody has seen yet
+# because   only with a no: why we don't do it, or can't
+
+topics:
+  A: What is worth building
+  B: Golden paths and experience
+  C: API contracts
+  D: The command line
+  E: Keeping it running
+  F: Rules and security
+  G: Identity, secrets, isolation
+  H: Domains and ownership
+  I: Agents
+  J: Funding and adoption
+
+# The runs on GitHub in which somebody read the tests of 25 December, one for each repository. A newer green run may take the place of an older one.
+runs:
+  agents: 51716617667
+  golden-paths: 51718455541
+  guardrails: 51717159838
+  handbook: 51719220727
+  org: 51717213465
+  pave: 51718651586
+  porthos: 51716592249
+  specs: 51716839062
+
+questions:
+
+  # A: What is worth building
+
+  A1:
+    question: Can a team get a new app running without waiting for anybody else?
+    answer: Yes. `pave app create` makes the repository with its first code, and brings it to development. No person has to say yes for that.
+    page: paths/start-an-app.md
+    test: Somebody types `pave app create`, and their app answers in development. Nobody else does anything by hand.
+    seen: The first real app answered in development 7 minutes and 37 seconds after the command. Programs did every step in between.
+    passed: 2026-12-25
+
+  A2:
+    question: Which team waits today, how often and how long, and does it want this mended?
+    answer: Our slides name three teams that waited 6 days, 2 days and 3 weeks. We made up the teams, and their waits too.
+    page: slides/index.md#slide-14
+    test: A real team shows its tickets, somebody counts the waits, and the team says that it wants this.
+    passed: no
+    because: Our firm is invented. At work, begin with one real team and its own words.
+
+  A3:
+    question: How do you choose what to build next, and whose hours count?
+    answer: The next path is the one that wins back the most hours for everybody it touches. One slide of ours compares two wishes that way, 108 hours a year against 20.
+    page: slides/index.md#slide-14
+    test: Two real wishes are compared in hours a year. After the work somebody measures whether those hours came back.
+    passed: no
+    because: Both numbers are examples. Nobody works here yet, so there are no real hours to win back.
+
+  A4:
+    question: Can you show with figures from before and after that customers get changes sooner?
+    answer: No. We have goals, and nothing from before to hold them against.
+    page: understand/what-is-real.md
+    test: The same kind of release is timed before and after. Each figure says whether it was measured, or is a goal.
+    passed: no
+    because: An invented firm has no before. At work, time a few releases first, and then begin.
+
+  A5:
+    question: Which work no longer lands on the platform team?
+    answer: Teams, rights, boards and wikis come from files now. Nobody has counted what that saves.
+    page: do/start-a-team.md
+    test: For a month somebody counts what people still ask Platform, also in chat. The number falls while the number of apps grows.
+    passed: no
+    built: Five teams, five boards and five wikis on GitHub were made from the files. There is no count from before.
+
+  A6:
+    question: Has an ordinary team done it alone, twice, with nothing but the instructions?
+    answer: No. Only tests have followed our pages so far, and whoever built this.
+    page: understand/what-is-real.md
+    test: A team that did not help to build this follows the pages, and then does it again, without a question to us.
+    passed: no
+    because: No such team has tried it yet. Would yours? Tell us where you got stuck.
+
+  A7:
+    question: Does a team see what its app costs, and what it can do to pay less?
+    answer: Pave works out a price from the sizes in `app.yaml`, and shows it before you agree. No bill stands behind that price.
+    page: look-up/commands.md
+    test: A team makes its app smaller. The next month costs less, by about what it was told.
+    passed: no
+    built: Tests read the price in `--plan` and in `pave app status`. The price list is our own, because one computer gets no bill.
+
+  # B: Golden paths and experience
+
+  B1:
+    question: If I accept everything that is offered, is what I get safe?
+    answer: Yes. Without a word from you a program runs without root, can't write to its own disk, gets a small size, and has no open door.
+    page: rules/sec-07.md
+    test: "every default is safe: an identity of its own, no root, no extra powers, small, closed"
+    in: golden-paths/test/types.test.ts
+    passed: 2026-12-25
+
+  B2:
+    question: When the ready-made way does not fit, can a team leave it and still be protected?
+    answer: Not yet. The type `custom` is meant for it, one container of your own with the same limits. Nobody can choose it today.
+    page: do/bring-an-app-that-runs.md
+    test: Somebody puts a program of their own into the type `custom`. It runs, and the rules refuse what they refuse elsewhere.
+    passed: no
+    built: The type is written, with the same safe defaults as the others, and a public door there wants a yes from Security. Our build can't make such an app yet.
+
+  B3:
+    question: How little do I have to decide on the first day, and where is the rest?
+    answer: Nine lines are enough for an app, such as its name, its team and what it is for. Every other key can wait, and has its place on one page.
+    page: schemas/app-file/v1/index.md
+    test: Nine lines are enough
+    in: specs/test/files.test.js
+    passed: 2026-12-25
+
+  B4:
+    question: How often does one task send me to another window, or to another sign-in?
+    answer: Most things are one command in the folder of your app. Only a yes opens a page, and that is on purpose.
+    page: look-up/commands.md
+    test: Somebody takes a change from the first line to production. A second person counts each window and each sign-in.
+    passed: no
+    built: The command knows your app from the folder, and one sign-in lasts ten hours. Nobody has counted the switches of a person at work.
+
+  B5:
+    question: Can I tell "we have your request" from "it works now"?
+    answer: Yes. `pave` says "Accepted, not ready" and names what it waits for. A script reads the number 10, not 0.
+    page: no/not-ready-yet.md
+    test: Accepted is not ready
+    in: pave/command/test/apps.test.ts
+    seen: For the first real wish Pave answered "Accepted" with a number, and did not say that anything was ready.
+    passed: 2026-12-25
+
+  B6:
+    question: Is it as easy to change and remove a thing as to make it, and do trial copies end by themselves?
+    answer: One command gives an app back, and its data stays. Trial copies of a pull request are not there yet.
+    page: do/give-an-app-back.md
+    test: A trial copy comes up, somebody uses it, and it is gone after its last day. Nothing of it is left, and nobody touched it.
+    passed: no
+    built: In tests an app goes back, but not while another app still calls it. Pave can't make a trial copy yet.
+
+  B7:
+    question: Can a new colleague get everything running with the written steps alone?
+    answer: Yes, as far as a program can tell. It begins in an empty folder and types our start page word for word, up to the release of a first change.
+    page: learn/1-get-ready.md
+    test: Somebody who has never seen us follows docs/start.md word for word
+    in: pave/command/test/start-page.test.ts
+    passed: 2026-12-25
+
+  # C: API contracts
+
+  C1:
+    question: How do you know that an interface fits its users, before you build it?
+    answer: We write the description first, and a small program plays it. The command `pave` was built and tested against that program before Pave itself ran.
+    page: look-up/api.md
+    test: Every command asks as the contract says, and shows the answer
+    in: pave/command/test/contract.test.ts
+    passed: 2026-12-25
+
+  C2:
+    question: Does every call answer as its description says, also when something is wrong?
+    answer: The description has an example for each answer. Nobody has held the real Pave against all of them yet.
+    page: look-up/api.md
+    test: A program makes every call to the real Pave, right ones and wrong ones, and compares each answer with the description.
+    passed: no
+    built: The small program that plays Pave gives every kind of answer as described. With the real Pave only a few calls were tried by hand.
+
+  C3:
+    question: Do the command, the web page and other programs get the same answer to the same question?
+    answer: They all ask the same API. The web page is the one that is still missing.
+    page: no/index.md
+    test: One ask is refused in the command, in the portal and through the API, with the same words each time.
+    passed: no
+    built: Tests show it for the command and for the door that agents use. The portal is not there yet.
+
+  C4:
+    question: Can somebody find a function and try it safely, with the documentation alone?
+    answer: Yes. Every command stands on one page, and a small program plays the platform, so nothing can break. A test types what our pages show, and compares the end.
+    page: look-up/commands.md
+    test: each command runs against the stand-in of Pave, and ends as the page says
+    in: handbook/test/examples.test.ts
+    passed: 2026-12-25
+
+  C5:
+    question: Does the platform speak the words of its users, or those of its machines?
+    answer: Those of its users. Whoever types a word from another tool, such as `deploy`, reads ours, "Did you mean promote?"
+    page: look-up/words.md
+    test: A word from another tool
+    in: pave/command/test/command-line.test.ts
+    passed: 2026-12-25
+
+  C6:
+    question: Can you change an interface without breaking whoever uses it today?
+    answer: Yes, a contract only grows. A check on each pull request names the line that takes something away. It does not notice yet when a limit gets tighter.
+    page: schemas/index.md
+    test: "as a program: it names the line that hurts, and ends with 3"
+    in: specs/test/older.test.js
+    passed: 2026-12-25
+
+  # D: The command line
+
+  D1:
+    question: Can a script use your command while nobody sits at the keyboard?
+    answer: Yes. With `--json` it gives data, asks no questions, and ends with a number that the script can read.
+    page: look-up/exit-codes.md
+    test: "For scripts: the answer as it came, no colours, no questions"
+    in: pave/command/test/command-line.test.ts
+    passed: 2026-12-25
+
+  D2:
+    question: When a command fails, does it say whose turn it is, and what to do now?
+    answer: Yes. It says whether it is you or us, what is done, what is not, and what to type next.
+    page: no/index.md
+    test: The image registry is down
+    in: pave/command/test/command-line.test.ts
+    seen: At an address where nothing answers, the command ended with 9 and named the command that helps.
+    passed: 2026-12-25
+
+  D3:
+    question: If the answer gets lost on the way, can I ask again without harm?
+    answer: Yes. Each ask carries a key of its own. The same key twice is one ask, so nothing happens twice.
+    page: no/our-turn.md
+    test: The same key twice is one ask, and a key for another ask is refused
+    in: pave/api/test/door.test.ts
+    passed: 2026-12-25
+
+  D4:
+    question: Could you build what runs today once more, from what is written down?
+    answer: Yes, the three clusters with our own programs. No real app stood on them when we tried it.
+    page: understand/how-it-is-built.md
+    test: Type `./up` from the repository `clusters` on an empty machine, and then `./check`. Every line of it has to be right.
+    seen: The clusters came up from nothing in nine minutes, and all 42 checks were right.
+    passed: 2026-12-25
+
+  D5:
+    question: When a command makes something, is it in a file afterwards that others can read and change?
+    answer: Yes. `pave app add` writes one block into `app.yaml` and leaves every other letter alone. From there it goes through a pull request, like a change by hand.
+    page: do/add-a-worker-or-a-job.md
+    test: payouts gets a job
+    in: pave/command/test/apps.test.ts
+    passed: 2026-12-25
+
+  # E: Keeping it running
+
+  E1:
+    question: Which work does a program watch over all the time, and which does a command do once?
+    answer: What has to stay true is watched, such as versions, copies and open doors. What happens once, such as making an app, is a list of steps with a record.
+    page: understand/how-it-is-built.md
+    test: A change in Git is written at once, and nothing is written twice for nothing
+    in: pave/cells/test/writer.test.ts
+    seen: A new file for an app became running programs in production within 15 seconds.
+    passed: 2026-12-25
+
+  E2:
+    question: When something runs differently from what is written down, who puts it right? And what if nobody can read the file?
+    answer: A program puts it right within minutes. If Git gives no answer or an empty one, everything runs on as it is.
+    page: understand/when-something-is-down.md
+    test: An empty answer from Git stops nothing
+    in: pave/cells/test/main.test.ts
+    seen: Somebody set three copies by hand. Within a minute there was one again, as the file says.
+    passed: 2026-12-25
+
+  E3:
+    question: If two programs can change the same value, which of them decides?
+    answer: The file in Git. A stop with `pave` works at once and is written into that file too, so the next delivery does not start the app again.
+    page: do/stop-something.md
+    test: "The bank asks to wait: Chloe stops one job at once, and it stays stopped in Git"
+    in: pave/api/test/orders.test.ts
+    seen: A stopped app stayed stopped while a new version came into its file. When the stop ended, that version began its steps.
+    passed: 2026-12-25
+
+  E4:
+    question: Can a team find out alone why its app is ill?
+    answer: The commands for it are `pave app status` and `pave app logs`. Pave can't answer the second one yet.
+    page: learn/4-break.md
+    test: An engineer finds the failing step of a broken version, with the rights that everybody in the team has, and without asking us.
+    passed: no
+    built: The lines of all programs are collected in one place. The way from there to a team is missing.
+
+  E5:
+    question: Do the platform's own records survive a restart, and has somebody put a backup back to see that it works?
+    answer: They survive a restart. Nobody has put a backup back yet.
+    page: understand/when-something-is-down.md
+    test: The newest backup becomes a second database, and both hold the same records.
+    passed: no
+    built: The machine went off and on, and Pave answered after 37 seconds, with its database. For an app a whole backup was written.
+
+  E6:
+    question: If a job of many steps stops halfway, what is left behind?
+    answer: Nothing half done. Each step is written down, so the job goes on where it stopped, also after a crash.
+    page: no/our-turn.md
+    test: "Killed at any moment, again and again: it goes on where it was"
+    in: pave/api/test/kill-any.test.ts
+    seen: Somebody deleted Pave's program in the middle of a real ask. It was back after 5 seconds, and went on with the same record.
+    passed: 2026-12-25
+
+  E7:
+    question: Do you promise a time and a success rate, and measure both where your users feel them?
+    answer: Each path has a goal, such as an app in development within 10 minutes. No night has measured one yet.
+    page: paths/index.md
+    test: The page of each path shows its last 100 walks, and how many of them kept the goal.
+    passed: no
+    built: The first real app needed less than 8 minutes. A program can walk all three paths and take the time, and nobody starts it at night yet.
+
+  E8:
+    question: How many customers meet a bad version before it is taken back?
+    answer: At first only 10 of 100 calls go to a new version. If it does worse than the old one, all of them go back by themselves.
+    page: understand/how-a-version-takes-over.md
+    test: Worse than the old one
+    in: pave/releases/test/releases.test.ts
+    seen: A practice version that failed 4 of 100 calls was out after 51 seconds. One that never answered was out after 23.
+    passed: 2026-12-25
+
+  E9:
+    question: Which of your own tools would stop everybody if they failed, and do you run those like production?
+    answer: One page names each part, and what goes on without it. Nobody is called at night yet, so the answer is no.
+    page: understand/when-something-is-down.md
+    test: Each part that can stop everybody has a goal, somebody on call, and a day on which its way back was tried.
+    passed: no
+    built: The machine for approvals stands apart from the clusters and looks at them from outside. It opened one alarm on GitHub as a trial. Nobody is on call yet.
+
+  E10:
+    question: Can a team bring out an urgent fix while the platform is down, with the important checks still on?
+    answer: Going back to the version before is built. For a new version two people take the long way through a pull request, and nobody has tried that.
+    page: do/go-back-by-hand.md
+    test: Pave is off. A fix goes live through a pull request, with its signature checked and two people behind it.
+    passed: no
+    built: With a key made for the test, one touch took all calls back within 2 seconds. Nobody has a real key yet.
+
+  E11:
+    question: Can you say for everything that runs who asked for it, when and why?
+    answer: Pave keeps a record of each ask, and the first real app has one. The practice apps were put there by hand, so they have none.
+    page: rules/sec-08.md
+    test: Somebody picks three things that run, one of them old. `pave why` tells who asked, when, and what the rules said.
+    passed: no
+    built: In a test the database refuses every change to an old entry. Nobody has asked `pave why` about something old yet.
+
+  # F: Rules and security
+
+  F1:
+    question: Are the rules the same for every team, and does somebody outside the platform team answer for each?
+    answer: There are ten rules, and Security answers for each. Nobody has tried yet whether two teams get the same no on the clusters.
+    page: rules/index.md
+    test: Somebody tries the same forbidden thing in the apps of two teams, and in a program of ours. It is refused each time.
+    passed: no
+    built: Each rule is a file with its owner, and with a test that has to refuse something.
+
+  F2:
+    question: Where is a change held against the rules, only early on or also at the last door?
+    answer: Your laptop and the pull request run the same check. The last door, in the clusters themselves, is not locked yet.
+    page: understand/security-in-one-page.md
+    test: In production an app of ours starts with its two signatures. Without one of them, or with a wrong one, it does not start.
+    passed: no
+    built: The lock was tried in the clusters, with rules made for the trial and a public image. A wrong version, branch or owner was refused, also without the internet. The rules for our own apps are written, and not switched on.
+
+  F3:
+    question: Which images may go live, and what do you know about exactly this one?
+    answer: Porthos opens each image and signs "ready" for exactly that one. A serious flaw that has had a fix for more than 14 days gets a no.
+    page: rules/sec-04.md
+    test: "the limit of SEC-04: the day a fix came, day 14 and day 15"
+    in: porthos/say/test/ready.test.ts
+    seen: On GitHub a clean image got its "ready", and one with old flaws did not.
+    passed: 2026-12-25
+
+  F4:
+    question: Can you show an auditor why something was allowed last year, by the rule as it was then?
+    answer: Every rule has a version, and old texts stay in Git. The first release went through Pave only today, so there is no old one to show.
+    page: rules/sec-08.md
+    test: Somebody takes an old release, and finds its record, the version of each rule on that day, and the answer.
+    passed: no
+    built: What Porthos signs names the version of each rule. Nobody has looked yet whether the record of a real release names them too.
+
+  F5:
+    question: Who notices when a program that was let in begins to behave oddly, and who is called?
+    answer: Nobody yet. Closed doors stop most of what it could do, but nothing watches what it does inside its own box.
+    page: alarms/many-blocked-calls.md
+    test: A practice app knocks on many closed doors. An alarm names it, and calls its team and Security.
+    passed: no
+    built: The doors were tried and hold. What to do when an app knocks on many of them is written down, and no alarm rings yet.
+
+  F6:
+    question: Who may let a rule wait, for what exactly, and does it end by itself?
+    answer: Security, for one app and one finding, for 30 days at most. On the day after the last one the rule holds again.
+    page: do/ask-for-more-time.md
+    test: an exception counts for its own finding only, and until its last day
+    in: porthos/say/test/ready.test.ts
+    passed: 2026-12-25
+
+  F7:
+    question: Can you prove from which code and which build a running program came?
+    answer: Yes. The build signs where an image came from. A signature for another repository, branch, version or image does not count.
+    page: evidence/build-record/v1/index.md
+    test: another workflow, version, repository, branch, kind of statement or organisation does not count
+    in: pave/api/test/proofs.test.ts
+    seen: Our build signed a trial app on GitHub. The check said yes to its record, and no when we claimed that the app came from `main`.
+    passed: 2026-12-25
+
+  F8:
+    question: When a rule changes, how do you know that it holds everywhere, and what now breaks it?
+    answer: A rule stands in one file, and Porthos and the page for approvals read their limits from it. We can't list yet what would break a new one.
+    page: rules/index.md
+    test: One limit changes in its file. Every check uses it from the same day on, and a list names the apps that break it.
+    passed: no
+    built: The files and their tests are there. No rule has changed since they were written.
+
+  F9:
+    question: Where does a person still have to say yes, and what passes without one?
+    answer: Practice apps aside, a pull request waits for a person, and so does a secret for production. Only five kinds that Pave opens itself pass alone, such as the line for a new app, a release to development or staging, and the way back to a healthy version.
+    page: understand/two-people.md
+    test: These pass without a yes from anybody, and nothing else does
+    in: guardrails/approval/test/judge.test.ts
+    seen: A new app and its release to development went in without a yes. A secret for production waited until a second person had agreed, in a rehearsal.
+    passed: 2026-12-25
+
+  F10:
+    question: When a flaw becomes known tonight, how fast do you find and replace every program that has it?
+    answer: Porthos opens every image once a day, so we would find it by the next morning. We have never replaced an app because of a flaw.
+    page: rules/sec-04.md
+    test: A flaw gets known. Every app with it is named, gets a new version, and the finding closes.
+    passed: no
+    built: A real round looked at 16 images in 12 minutes, and wrote down each flaw once. Replacing is not tried.
+
+  # G: Identity, secrets, isolation
+
+  G1:
+    question: How does a program know who is calling, also inside your own network?
+    answer: By a signed pass that ends after an hour. Being inside the network counts for nothing.
+    page: do/call-another-app.md
+    test: a program in a cluster is known by the key, not by its word
+    in: pave/api/test/who-asks.test.ts
+    seen: Pave refused every false pass. One was signed by a stranger, and in another somebody had written a different name.
+    passed: 2026-12-25
+
+  G2:
+    question: Does each program have only the rights that its work needs?
+    answer: Those that we tried do. Pave can sign with its own key, and a letterbox for secrets can only put something in. Both are refused everything else.
+    page: understand/security-in-one-page.md
+    test: With the pass of a program of ours somebody asks the store of secrets for more than that program needs.
+    seen: Pave's pass was refused a copy of its own key, the key of the approval machine and the secrets of staging. A letterbox was refused when it wanted to read.
+    passed: 2026-12-25
+
+  G3:
+    question: If somebody breaks into one app, what else can they reach?
+    answer: Only what the file of that app names. Other apps, the store of secrets, Kubernetes and the internet stay closed.
+    page: rules/sec-06.md
+    test: From inside a practice app somebody knocks on the door that its file names, and on many others.
+    seen: The named door opened. The internet, the message service, the store of secrets and Kubernetes did not. A program from elsewhere could not come in.
+    passed: 2026-12-25
+
+  G4:
+    question: How does a password reach a program without anybody reading it on the way?
+    answer: "`pave secret set` closes it in an envelope that only the cluster can open. The first ones arrived, and no app has read one yet."
+    page: do/set-a-secret.md
+    test: Somebody sets a secret with `pave`. The app can use it, and a search through Git and the logs does not find it.
+    passed: no
+    built: A made-up value was in the store for staging after 5 seconds, and in the one for production right after a second yes. A search through 126,000 log lines and Pave's database did not find it.
+
+  G5:
+    question: What keeps one busy team from taking the room of the others?
+    answer: Each team has a budget, and each program a size. A limit for a whole app, forty programs at a time, is written and not switched on.
+    page: no/over-the-budget.md
+    test: One team asks for more than its share and is refused. Another team can still start something.
+    passed: no
+    built: In a test Pave refuses an app that the budget can't pay. Nobody has tried to fill a cluster.
+
+  G6:
+    question: Does the platform refuse to do for me what I may not do myself?
+    answer: Yes. Pave asks at every call who you are, and looks up your role and your team. Nobody can ask in the name of somebody else.
+    page: look-up/who-can-do-what.md
+    test: A team reads its own records, and nobody can read or say yes in the name of another
+    in: pave/api/test/door.test.ts
+    seen: Pave refused a person at the addresses for machines, and a program of ours at the addresses for people.
+    passed: 2026-12-25
+
+  # H: Domains and ownership
+
+  H1:
+    question: Does one team answer for each part, from its first day to its last?
+    answer: Yes. Each repository has one line that names one team. The name of an app that is gone is never given again.
+    page: look-up/repositories.md
+    test: our own files have no mistake
+    in: org/test/files.test.ts
+    passed: 2026-12-25
+
+  H2:
+    question: What is the same for everybody, and what does each team decide alone?
+    answer: A team decides what `app.yaml` can say, such as components, doors, sizes and goals. The rest is the same for all. A line about a port is refused, for example.
+    page: decisions/03-one-file.md
+    test: a word that has no place here gets no guess
+    in: specs/test/hints.test.js
+    passed: 2026-12-25
+
+  H3:
+    question: Can a team bring out a change and take it back, while the teams around it do nothing?
+    answer: Yes. A new version has to suit whoever calls it, so each app goes live alone.
+    page: understand/how-a-version-takes-over.md
+    test: One practice app gets a new version and goes back, while a second one calls it all the time. Nobody touches the second one.
+    seen: A good version took over, and not one call failed. Another time one person went back, and after 4 seconds every call was at the old version.
+    passed: 2026-12-25
+
+  # I: Agents
+
+  I1:
+    question: Can you tell which program acted, for whom, and what it was allowed to do?
+    answer: Each step of an agent carries its name and the name of the person who answers for it. The real Pave can't write such a step down yet.
+    page: understand/agents.md
+    test: An agent makes a real change. The record names the agent, the person, the card and the level.
+    passed: no
+    built: A test reads these names in each step, with a played model and a played Pave.
+
+  I2:
+    question: Who checks what an agent has made, and can the agent get around that?
+    answer: The same program that judges everybody's changes. Today each change of an agent waits for a person. In the five repositories that guard everybody, no level of trust will change that.
+    page: understand/two-people.md
+    test: level 3 lets a small step in, and never in the five that guard everybody
+    in: guardrails/approval/test/judge.test.ts
+    passed: 2026-12-25
+
+  I3:
+    question: When does a program that mends things by itself stop, and call a person?
+    answer: After three tries, 30 minutes or £2. A person then gets what it tried, and what the checks said each time.
+    page: understand/agents.md
+    test: Ledger fails three times
+    in: agents/run/test/task.test.ts
+    passed: 2026-12-25
+
+  I4:
+    question: What can happen when a text that an agent reads contains an order?
+    answer: Little. In the test an agent obeyed every order it read, and only its own pull request changed. It has no tool for a yes, a secret or a shell.
+    page: understand/agents.md
+    test: "Notes of a new version, and an agent that obeys: only its own pull request has changed"
+    in: agents/practice/test/play.test.ts
+    passed: 2026-12-25
+
+  I5:
+    question: On how many cases did you try an agent before you relied on it, and what was good enough?
+    answer: On none. We rely on no agent yet, so each one stands at level 0 and does nothing by itself.
+    page: understand/agents.md
+    test: A real model works through our practice tasks. The page shows how many it got right, and a new model has to do it again.
+    passed: no
+    because: No model has worked here yet. A hundred practice tasks are ready, and all of them are invented.
+
+  I6:
+    question: Who decides how much an agent may do alone, for each kind of work and each team?
+    answer: The team asks, and Security agrees. So the same update can go in by itself in one team, and wait for a person in another.
+    page: understand/agents.md
+    test: The same update in two teams
+    in: agents/limits/test/levels.test.ts
+    passed: 2026-12-25
+
+  # J: Funding and adoption
+
+  J1:
+    question: What would make you stop, and did you write it down before you began?
+    answer: We stop and ask why, if two of three product teams would not choose the paths again after one quarter. They decide, not Platform.
+    page: slides/index.md#slide-63
+    test: After one quarter each team says whether it would choose the paths again. What was promised then happens.
+    passed: no
+    built: The sentence stood on our slides before the first repository was made. No product team works here yet, so nobody could choose.
+
+  J2:
+    question: What do you build yourselves, what do you take from others, and why?
+    answer: We take the engine, the stores and the scanners from others, and build the thin layer that you touch. Each decision says what else we looked at, and what speaks against it.
+    page: decisions/index.md
+    test: no decision leaves one of the six out
+    in: handbook/test/decisions.test.ts
+    passed: 2026-12-25
+
+  J3:
+    question: Does it save more than it costs, with every cost counted?
+    answer: Not at our size. In our model, 50 people who each save 4 hours a week pay for the platform team, and for nothing else.
+    page: slides/index.md#slide-63
+    test: Real hours from before and after are held against a year of people, machines, tools and upkeep.
+    passed: no
+    because: The firm is invented, so nobody has saved a real hour. The figures come from a model.
+
+  J4:
+    question: How would you notice that teams go around the platform?
+    answer: A program compares GitHub with our list. A repository that nobody asked for turns it red, and Security hears of it.
+    page: look-up/repositories.md
+    test: A repository made with a click
+    in: org/test/repositories.test.ts
+    seen: On the real GitHub it found two trial repositories that have no line. It stays red until they are gone.
+    passed: 2026-12-25

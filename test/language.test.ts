@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { readPages } from '../site/pages.ts'
+import { questionsPage } from '../site/questions.ts'
 
-const pages = readPages(join(import.meta.dirname, '../docs'))
+const pages = [...readPages(join(import.meta.dirname, '../docs')), questionsPage().page]
 const not: [RegExp, string][] = [
   [/—|–/, 'a long dash. Make two sentences, or use a comma'],
   [/\be\.g\.|\bi\.e\.|\betc\./i, 'a short form of Latin. Write "such as" or "that is"'],

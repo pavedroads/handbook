@@ -9,6 +9,7 @@ needs: []
 # I need the exact answer
 
 - [What runs today](https://pavedroads.github.io/handbook/look-up/what-runs-today/), and what does not
+- [65 questions](https://pavedroads.github.io/handbook/look-up/questions/) to ask any platform, with the test behind each of our answers
 - [Every command](https://pavedroads.github.io/handbook/look-up/commands/) of `pave`, and its [exit codes](https://pavedroads.github.io/handbook/look-up/exit-codes/)
 - [Pave's API](https://pavedroads.github.io/handbook/look-up/api/): the same, for a program
 - [Types](https://pavedroads.github.io/handbook/look-up/types/): api, web, worker, job, custom, and database, topic, files
