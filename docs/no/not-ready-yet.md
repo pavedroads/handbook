@@ -16,6 +16,6 @@ needs: [pave, more-alarms]
 
 - Wait here: add `--wait`, and the command comes back when it is ready.
 - Do something else. The number that begins with `R-` finds it again.
-- It takes much longer than "usually"? You do not have to call us. A step that hangs calls Platform by itself.
+- It takes much longer than "usually"? Then tell Platform, with the number that begins with `R-`. A step that hangs calls nobody by itself. [Ask Platform](https://github.com/pavedroads/team-platform/blob/main/ask-us.md).
 
 **In a script:** 10 is no error. Ask again after some seconds, and stop after a time that you choose.

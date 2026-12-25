@@ -19,7 +19,7 @@ Most break-ins use a flaw that has had a fix for weeks. So we do not run on such
 | serious | 14 |
 | serious, and attackers use it already | 0 |
 
-A flaw without a fix does not stop you. Porthos tells you as soon as there is one.
+A flaw without a fix does not stop you. Porthos looks every day whether there is one by now.
 
 ## When it says no
 
@@ -32,7 +32,7 @@ You read: "Rule SEC-04: a serious flaw has had a fix for 16 days. The limit is 1
 
 ## What runs already
 
-It keeps running. The rule stops new versions, and calls you every day. If attackers use the flaw, Security can stop an image at once.
+It keeps running. The rule stops new versions. The flaw stands with its last day on the page of [your team](http://portal.pavedroads.localhost:7080/teams) until it is mended, and nobody is called for it. If attackers use it, Security can stop an image at once.
 
 ## A task, not a mark
 

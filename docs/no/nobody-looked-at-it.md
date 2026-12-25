@@ -14,6 +14,6 @@ needs: [release, porthos]
 
 **What to do now**
 
-- Wait some minutes. Pave has asked Porthos to look again, and tells you when it is done.
+- Wait some minutes, and ask for the release once more. Pave has asked Porthos to look again.
 - Porthos found something? The answer names the rule and the fix. See [SEC-04](../rules/sec-04.md).
 - Porthos does not answer? Then two named people sign in its place, one of them from Security. The answer says who.
