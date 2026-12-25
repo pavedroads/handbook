@@ -54,11 +54,11 @@ questions:
 
   A1:
     question: Can a team get a new app running without waiting for anybody else?
-    answer: That is what `pave app create` is for. It made its first repository today, and that app does not run yet.
+    answer: Yes. `pave app create` makes the repository with its first code, and brings it to development. No person has to say yes for that.
     page: paths/start-an-app.md
     test: Somebody types `pave app create`, and their app answers in development. Nobody else does anything by hand.
-    passed: no
-    built: Four minutes after the ask the repository was there, with its rules and starter code, and nobody had to help. The way from there to an address was seen only in a test, with played neighbours.
+    seen: The first real app answered in development 7 minutes and 37 seconds after the command. Programs did every step in between.
+    passed: 2026-12-25
 
   A2:
     question: Which team waits today, how often and how long, and does it want this mended?
@@ -246,7 +246,7 @@ questions:
 
   D4:
     question: Could you build what runs today once more, from what is written down?
-    answer: Yes, the three clusters with our own programs. No real app stands on them yet.
+    answer: Yes, the three clusters with our own programs. No real app stood on them when we tried it.
     page: understand/how-it-is-built.md
     test: Type `./up` from the repository `clusters` on an empty machine, and then `./check`. Every line of it has to be right.
     seen: The clusters came up from nothing in nine minutes, and all 42 checks were right.
@@ -320,7 +320,7 @@ questions:
     page: paths/index.md
     test: The page of each path shows its last 100 walks, and how many of them kept the goal.
     passed: no
-    built: A program walks all three paths and takes the time, so far only with a small program that plays Pave. Nobody starts it at night yet.
+    built: The first real app needed less than 8 minutes. A program can walk all three paths and take the time, and nobody starts it at night yet.
 
   E8:
     question: How many customers meet a bad version before it is taken back?
@@ -349,11 +349,11 @@ questions:
 
   E11:
     question: Can you say for everything that runs who asked for it, when and why?
-    answer: Pave keeps a record of each ask. What runs on the clusters today is practice, and was put there by hand. So it has no record.
+    answer: Pave keeps a record of each ask, and the first real app has one. The practice apps were put there by hand, so they have none.
     page: rules/sec-08.md
     test: Somebody picks three things that run, one of them old. `pave why` tells who asked, when, and what the rules said.
     passed: no
-    built: In a test the database refuses every change to an old entry. The first real asks have their records, and no app has come out of them yet.
+    built: In a test the database refuses every change to an old entry. Nobody has asked `pave why` about something old yet.
 
   # F: Rules and security
 
@@ -384,11 +384,11 @@ questions:
 
   F4:
     question: Can you show an auditor why something was allowed last year, by the rule as it was then?
-    answer: Every rule has a version, and old texts stay in Git. No release has gone through Pave yet, so there is nothing to show.
+    answer: Every rule has a version, and old texts stay in Git. The first release went through Pave only today, so there is no old one to show.
     page: rules/sec-08.md
     test: Somebody takes an old release, and finds its record, the version of each rule on that day, and the answer.
     passed: no
-    built: What Porthos signs names the version of each rule. A record by Pave with these versions in it was seen only as an example.
+    built: What Porthos signs names the version of each rule. Nobody has looked yet whether the record of a real release names them too.
 
   F5:
     question: Who notices when a program that was let in begins to behave oddly, and who is called?
@@ -429,7 +429,7 @@ questions:
     page: understand/two-people.md
     test: These pass without a yes from anybody, and nothing else does
     in: guardrails/approval/test/judge.test.ts
-    seen: The line for a new app went in without a yes. A secret for production waited until a second person had agreed, in a rehearsal.
+    seen: A new app and its release to development went in without a yes. A secret for production waited until a second person had agreed, in a rehearsal.
     passed: 2026-12-25
 
   F10:
