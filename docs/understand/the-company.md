@@ -39,7 +39,7 @@ A buddy team reads changes when nobody of the own team can. It is how somebody w
 1. A guest pays £20 in a café, on the page of the card processor. **The card number never reaches us.** We get a token, which is worth nothing to a thief.
 2. `payments` writes down that the payment is good, and tells `ledger`.
 3. `ledger` books two lines that belong together: £0.33 are ours, £19.67 belong to the café. We take 1.4% and 5 pence of each payment. It never changes a line. A mistake is put right with a new one.
-4. At half past two in the night `payouts` asks `ledger` what each café is owed, and sends one file to the bank.
+4. On working days, at half past two in the night, `payouts` asks `ledger` what each café is owed. It sends one file to the bank.
 5. In the morning the café sees £19.67 on its page.
 
 The money of the cafés is never ours, not for one night. The law asks us to keep it apart and to compare our books with the bank every day. That is why `ledger` is critical and gets the strictest care.

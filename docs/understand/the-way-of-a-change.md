@@ -18,9 +18,9 @@ needs: [release]
 | 4. Development | does it start, and is it healthy? | minutes |
 | 5. Staging | 30 healthy minutes, and Porthos looks for known flaws | 30 minutes |
 | 6. The yes | an approver sees every value that will change | as long as they need |
-| 7. Production | 10%, 50%, then all calls, compared with the old version | about 50 minutes |
+| 7. Production | 10%, 50%, then all calls, compared with the old version | all calls after 20 minutes, done after 50 |
 
-The minutes are goals.
+The minutes are goals. What was measured so far stands with [each path](../paths/index.md).
 
 ## One image, never two
 

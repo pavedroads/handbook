@@ -177,7 +177,7 @@ alarms:
 more-alarms:
   what: The other alarms, such as slow calls, a message that waits or a job that did not end
   runs: no
-  so-far: They are written, and tests ring them. Nobody has seen one of them open an issue yet. Two can't ring today. For many blocked calls the figures do not say whose call was refused. For a message that waits, the alarm looks for another name than the messages have
+  so-far: They are written, and tests ring them. Nobody has seen one of them open an issue yet. The one for many blocked calls can't ring today, because the figures do not say whose call was refused
 agent-switch:
   what: Stopping an agent with `pave`, and letting it go on
   runs: 2026-12-25
