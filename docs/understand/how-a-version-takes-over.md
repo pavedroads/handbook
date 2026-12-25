@@ -26,6 +26,12 @@ We compare the new version with the old one in the same minutes, never with a nu
 
 It goes back when more of its calls fail, or when it is clearly slower. All calls return to the old version at once. That takes no yes, and wakes nobody. The team reads about it in the morning.
 
+## What it looked like
+
+On 25 December 2026 we put a mistake into a version of `refunds` on purpose. Its tests were green, and it was healthy in staging. In production it got a tenth of the calls. Our customers there are programs, and some of them waited for an answer that did not come.
+
+After 2 minutes and 34 seconds 3 of its 59 calls had failed, and none of the 456 to the old version. So every call went back. Nobody pressed anything, and three seconds later the team could read why. [The release](https://github.com/pavedroads/refunds/releases/tag/v1.2.0) still says what became of it.
+
 ## What it can't notice
 
 - **A wrong amount.** If a payment is booked twice, no call fails. Only a test, a reader or the daily look at the books finds that. This is why somebody still reads each change.
