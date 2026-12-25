@@ -52,3 +52,8 @@ body[data-md-color-scheme="slate"] { --md-accent-fg-color: #a3b1ff; --md-accent-
 
 /* A day stays in one line. */
 .md-typeset time { white-space: nowrap; }
+
+/* The slides: as wide as the page, each on a card of its own, so that a white slide also stands out in the dark. */
+.md-typeset .slide { display: block; margin: .6rem 0; line-height: 0; }
+.md-typeset .slide img { width: 100%; height: auto; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .4rem; background: #fff; }
+.md-typeset .words summary { cursor: pointer; }

@@ -1,1 +1,5 @@
 zensical==0.1.7
+# For the slides: small pictures from the PDF (pypdfium2 and pillow), and what a file says in its properties (pypdf and pillow).
+pillow==13.0.0
+pypdf==7.4.1
+pypdfium2==5.15.2

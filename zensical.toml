@@ -10,6 +10,7 @@ docs_dir = "docs"
 site_dir = "site"
 nav = []
 extra_css = ["style.css"]
+extra_javascript = ["slides.js"]
 
 [project.theme]
 variant = "modern"

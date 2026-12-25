@@ -5,12 +5,13 @@ import { evidencePages } from './evidence.ts'
 import { lists } from './lists.ts'
 import type { Page } from './pages.ts'
 import type { Thing } from './runs.ts'
+import { slidesPage } from './slides.ts'
 
 export type Made = { pages: Page[], files: Map<string, string> }
 
 export async function made(things: Map<string, Thing>): Promise<Made> {
   const { pages, files } = contractPages(), api = apiPage()
-  return { pages: [whatRuns(things), ...await lists(), api.page, ...evidencePages(), ...pages], files: new Map([...files, ...api.files]) }
+  return { pages: [whatRuns(things), ...await lists(), api.page, ...evidencePages(), ...pages, slidesPage()], files: new Map([...files, ...api.files]) }
 }
 
 function whatRuns(things: Map<string, Thing>): Page {

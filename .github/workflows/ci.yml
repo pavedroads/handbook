@@ -35,5 +35,5 @@ jobs:
       - run: npm test
       # With the Chrome that the runner has.
       - run: npm run build
-      - run: node --test --test-reporter=spec test/browser/look.test.ts
+      - run: node --test --test-reporter=spec 'test/browser/*.test.ts'
         env: {CHANNEL: chrome}

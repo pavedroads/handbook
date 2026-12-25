@@ -37,6 +37,14 @@ Press "This did not work" at the end of the page, and write one sentence. That i
 3. Name what it leans on in `needs`. While that does not run, the page says so by itself.
 4. Add it to `docs/nav.yaml`.
 
+## You want to change the slides
+
+1. Open `slides/paved-roads-slides.drawio` in [draw.io](https://www.drawio.com), and change it. Save it unpacked, so that others can read your change.
+2. Export all pages as a PDF over `slides/paved-roads-slides.pdf`. A check compares the two, word for word.
+3. Mend what we say to that slide in `slides/words.md`.
+
+A file whose properties name a person, an address or a folder is refused.
+
 ## How we write
 
 - Short sentences and everyday words. Many of us learned English later.
