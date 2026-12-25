@@ -190,11 +190,12 @@ questions:
 
   C2:
     question: Does every call answer as its description says, also when something is wrong?
-    answer: The description has an example for each answer. Nobody has held the real Pave against all of them yet.
+    answer: Yes. The description has a form and an example for each answer, and a small program asks the real Pave every call and compares.
     page: look-up/api.md
     test: A program makes every call to the real Pave, right ones and wrong ones, and compares each answer with the description.
-    passed: no
-    built: The small program that plays Pave gives every kind of answer as described. With the real Pave only a few calls were tried by hand.
+    seen: It asked 219 times as an engineer, and 219 times as somebody of Security. Every answer was as described. What changes something was asked as a plan, or about something that is not there.
+    needs: [pave]
+    passed: 2026-12-25
 
   C3:
     question: Do the command, the web page and other programs get the same answer to the same question?

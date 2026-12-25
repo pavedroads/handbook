@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, describe, test } from 'node:test'
@@ -83,4 +84,15 @@ test('each night the public site is asked: a page that is gone and a contract th
     writeFileSync(join(site, 'schemas/app-file/v1/app.schema.json'), '{}')
     assert.deepEqual((await wrongAt(address, quick)).wrong, [`${address}no/our-turn/ answers 404`, `${address}schemas/app-file/v1/app.schema.json is not the file that specs has`])
   } finally { close() }
+})
+
+test('a page that begins and never ends is named, and the look goes on', async () => {
+  const server = createServer((request, response) => { if (request.url === '/') response.writeHead(200, { 'content-type': 'text/html' }).write('<html>'); else response.writeHead(404).end() })
+  await new Promise<void>(done => server.listen(0, '127.0.0.1', done))
+  const address = `http://127.0.0.1:${(server.address() as { port: number }).port}/`
+  try {
+    const { wrong } = await wrongAt(address, { strangers: false, waits: [0], within: 200 })
+    assert.equal(wrong[0], `${address} answers nothing`)
+    assert.ok(wrong.length > 1)
+  } finally { server.closeAllConnections(); server.close() }
 })
