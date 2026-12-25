@@ -44,6 +44,23 @@ jobs:
     cache-mode: none
     permissions: {pages: write, id-token: write}
     environment: {name: github-pages, url: '${{ steps.site.outputs.page_url }}'}
+    outputs: {address: '${{ steps.site.outputs.page_url }}'}
     steps:
       - id: site
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Asks the site as the world does: every page, every link, and every contract, letter for letter.
+  look:
+    needs: publish
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    cache-mode: none
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 26.15.1, package-manager-cache: false}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node site/live.ts "$SITE"
+        env: {SITE: '${{ needs.publish.outputs.address }}'}
