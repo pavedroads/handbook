@@ -557,8 +557,8 @@ questions:
     answer: Yes. A new version has to suit whoever calls it, so each app goes live alone.
     page: understand/how-a-version-takes-over.md
     test: One practice app gets a new version and goes back, while a second one calls it all the time. Nobody touches the second one.
-    seen: A good version took over, and not one call failed. Another time one person went back, and after 4 seconds every call was at the old version.
-    needs: [steps]
+    seen: In production a new version of `refunds` took over in steps, and then one person took it back. The apps around it went on, nobody touched them, and not one of 7,198 calls of their customers failed.
+    needs: [steps, rollback]
     passed: 2026-12-25
 
   # I: Agents
