@@ -85,6 +85,13 @@ by-hand:
 messages:
   what: A message from Pave when something concerns you
   runs: no
+staff-door:
+  what: The company sign-in in front of pages for our own people
+  runs: 2026-12-25
+  seen: In a real browser Chloe opened a page of Settlement outside production, and Leila from Checkout read that it is not hers. The page never saw her call
+flood:
+  what: A limit for calls from one address, so that a flood stops at the door
+  runs: no
 people:
   what: Joining, moving and leaving through a line in a file
   runs: no
