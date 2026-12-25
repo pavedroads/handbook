@@ -23,6 +23,8 @@ export const nasty: string[] = [
   `[x][1]\n\n[1]: javascript:${A}`, `[x]\n\n[x]: javascript:${A} "Look"`, `[x][]\n\n[x]: <javascript:${A}>`, `<javascript://%0a${A}>`, `<JAVASCRIPT://%0a${A}>`, `- [ ] [x](javascript:${A})`, `# [x](javascript:${A})`, `| [x](javascript:${A}) |\n|---|\n| b |`, `!!! note "[x](javascript:${A})"\n\n    [x](javascript:${A})`,
   // ---- pictures from somewhere else, or with a program in them
   `![x](javascript:${A})`, '![x](https://evil.example/x.png)', '![x](//evil.example/x.png)', '![x](data:image/svg+xml;base64,PHN2Zy8+)', '![x](x.svg)', '![x](x.html)', '![x][p]\n\n[p]: https://evil.example/x.png', '[![x](https://evil.example/x.png)](https://a.example)',
+  // ---- a heading that is too long for the menu
+  `# A\n\n## \\<img/src="x"onerror="${A}"/${'b'.repeat(80)}>\n\nWords`,
   // ---- the title of a link: the look of the site writes it into the page as HTML when the mouse rests on it
   `[x](https://a.example "<img src=x onerror=${A}>")`, `[x](https://a.example "&lt;img src=x onerror=${A}&gt;")`, `[x](https://a.example "&amp;lt;img src=x onerror=${A}&amp;gt;")`, `[x](https://a.example "&#60;img src=x onerror=${A}&#62;")`, `[x][1]\n\n[1]: https://a.example "<img src=x onerror=${A}>"`, `![x](a.png "<img src=x onerror=${A}>")`, `![<img src=x onerror=${A}>](a.png)`, `[x](https://a.example (<svg onload=${A}>))`,
   // ---- the look of the site itself
@@ -32,7 +34,7 @@ export const nasty: string[] = [
 ]
 
 export const tricky: string[] = [
-  `# A\n\n## \`<img/src="x"onerror="${A}"/${'a'.repeat(80)}>\`\n\nWords`, `# A\n\n## \\<img/src="x"onerror="${A}"/${'b'.repeat(80)}>\n\nWords`, `# <img/src="x"onerror="${A}"/${'c'.repeat(80)}\n\nWords`,
+  `# A\n\n## \`<img/src="x"onerror="${A}"/${'a'.repeat(80)}>\`\n\nWords`, `# <img/src="x"onerror="${A}"/${'c'.repeat(80)}\n\nWords`,
   `<img\nsrc=x\nonerror=${A}\n>`, `<img src=x onerror=${A} `, `<script`, `<script\n\n>${A}`,
   `[x](https://a.example){ onclick=${A} }`, `# Heading { onclick="${A}" }`, `A paragraph\n{: onclick="${A}" style="position: fixed" }`, `![x](a.png){ onerror=${A} }`, `\`x\`{ .md-overlay onclick=${A} }`,
   `[x](https://a.example "\\" onmouseover=${A} \\"")`, `[x](https://a.example '" onmouseover=${A} x="')`, `![" onerror=${A} x="](a.png)`, `[x](https://a.example/"onmouseover="${A})`,
