@@ -118,8 +118,8 @@ yes-page:
   words: [pave approve, pave refuse]
 rollback:
   what: Going back a version with `pave`
-  runs: no
-  so-far: On the clusters every call was back at the old version 4 seconds after the order. The order did not come from the command yet
+  runs: 2026-12-25
+  seen: Whoever was on call took an app of another team back in production, with one command and without asking anybody. Every call went to the old version within a second, its team was told two seconds later, and after 45 seconds Git said the same. No customer lost a call. To put the newer version live again was not theirs to do, and Pave said so
   leans: [pave]
   words: [pave release rollback]
 stop:
