@@ -184,10 +184,14 @@ agent-switch:
   seen: An engineer stopped an agent alone, with one command. It went on only after two people had said so
   words: [pave agent list, pave agent pause, pave agent resume]
 agents:
-  what: Agents with a card and levels
-  runs: no
-  so-far: The limits held while a small program played the model. No model has worked here yet
+  what: An agent with a card and limits, in an app that is there for practice
+  runs: 2026-12-25
+  seen: One agent did tasks from the event that woke it to a pull request that people merged. Three tries, £2 and 30 minutes ended one task each, a person stopped another in the middle, and no yes of its own was taken
   words: ["`upkeep`"]
+model:
+  what: A real model behind an agent
+  runs: no
+  so-far: There is no key for one. A small program with prepared answers plays it, so the limits are tried. How well an agent works, nobody knows yet
 dependabot:
   what: Dependabot in every repository, set up by one file
   runs: 2026-12-25
