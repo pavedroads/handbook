@@ -17,7 +17,7 @@ Pave tells you when something went live that you wrote, read or put live. If you
     $ pave refuse R-1077 --not-me
     ```
 
-    You need nobody for this.
+    You need nobody for this. No command at hand, or Pave does not answer? [This page](http://approve.pavedroads.localhost:7080/not-me) lists every yes of yours. Choose the one that was not you, and press the button. It needs no key.
 
 2. Tell Security. They have been called already, but a voice is faster.
 3. Change the password of your GitHub account from another computer, and look at its list of sessions and keys.

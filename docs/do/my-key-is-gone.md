@@ -24,7 +24,7 @@ Do not wait until you are sure. Being put out for an hour costs little.
 1. Open `http://approve.pavedroads.localhost:7080/keys` and add a new key. It does not count yet.
 2. If you still have your old key, confirm the new one with it. That is all.
 3. If not, ask somebody from Security. They have to see or hear that it is you, on a call that they start. Then they confirm the new key on their page.
-4. The old key stays on your list, because nobody can take one away alone yet. Could somebody find it? Then ask Security to put you out for a moment. That takes all your keys away, and you begin again at step 1.
+4. Take the old key off as soon as the new one counts: `Take it off` stands beside it on the same page.
 
 ## Before it happens
 
