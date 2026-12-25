@@ -36,7 +36,7 @@ You still have to look inside? Then:
 
     The words are `state`, `health`, `memory`, `connections`, `files`, `settings` and `lines`. It is no shell, and it changes nothing. A setting that could be a secret reads `(hidden)`.
 
-4. Each word that you type goes into the run record.
+4. Each word that the tool answers goes into the run record. One that it does not know goes nowhere, so nothing that you type by mistake is kept.
 5. The look ends by itself, also when Pave is down. The word `end` ends it sooner. You closed the window? Ask once more, and you are back in the same look.
 
 ## Afterwards
