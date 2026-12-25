@@ -15,7 +15,7 @@ clusters:
 steps:
   what: A new version gets 10, 50 and 100% of the calls, and goes back by itself when it fails
   runs: 2026-12-25
-  seen: A practice version that failed 4 of 100 calls on purpose went back after 51 seconds. A good one took all the calls, and not one of them failed
+  seen: A practice version that failed 4 of 100 calls on purpose went back after 51 seconds. The first change of an app with customers had a tenth of them one minute after the yes, and all of them after 21 minutes. No call was lost
 stores:
   what: A database, a topic and files for an app, with a login for each component
   runs: 2026-12-25
