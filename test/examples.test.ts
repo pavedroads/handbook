@@ -9,6 +9,7 @@
 //   try: lines of app-file                the lines go into the whole file of refunds, and the contract checks it
 //   try: lines of app-file of payments    the same with the file of another app. For a team: lines of team-file
 //   try: shown, because ...               there is nothing to try
+// The pages of the first day have a few more, because somebody works on one app there: see tutorial.test.ts.
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
@@ -19,16 +20,11 @@ import { parse, stringify } from 'yaml'
 import { commandList } from '../site/lists.ts'
 import { folderOf } from '../site/on-main.ts'
 import { readPages } from '../site/pages.ts'
+import { examplesOf, type Example } from './examples.ts'
 
-type Example = { page: string, at: string, how: string, text: string }
-
-const forms = /^(run(, as [a-z-]+)?(, and answer --.+|, and type .+|, exit \d+)?|read, because .+|app check, with \S+ in place of \S+|lines of (app-file( of \S+)?|team-file)|shown, because .+)$/
+const forms = /^(run(, as [a-z-]+)?(, and answer --.+|, and type .+|, exit \d+)?|read, because .+|app check, with \S+ in place of \S+|lines of (app-file( of \S+)?|team-file)|shown, because .+|run in the app(, and the last one fails)?|written (at the end of \S+|into \S+, (above|in place of) .+)|the app answers at \S+|pave app check answers, with .+ in place of .+)$/
 const company: Record<string, string> = readCompany(fileURLToPath(new URL('company', import.meta.resolve('@pavedroads/specs'))))
 
-const examplesOf = (page: string, body: string): Example[] => [...body.matchAll(/(?:^ *<!-- try: ([^\n]*?) -->\n)?^( *)```\w*\n([\s\S]*?)\n *```$/gm)].map(found => ({
-  page, at: `docs/${page}, line ${body.slice(0, found.index).split('\n').length} below its facts`, how: found[1] ?? '',
-  text: found[3]!.split('\n').map(line => line.slice(found[2]!.length)).join('\n')
-}))
 const examples = readPages(join(import.meta.dirname, '../docs')).flatMap(({ file, body }) => examplesOf(file, body))
 const typed = ({ text }: Example) => text.split('\n').filter(line => line.startsWith('$ pave ')).map(line => line.slice('$ pave '.length))
 const words = (line: string) => [...line.matchAll(/"([^"]*)"|(\S+)/g)].map(found => found[1] ?? found[2]!)

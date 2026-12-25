@@ -1,6 +1,6 @@
 ---
 kind: learn
-says: Build an app of your own in ten minutes. It is for practice, and nothing real can reach it.
+says: Build an app of your own in ten minutes. It is for practice, so nothing you do there hurts anybody.
 owner: platform
 look-again: 2027-03-25
 needs: [create]
@@ -8,7 +8,7 @@ needs: [create]
 
 # 2. Build your practice app
 
-You make an app that belongs to you alone. Its name begins with `practice-`, and that word is a fence: a practice app and a real app can't call each other, nobody outside can open it, and no yes for it counts anywhere else.
+You make an app that belongs to you alone. Its name begins with `practice-`, and that word is a fence. Inside it you change everything alone. To get out you need somebody else's yes: for production, for a door to the outside, and for a call to a real partner. A real app lets it in only when its own team writes that down.
 
 In all commands of this morning put your own first name in place of `owen`.
 
@@ -49,10 +49,17 @@ The command comes back when the app runs. That should take less than ten minutes
 
 <!-- try: run -->
 ```console
-$ pave app open practice-owen
+$ pave app open practice-owen --env development
 ```
 
-Your browser shows the app in development, at `http://practice-owen.development.pavedroads.localhost:7080`.
+Your browser opens the app itself, in development, at `http://practice-owen.development.pavedroads.localhost:7080`. It answers with its name and with your sentence about what it is for:
+
+<!-- try: the app answers at / -->
+```json
+{"name":"practice-owen","purpose":"To learn how things work here"}
+```
+
+That is little, and it is enough for a start. You teach it more on the next page.
 
 ## What you did not have to do
 
