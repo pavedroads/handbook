@@ -18,7 +18,7 @@ import { folderOf } from '../site/on-main.ts'
 import { readPages } from '../site/pages.ts'
 import { examplesOf } from './examples.ts'
 
-test('The steps of the first morning work with the code of a new app', { timeout: 100_000 }, async t => {
+test('Owen breaks the practice app, and every step of the first morning works with the code of a new app', { timeout: 100_000 }, async t => {
   const [paths, pave] = await Promise.all([folderOf('golden-paths'), folderOf('pave')])
   const [{ make }, { compared }, { readApp }] = await Promise.all([`${paths}/start/make.js`, `${pave}/command/do/check.ts`, `${pave}/command/app-file.ts`].map(file => import(file)))
   const { folder, app, sh } = appOf(t, make({ name: 'practice-owen', owner: 'checkout', purpose: 'To learn how things work here', tier: 'low', data: 'internal', type: 'api', language: 'node' }))

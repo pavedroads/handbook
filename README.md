@@ -29,7 +29,7 @@ Two commands try it:
 | `docs/` | the pages, plain Markdown. `docs/nav.yaml` holds their order |
 | `runs.yaml` | what runs today. A page that needs something else says so at its top, by itself |
 | `slides/` | the slides: the drawing, the PDF that draw.io made from it, and what we say to each slide |
-| `site/` | puts the site together, and makes the pages that nobody writes by hand: commands, contracts, exit codes, repositories, images, signed statements |
+| `site/` | puts the site together, and makes the pages that nobody writes by hand: commands, the API, contracts, types, exit codes, repositories, images, signed statements |
 | `drawings/` | the program that draws. `npm run drawings` writes the pictures |
 | `parts/` | the few parts of Zensical's look that we changed |
 

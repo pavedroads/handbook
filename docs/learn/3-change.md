@@ -47,11 +47,14 @@ So far your app answers one question: what it is. Teach it to greet.
 
     One test is red: your app can't greet yet. A test that has never failed proves nothing.
 
-3. **Then the code.** Write this line into `src/api.ts`, above the line that begins with `'GET /'`:
+3. **Then the code.** Write this into `src/api.ts`, above the line that begins with `'GET /'`:
 
     <!-- try: written into src/api.ts, above 'GET /' -->
     ```ts
-    'GET /hello/:name': { action: 'anybody', answer: ({ path }) => ({ body: { message: `Hello, ${path.name}` } }) },
+    'GET /hello/:name': {
+      action: 'anybody',
+      answer: ({ path }) => ({ body: { message: `Hello, ${path.name}` } })
+    },
     ```
 
     Run `npm test` again. Now every test is green.
