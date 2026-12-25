@@ -24,7 +24,11 @@ const statements: Record<string, Statement> = {
     more: [
       '## What stands in it', '', 'The form is not ours. It is [SLSA provenance](https://slsa.dev/spec/v1.1/provenance), and GitHub writes it. We read four things:', '',
       '| We read | It has to be |', '|---|---|', '| the image | exactly this one, by its digest |', '| the repository | the one of this app |', '| the branch | `main`, for staging and production |', '| the workflow that signed | our shared build, in a version that stands on [the list](https://github.com/pavedroads/guardrails) |', '',
-      'So an image that somebody built on a laptop has none. Nor has one that comes from the right repository through another workflow.', ''
+      'So an image that somebody built on a laptop has none. Nor has one that comes from the right repository through another workflow.', '', '## Check it yourself', '', 'You need [cosign](https://github.com/sigstore/cosign), and no sign-in. This one is real, version 1.0.0 of refunds:', '',
+      '```console', '$ cosign verify-attestation \\', '    --type https://slsa.dev/provenance/v1 \\', '    --certificate-identity https://github.com/pavedroads/workflows/.github/workflows/app.yml@refs/tags/v1.0.1 \\', '    --certificate-oidc-issuer https://token.actions.githubusercontent.com \\', '    --certificate-github-workflow-repository pavedroads/refunds \\', '    --certificate-github-workflow-ref refs/heads/main \\', '    ghcr.io/pavedroads/refunds@sha256:08a9eed16e43aee933ae672d7ad40246ded8a9bc27a00d28bdd22609c2e5adf3', '```', '',
+      'It says which checks were made, and then the statement itself, in base64. We ran it on 25 December 2026, with nobody signed in.', '',
+      'Never leave out the line with `main`. The test copy of a pull request is built and signed the same way, and maybe nobody has read that change yet.', '',
+      'With a GitHub account, any one, it is shorter. The page of each version on GitHub has the line ready to copy, under "Is it ours?".', ''
     ]
   },
   'parts-list': {
