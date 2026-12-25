@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
+import { pageOf, words } from '@pavedroads/specs'
 import { drawings } from '../drawings/all.ts'
 import { onTop, withNote } from '../site/make.ts'
 import { made } from '../site/made.ts'
@@ -12,7 +13,8 @@ import { missing, readRuns } from '../site/runs.ts'
 const root = join(import.meta.dirname, '..')
 const written = readPages(join(root, 'docs'))
 const things = readRuns(join(root, 'runs.yaml'))
-const pages = [...written, ...made(things).pages]
+const fromContracts = (await made(things)).pages
+const pages = [...written, ...fromContracts]
 const page = (file: string) => pages.find(page => page.file === file)!
 const top = '---\nkind: do\nsays: One sentence.\nowner: platform\nlook-again: 2027-01-01\n---\n\n'
 
@@ -33,7 +35,7 @@ describe('Four kinds of page, never mixed', () => {
 })
 
 describe('One page for each path and each no', () => {
-  const words = readFileSync(join(root, 'test/addresses.txt'), 'utf8').trim().split('\n')
+  const named = [...words.noWords.map(pageOf.no), ...words.alarmWords.map(pageOf.alarm), ...Array.from({ length: 10 }, (_, i) => pageOf.rule(`sec-${String(i + 1).padStart(2, '0')}`)), ...['start-an-app', 'ship-a-change', 'connect-a-partner'].map(pageOf.path), ...Object.values(words.kinds).map(pageOf.contract)]
   test('SEC-04 says no', () => {
     const rule = page('rules/sec-04.md')
     assert.match(rule.body, /Open the pull request/, 'how to bring in the fix')
@@ -41,7 +43,7 @@ describe('One page for each path and each no', () => {
   })
   test('every address that others name has a page', () => {
     const there = new Set(pages.map(page => addressOf(page.file)))
-    for (const address of words) assert.ok(there.has(address), `${address} has no page, and a program of ours leads people there`)
+    for (const address of named.map(page => new URL(page).pathname)) assert.ok(there.has(address), `${address} has no page, and a program of ours leads people there`)
   })
   test('each refusal says what it means, and what to do now', () => {
     for (const { file, body } of pages.filter(page => page.file.startsWith('no/') && page.file !== 'no/index.md')) {
@@ -88,7 +90,7 @@ describe('What a contract says is not written again', () => {
   })
   test('Tom mends the wrong file: nobody can write a page that is made', () => {
     const files = new Set(written.map(page => page.file))
-    for (const { file, madeFrom } of made(things).pages) assert.ok(!files.has(file), `docs/${file} is made from ${madeFrom!.file} in ${madeFrom!.repository}. Change that file, and delete this one.`)
+    for (const { file, madeFrom } of fromContracts) assert.ok(!files.has(file), `docs/${file} is made from ${madeFrom!.file} in ${madeFrom!.repository}. Change that file, and delete this one.`)
   })
 })
 

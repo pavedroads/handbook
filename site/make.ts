@@ -5,6 +5,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { stringify } from 'yaml'
+import { withFacts } from './lists.ts'
 import { made } from './made.ts'
 import { nav, toToml } from './nav.ts'
 import { addressOf, kinds, readPages, type Page } from './pages.ts'
@@ -70,8 +71,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   cpSync(join(root, 'parts'), join(out, 'parts'), { recursive: true })
 
   const things = readRuns(join(root, 'runs.yaml'))
-  const { pages: fromContracts, files } = made(things)
-  const pages = [...readPages(join(root, 'docs')), ...fromContracts]
+  const { pages: fromContracts, files } = await made(things)
+  const pages = [...await Promise.all(readPages(join(root, 'docs')).map(withFacts)), ...fromContracts]
   const twice = pages.map(page => page.file).filter((file, i, all) => all.indexOf(file) !== i)
   if (twice.length) throw new Error(`${twice.join(', ')} is written by hand and made from a contract. Take one away.`)
   for (const page of pages) write(`docs/${page.file}`, `---\n${stringify(onTop(page))}---\n\n${withDrawings(withoutComments(withNote(page, things)))}`)

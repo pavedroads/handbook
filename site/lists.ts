@@ -1,0 +1,159 @@
+// Pages made from the lists of other repositories: every command, exit codes, addresses, repositories, base images.
+import { words } from '@pavedroads/specs'
+import { parse } from 'yaml'
+import { folderOf, onMain, type Files } from './on-main.ts'
+import { addressOf, type Page } from './pages.ts'
+
+const code = (text: unknown) => `\`${String(text)}\``
+const cell = (text: string) => text.replaceAll('|', '\\|').replaceAll('\n', ' ')
+const table = (head: string[], rows: string[][]) => [`| ${head.join(' | ')} |`, `|${head.map(() => '---|').join('')}`, ...rows.map(row => `| ${row.map(cell).join(' | ')} |`), '']
+
+// ---------------------------------------------------------------- commands
+type Flag = { name: string, value?: string, words?: readonly string[], what: string }
+type Command = { words: string, args?: { name: string, what: string, optional?: true }[], flags?: Flag[], says: string, more?: string, example: string, changes?: 'pave' | 'here', who?: string }
+
+const things: Record<string, string> = { app: 'Your app', release: 'A new version', partner: 'Another company', exception: 'More time with a rule', access: 'A look inside', team: 'Your team', secret: 'Secrets', agent: 'Agents', '': 'You' }
+const sentence = (text: string) => `${text[0]!.toUpperCase()}${text.slice(1)}${/[.?!]$/.test(text) ? '' : '.'}`
+
+export async function commandList(): Promise<{ commands: Command[], common: (command: Command) => Flag[], read: (typed: string[]) => { command?: Command } }> {
+  const pave = await folderOf('pave')
+  const [{ commands }, { common, read }] = await Promise.all([import(`${pave}/command/commands.ts`), import(`${pave}/command/read.ts`)])
+  return { commands, common, read }
+}
+
+async function commandPage(): Promise<Page> {
+  const { commands, common } = await commandList()
+  const groups = Map.groupBy(commands, ({ words }) => words.includes(' ') ? words.split(' ')[0]! : '')
+  const flags = (list: Flag[]) => table(['Flag', 'It does'], list.filter(flag => flag.what).map(({ name, value, words, what }) => [code(`--${name}${value ? ` ${value}` : ''}`), `${what}${words ? `. One of ${words.map(code).join(', ')}` : ''}`]))
+  const line = ({ words, args = [] }: Command) => `pave ${words}${args.map(({ name, optional }) => optional ? ` [${name}]` : ` <${name}>`).join('')}`
+  const body = [
+    '# Every command', '', 'A command reads `pave <thing> <what to do> <name>`. `pave --help` shows the same on your laptop, and `pave app create --help` everything about one command.', '',
+    'What stands in `[ ]` can be left out. A word that is wrong is refused, with the one that you probably meant.', '',
+    ...table(['Command', 'It does'], commands.map(command => [`[${code(`pave ${command.words}`)}](#pave-${command.words.replaceAll(' ', '-')})`, sentence(command.says)])),
+    '## Everywhere the same', '', 'Every command that asks Pave for a change knows these:', '', ...flags(common({ changes: 'pave' } as Command)),
+    'Every end has a code that says whose turn it is: [exit codes](exit-codes.md).', ''
+  ]
+  for (const [thing, list] of groups) {
+    if (!(thing in things) && !list.every(({ words }) => !words.includes(' '))) throw new Error(`pave has a new word, ${thing}. Give it a heading in site/lists.ts.`)
+    body.push(`## ${things[thing] ?? thing}`, '')
+    for (const command of list) {
+      body.push(`### pave ${command.words}`, '', sentence(command.says), '', '```text', line(command), '```', '')
+      if (command.more) body.push(command.more, '')
+      if (command.args?.length) body.push(...command.args.map(({ name, what }) => `- ${code(name)}: ${what}`), '')
+      if (command.flags?.length) body.push(...flags(command.flags))
+      if (command.who && command.who !== 'everybody') body.push(`Who may: ${command.who}.`, '')
+      body.push('For example:', '', '```console', ...command.example.split('\n').map(one => `$ ${one}`), '```', '')
+    }
+  }
+  return { file: 'look-up/commands.md', kind: 'look-up', title: 'Every command', says: 'Every command of pave, what it does and which flags it takes.', needs: ['command'], madeFrom: { repository: 'pave', file: 'command/commands.ts' }, body: body.join('\n') }
+}
+
+// ---------------------------------------------------------------- exit codes
+/** What a code means for a person. The numbers come from specs, and a number without words here is refused. */
+const turns: Record<number, [string, string, string]> = {
+  0: ['Nobody\'s', 'It is done.', ''],
+  3: ['Yours', 'Mend what you typed or wrote, and try again. The answer names the line.', 'mend it'],
+  4: ['Yours', 'Sign in again.', 'sign in'],
+  5: ['Somebody else\'s', 'They have the role, you do not. The answer names them.', 'ask somebody'],
+  6: ['A rule\'s, or a limit\'s', 'The answer names the rule, the fix and who decides.', 'a rule or a limit'],
+  9: ['Ours', 'The platform failed. It is not you. The answer says what is done and what is not.', ''],
+  10: ['Time\'s', 'Accepted, and not ready yet. In a script this is no error.', '']
+}
+
+function exitCodes(): Page {
+  const codes = new Map<number, string[]>()
+  for (const [status, exit] of Object.entries(words.exitCodes)) codes.set(exit, [...codes.get(exit) ?? [], status])
+  for (const exit of codes.keys()) if (!turns[exit]) throw new Error(`specs has a new exit code, ${exit}. Say in site/lists.ts whose turn it is.`)
+  const rows = [...codes].sort(([a], [b]) => a - b).map(([exit, status]) => [`**${exit}**`, turns[exit]![0], turns[exit]![1], status.map(code).join(', ')])
+  return {
+    file: 'look-up/exit-codes.md', kind: 'look-up', title: 'Exit codes', says: 'Every command of pave ends with a number that says whose turn it is.', needs: ['command'], madeFrom: { repository: 'specs', file: 'words.js' },
+    body: ['# Exit codes', '', 'Every command of `pave` ends with a number that says whose turn it is. A script reads it with `$?`.', '', ...table(['Code', 'Whose turn', 'What it means', 'Pave answered with'], rows),
+      'After every code but 9, a no means that nothing was made and nothing was changed.', '', 'Each no has a page of its own: [When Pave says no](../no/index.md).', ''].join('\n')
+  }
+}
+
+// ---------------------------------------------------------------- addresses
+function addresses(): Page {
+  const people = new Set(['', 'portal', 'login', 'api', 'approve'])
+  const all = Object.entries(words.addresses) as [string, { what: string, closed?: true }][]
+  const row = ([name, { what, closed }]: typeof all[number]) => [code(`http://${name ? `${name}.` : ''}${words.address}`), `${what}${closed ? '. Nothing answers there yet: it opens only once a sign-in stands before it' : ''}`]
+  return {
+    file: 'look-up/addresses.md', kind: 'look-up', title: 'Addresses', says: 'Every address of the demo. They all lead to one computer.', needs: ['portal', 'yes-page', 'create'], madeFrom: { repository: 'specs', file: 'words.js' },
+    body: ['# Addresses', '', `All pages of the demo stand on one computer, behind one door: ${code(words.address)}. A name that ends with \`.localhost\` always leads to the computer in front of you. So these links work on the machine of the demo only, or while you are connected to it.`, '',
+      '## Your apps', '', ...table(['Address', 'What is there'], all.filter(([name]) => name.startsWith('<')).map(row)), 'An app without a page for the public has no address outside. `pave app open` knows where to go.', '',
+      '## Ours', '', ...table(['Address', 'What is there'], all.filter(([name]) => people.has(name)).map(row)), 'The page for a yes is the only one that ever asks for your key.', '',
+      '## Between our own programs', '', 'You never open these. They stand here so that nobody has to guess.', '', ...table(['Address', 'What is there'], all.filter(([name]) => !name.startsWith('<') && !people.has(name)).map(row)),
+      '## In your program', '', 'Never write an address into your code. Each component gets what it needs as settings: `PAYMENTS_URL` for an app that it calls, and one for each database, topic and folder that it uses. They differ in each environment, and your code does not.', ''].join('\n')
+  }
+}
+
+// ---------------------------------------------------------------- repositories
+/** What is in each repository, for somebody who looks for something. The list itself, with the teams, comes from org. */
+const inside: Record<string, [group: 'use' | 'make', what: string]> = {
+  handbook: ['use', 'these pages'], 'golden-paths': ['use', 'the paths, the types, and the code that a new app begins with'], specs: ['use', 'the contracts: how each file looks, and what Pave answers'],
+  org: ['use', 'teams, people, budgets, and who is on call'], '.github': ['use', 'the first page of the organisation, the forms, and how to propose a change'],
+  pave: ['make', 'the command, its API, and the programs that bring a version live'], workflows: ['make', 'the shared build, the check and the release for every repository'],
+  images: ['make', 'which base images and tools we use, copied and signed'], clusters: ['make', 'the three clusters, and how to start them on one computer'],
+  deployments: ['make', 'what runs where, written by Pave and read by the clusters'], agents: ['make', 'one card for each agent, and its tests'],
+  guardrails: ['make', 'the ten rules, partners, exceptions, and the page for a yes'], porthos: ['make', 'the program that looks at every image'],
+  'porthos-results': ['make', 'what Porthos finds. The only private one, because an open list of flaws helps the wrong people first']
+}
+
+async function repositories(): Promise<Page> {
+  const list = parse((await onMain('org'))['repositories.yaml']!) as Record<string, string | { team: string, visibility?: string, retired?: string }>
+  const all = Object.entries(list).map(([name, value]) => ({ name, ...(typeof value === 'string' ? { team: value } : value) }) as { name: string, team: string, visibility?: string, retired?: string })
+  const wikis = all.filter(({ name }) => name.startsWith('team-')), ours = all.filter(({ name }) => name in inside), apps = all.filter(one => !wikis.includes(one) && !ours.includes(one))
+  const link = ({ name, visibility }: typeof all[number]) => visibility === 'private' ? `${name} (private)` : `[${name}](https://github.com/pavedroads/${name})`
+  const team = (name: string) => `${name[0]!.toUpperCase()}${name.slice(1)}`
+  const group = (which: 'use' | 'make') => table(['Repository', 'What is in it', 'Team'], ours.filter(({ name }) => inside[name]![0] === which).map(one => [link(one), inside[one.name]![1], team(one.team)]))
+  return {
+    file: 'look-up/repositories.md', kind: 'look-up', title: 'Repositories', says: 'Which repository holds what, and which team answers for it.', needs: [], madeFrom: { repository: 'org', file: 'repositories.yaml' },
+    body: ['# Repositories', '', 'Each repository belongs to one team, and only that team may write in it. The list stands in [org](https://github.com/pavedroads/org), and a program compares GitHub with it every hour.', '',
+      '## You will need these', '', ...group('use'), '## They make the platform', '', ...group('make'),
+      ...(apps.length ? ['## Apps', '', ...table(['Repository', 'Team'], apps.map(one => [one.retired ? `${one.name}, ended ${one.retired}` : link(one), team(one.team)]))] : ['## Apps', '', 'None yet. Pave makes a repository for each app.', '']),
+      '## Wikis', '', ...table(['Repository', 'Team'], wikis.map(one => [link(one), team(one.team)]))].join('\n')
+  }
+}
+
+// ---------------------------------------------------------------- images
+async function images(): Promise<Page> {
+  const files = await onMain('images')
+  const cards = Object.entries(files).filter(([file]) => /^[a-z0-9-]+\.yaml$/.test(file)).map(([, text]) => parse(text, { schema: 'failsafe' }) as Record<string, string>)
+  const uses = { base: 'Your app may stand on these', tool: 'Tools of ours', 'as-is': 'Programs that run as they come' } as Record<string, string>
+  const row = (card: Record<string, string>) => [`[${card.name}](https://github.com/pavedroads/images/blob/main/${card.name}.yaml)`, card.purpose ?? '', card.ends ?? '']
+  return {
+    file: 'look-up/images.md', kind: 'look-up', title: 'Images', says: 'The images of others that we use: copied, looked at and signed by us.', needs: [], madeFrom: { repository: 'images', file: 'LIST.md' },
+    body: ['# Images', '', 'Each image of others that runs here has a card: who makes it, who signs it, and the month in which it ends.', '',
+      ...Object.entries(uses).flatMap(([use, title]) => { const some = cards.filter(card => card.use === use); return some.length ? [`## ${title}`, '', ...table(['Image', 'What it is for', 'Ends'], some.map(row))] : [] }),
+      'You miss one? [Tell us](https://github.com/pavedroads/handbook/issues/new?template=wish.yml) who would use it, and how often.', ''].join('\n')
+  }
+}
+
+// ---------------------------------------------------------------- facts on pages that people write
+const placeWords: Record<string, string> = { 'pull-request': 'the pull request', staging: 'staging', release: 'before a release', start: 'each start of a program', 'while-it-runs': 'while it runs', 'every-day': 'every day' }
+const limitWords: Record<string, string> = { people: 'People for a change', attacked: 'A flaw that attackers use', serious: 'A serious flaw' }
+
+function ruleFacts(card: any): string[] {
+  const limits = Object.entries(card.limits ?? {}).map(([name, value]) => [limitWords[name] ?? sentence(name.replaceAll('-', ' ')).replace(/\.$/, ''), typeof value === 'object' ? Object.entries(value as object).map(([tier, one]) => `${tier}: ${one}`).join(', ') : `${value}`])
+  return table(['On its card', 'It says'], [['**The rule**', `${card.says}.`], ...limits, ['Checked', (card.checked as string[]).map(place => placeWords[place] ?? place).join(', ')], ['Helps with', (card.helpsWith ?? []).join(', ')], ['The card and its test', `[${card.name}.yaml](https://github.com/pavedroads/guardrails/blob/main/rules/${card.name}.yaml), [${card.test}](https://github.com/pavedroads/guardrails/blob/main/${card.test})`]])
+}
+function pathFacts(card: any): string[] {
+  return table(['The promise', 'What it says'], [['**We promise**', `${sentence(card.wePromise.result)} Within ${card.wePromise.within}. That is a goal, until the page can say how often it was kept`], ['You give', card.youGive.join(', ')], ['For', card.covers.map(code).join(', ')], ['To undo it', code(card.undo)], ['The contract', `[version ${card.version}](https://github.com/pavedroads/golden-paths/blob/main/paths/${card.name}.yaml)`]])
+}
+
+/** Puts the facts of a card where a page asks for them: <!-- facts: guardrails/rules/sec-04.yaml -->. */
+export async function withFacts(page: Page): Promise<Page> {
+  const wanted = /^<!-- facts: ([\w-]+)\/(\S+) -->$/m.exec(page.body)
+  if (!wanted) return page
+  const [line, repository, file] = wanted as unknown as [string, string, string]
+  const text = (await onMain(repository) as Files)[file]
+  if (!text) {
+    if (repository === 'guardrails') throw new Error(`docs/${page.file} shows ${repository}/${file}, and there is no such file on main`)
+    console.log(`${addressOf(page.file)} goes out without its table: ${repository}/${file} is not on main yet`)
+    return { ...page, body: page.body.replace(`${line}\n\n`, '') }
+  }
+  const card = parse(text, { schema: 'failsafe' })
+  return { ...page, body: page.body.replace(line, (card.kind === 'Rule' ? ruleFacts(card) : pathFacts(card)).join('\n').trimEnd()) }
+}
+
+export const lists = async (): Promise<Page[]> => [await commandPage(), exitCodes(), addresses(), await repositories(), await images()]

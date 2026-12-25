@@ -39,4 +39,4 @@ These come by themselves, and you write a line only to change one:
 | Copies | 1 | 1 | 2 |
 | Size | small | small | small |
 
-Every key of the file, with what it takes, stands in the contract [app-file](https://github.com/pavedroads/specs/tree/main/contracts/app-file).
+Every key of the file, with what it takes, stands in the contract [app.yaml](../schemas/app-file/v1/index.md).
