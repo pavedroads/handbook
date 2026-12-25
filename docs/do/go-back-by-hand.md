@@ -12,7 +12,7 @@ The apps run without us. Only changes wait. So first ask yourself whether anythi
 
 If one app does worse than before, one person who is on call can bring back a healthy version, or stop the app, with the emergency key. The key does nothing else.
 
-1. Open the door of the production cluster for this, `by-hand`, through your connection to the machine. Its address stands in the runbook of Platform.
+1. Open the door of the production cluster for this, `by-hand`, through your connection to the machine. Whether it is there yet, and at which address, stands in Platform's [first five minutes](https://github.com/pavedroads/team-platform/blob/main/org/first-five-minutes.md#pave-is-silent).
 2. Choose the app. The page offers only versions that ran healthy, and "stop".
 3. Touch your key. Each use calls Security. That is on purpose, and no mark for you.
 4. Look at the app itself. Our figures may be missing now.
@@ -25,4 +25,8 @@ Pave writes into Git what runs, and gives your step a run record. If it does not
 
 ## If a new version has to go out while Pave is down
 
-That is rare. It takes two people together, one from Security and one from Platform, at the console of the approval machine. The steps stand in Platform's own documents.
+That is rare. It takes two people together, one from Security and one from Platform, at the console of the approval machine. This is not there yet. Until then a new version waits for Pave.
+
+## If nobody of Platform answers
+
+One real person holds every door today. What somebody else can do then, and what they can't, stands in [Without the owner](https://github.com/pavedroads/team-platform/blob/main/org/without-the-owner.md).

@@ -1,6 +1,6 @@
 ---
 kind: do
-says: What you may do alone, what to do first, and when to wake somebody.
+says: What you may do alone, what to do first, and what waits until the morning.
 owner: platform
 look-again: 2027-03-25
 needs: [alarms, rollback]
@@ -24,13 +24,16 @@ For one week you are the first who is called, for every app of ours. You don't h
 - pause an app or a job
 - start a run that failed or was missed
 - read its lines, with names hidden
-- wake one approver for an urgent fix
 
 ## What nobody does alone, also at night
 
 - put a version live that nobody else has read
 - look inside production without a second person
 - change a customer's data by hand
+
+## When only a new version can help
+
+It needs a yes from an approver of the team. There is no way yet to wake one at night: an alarm reaches you, then the second call, then the owners. So pause what does harm, write into the issue what you saw, and the team goes on in the morning.
 
 ## Before your week
 

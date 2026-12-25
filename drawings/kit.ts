@@ -32,9 +32,9 @@ const style = [
 
 const safe = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 
-/** Words at one place. kind: t is a title, s is small, b is bold. */
-export const words = (x: number, y: number, text: string, { tone = 'plain' as Tone, kind = '', note = false, middle = false } = {}) =>
-  `<text x="${x}" y="${y}" class="${kind ? `${kind} ` : ''}${tone}-${note ? 'n' : 't'}"${middle ? ' text-anchor="middle"' : ''}>${safe(text)}</text>`
+/** Words at one place, which is their beginning, their middle or their end. kind: t is a title, s is small, b is bold. */
+export const words = (x: number, y: number, text: string, { tone = 'plain' as Tone, kind = '', note = false, middle = false, end = false } = {}) =>
+  `<text x="${x}" y="${y}" class="${kind ? `${kind} ` : ''}${tone}-${note ? 'n' : 't'}"${middle ? ' text-anchor="middle"' : end ? ' text-anchor="end"' : ''}>${safe(text)}</text>`
 
 /** A box with a title and some lines below it. The browser test sees to it that the words stay inside, also with the wide letters of another computer. */
 export function box(x: number, y: number, w: number, h: number, tone: Tone, title: string, lines: string[] = [], { middle = false, small = false } = {}) {
@@ -42,7 +42,7 @@ export function box(x: number, y: number, w: number, h: number, tone: Tone, titl
   const top = middle && !lines.length ? y + h / 2 + 6 : y + (small ? 24 : 30)
   return `<g class="box"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" stroke-width="1.5" class="${tone}"/>`
     + words(at, top, title, { tone, kind: small ? 'b' : 't', middle })
-    + lines.map((line, i) => words(at, top + (small ? 20 : 24) + i * 21, line, { tone, kind: 's', note: true, middle })).join('') + '</g>'
+    + lines.map((line, i) => line && words(at, top + (small ? 20 : 24) + i * 21, line, { tone, kind: 's', note: true, middle })).join('') + '</g>'
 }
 
 /** A frame around other boxes: only its first line of words belongs to it. */
