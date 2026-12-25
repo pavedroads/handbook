@@ -394,11 +394,12 @@ questions:
 
   F2:
     question: Where is a change held against the rules, only early on or also at the last door?
-    answer: Your laptop and the pull request run the same check. The last door, in the clusters themselves, is not locked yet.
+    answer: At both. Your laptop and the pull request run the same check, and the cluster looks once more at every start.
     page: understand/security-in-one-page.md
     test: In production an app of ours starts with its two signatures. Without one of them, or with a wrong one, it does not start.
-    passed: no
-    built: The lock was tried in the clusters, with rules made for the trial and a public image. A wrong version, branch or owner was refused, also without the internet. The rules for our own apps are written, and not switched on.
+    seen: 29 ways to start something were asked in production. An app of ours with both signatures was let in. Without a permit, with the permit of another app, or signed by nobody it was refused.
+    needs: [signatures]
+    passed: 2026-12-25
 
   F3:
     question: Which images may go live, and what do you know about exactly this one?
@@ -424,7 +425,7 @@ questions:
     page: alarms/many-blocked-calls.md
     test: A practice app knocks on many closed doors. An alarm names it, and calls its team and Security.
     passed: no
-    built: The doors were tried and hold. What to do when an app knocks on many of them is written down, and no alarm rings yet.
+    built: The doors were tried and hold. What to do when an app knocks on many of them is written down. The alarm can't ring today. Three programs knocked on about 200 closed doors in a minute, and nobody was called.
 
   F6:
     question: Who may let a rule wait, for what exactly, and does it end by itself?
@@ -512,7 +513,7 @@ questions:
 
   G5:
     question: One team suddenly needs a lot. Do the others still get their share?
-    answer: Each team has a budget, and each program a size. A limit for a whole app, forty programs at a time, is written and not switched on.
+    answer: Each team has a budget, and each program a size. A limit for a whole app, forty programs at a time in each environment, is on.
     page: no/over-the-budget.md
     test: One team asks for more than its share and is refused. Another team can still start something.
     passed: no

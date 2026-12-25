@@ -26,8 +26,8 @@ build:
   seen: It built and signed our five apps on GitHub, and Pave believed only what it had signed
 signatures:
   what: The last check, so that the clusters start only what our own build signed and what keeps the rules
-  runs: no
-  so-far: In a trial a right signature started, and a wrong version, branch or owner was refused, also without the internet. It is not switched on for good yet
+  runs: 2026-12-25
+  seen: 29 ways to start something were asked in production. An app with both signatures was let in. An image that nobody signed, one without a yes, one of another app and a shell in a running program were refused, each with a sentence that says what to do. The platform's own cluster only warns so far
 copies:
   what: Copies of the images of others, signed by us
   runs: 2026-12-25
@@ -53,7 +53,7 @@ laptop:
 boards:
   what: A board and a wiki for each team
   runs: 2026-12-25
-  seen: Five boards are open to everybody. The five wikis are pages of this site, below "Teams". New issues do not come onto a board by themselves yet
+  seen: Five boards are open to everybody. The five wikis are pages of this site, below "Teams". The first issue of ours in a wiki stood on the board of that team within a minute. One from somebody outside waits for a person
   words: [pave team open]
 install:
   what: A version of `pave` that you can download
@@ -80,8 +80,8 @@ passes:
   seen: In staging the ledger wrote down who called it, payments and then payouts, each known by its pass. Without a pass it said no, and with a forged one too
 apps:
   what: The five apps with their real work, and a payment that goes through all of them
-  runs: no
-  so-far: In staging the real code of four apps runs. Made-up customers paid, the ledger had each payment within a second, and two made-up businesses got their money. The page for businesses comes last
+  runs: 2026-12-25
+  seen: In staging a made-up café signed up, took three payments and gave a part of one back. In production customers paid, the first file went to the pretend bank, and at 06:00 that bank had exactly what the ledger's book says
 logs:
   what: The lines of an app, with `pave app logs`
   runs: 2026-12-25
@@ -177,7 +177,7 @@ alarms:
 more-alarms:
   what: The other alarms, such as slow calls, a message that waits or a job that did not end
   runs: no
-  so-far: They are written, and tests ring them. Nobody has seen one of them open an issue yet
+  so-far: They are written, and tests ring them. Nobody has seen one of them open an issue yet. The one for many blocked calls can't ring today, because the figures do not say whose call was refused
 agent-switch:
   what: Stopping an agent with `pave`, and letting it go on
   runs: 2026-12-25

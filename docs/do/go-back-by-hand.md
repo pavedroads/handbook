@@ -27,6 +27,10 @@ Pave writes into Git what runs, and gives your step a run record. If it does not
 
 That is rare. It takes two people together, one from Security and one from Platform, at the console of the approval machine. This is not there yet. Until then a new version waits for Pave.
 
+## If something has to be merged, and nobody can say yes
+
+In the five apps and in `deployments` GitHub merges only what our own page let in. That holds for the owners of the organisation too. What an owner can still do when that page is broken stands in [this page of `org`](https://github.com/pavedroads/org/blob/main/docs/an-owner-in-an-emergency.md).
+
 ## If nobody of Platform answers
 
 One real person holds every door today. What somebody else can do then, and what they can't, stands in [Without the owner](https://github.com/pavedroads/team-platform/blob/main/org/without-the-owner.md).

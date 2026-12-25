@@ -31,9 +31,11 @@ It goes back when more of its calls fail, or when it is clearly slower. All call
 - **A wrong amount.** If a payment is booked twice, no call fails. Only a test, a reader or the daily look at the books finds that. This is why somebody still reads each change.
 - **A very quiet app.** Below 50 calls a minute each step takes longer. After a day an approver is asked whether to go on.
 
-## The database is not part of it
+## Two versions at the same time
 
-Two versions run beside each other, so both have to work with the same tables. A step that changes a table only ever adds. What nobody uses any more is taken away in a later version. That is also why [going back](../do/go-back-a-version.md) works: the old version still finds everything that it knows.
+**The same person meets both**, one call here and the next one there. So a new page, or a new address of an API, goes out first. The button or the call that leads to it follows one version later. Otherwise people press the new button, land on the old version and read "not found". Pave does not count that as a failure, so nothing goes back.
+
+**Both use the same tables.** A step that changes a table only ever adds. What nobody uses any more is taken away in a later version. That is also why [going back](../do/go-back-a-version.md) works: the old version still finds everything that it knows.
 
 ## Other kinds
 
