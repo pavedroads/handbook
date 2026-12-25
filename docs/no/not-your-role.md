@@ -3,7 +3,7 @@ kind: do
 says: Somebody else can do this, and the answer names them.
 owner: platform
 look-again: 2027-06-25
-needs: [pave]
+needs: [pave, release, people, rollback, stop]
 ---
 
 # Not your role

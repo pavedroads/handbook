@@ -3,7 +3,7 @@ kind: do
 says: Pave has not worked for some minutes. Apps run, and only changes wait.
 owner: platform
 look-again: 2027-03-25
-needs: [alarms]
+needs: [alarms, more-alarms]
 ---
 
 # Alarm: Pave is silent

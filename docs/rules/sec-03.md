@@ -3,7 +3,7 @@ kind: do
 says: Somebody else reads every change, then an approver says yes. Who can help you now.
 owner: security
 look-again: 2027-03-25
-needs: [signatures]
+needs: [signatures, yes-page, release, rollback, stop]
 ---
 
 # SEC-03: two people behind every change

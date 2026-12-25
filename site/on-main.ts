@@ -9,16 +9,18 @@ import { unpack } from '@pavedroads/specs'
 export type Files = Record<string, string>
 const kept = join(import.meta.dirname, '../.from')
 
-/** All files of one repository. A copy younger than ten minutes will do, so that ten builds in a row ask GitHub once. */
-export async function onMain(repository: string): Promise<Files> {
-  const copy = join(kept, `${repository}.tar.gz`)
-  if (!existsSync(copy) || Date.now() - statSync(copy).mtimeMs > 600_000) {
-    const packed = await get(`https://codeload.github.com/pavedroads/${repository}/tar.gz/refs/heads/main`)
-    mkdirSync(kept, { recursive: true })
-    writeFileSync(`${copy}.${process.pid}`, packed)
-    renameSync(`${copy}.${process.pid}`, copy)
+/** All files of one repository. A copy younger than ten minutes will do, so that ten builds in a row ask GitHub once. `from`, `folder` and `waits` are for a test. */
+export async function onMain(repository: string, { from = 'https://codeload.github.com/pavedroads', folder = kept, waits = [0, 1000, 4000] } = {}): Promise<Files> {
+  const copy = join(folder, `${repository}.tar.gz`)
+  if (existsSync(copy) && Date.now() - statSync(copy).mtimeMs < 600_000) {
+    // A copy that is broken is no copy. Then we ask again.
+    try { return unpack(readFileSync(copy)) } catch {}
   }
-  return unpack(readFileSync(copy))
+  const { packed, files } = await get(repository, from, waits)
+  mkdirSync(folder, { recursive: true })
+  writeFileSync(`${copy}.${process.pid}`, packed)
+  renameSync(`${copy}.${process.pid}`, copy)
+  return files
 }
 
 /** The same files in a folder, for a program of theirs that we want to run. Several of us may ask at once, so a folder is put there whole or not at all.
@@ -43,13 +45,17 @@ export async function folderOf(repository: string): Promise<string> {
   return folder
 }
 
-async function get(address: string): Promise<Uint8Array> {
+/** Only what can be unpacked comes back, so nothing broken is ever kept. */
+async function get(repository: string, from: string, waits: number[]): Promise<{ packed: Uint8Array, files: Files }> {
   let trouble = ''
-  for (const wait of [0, 1000, 4000]) {
+  for (const wait of waits) {
     await new Promise(done => setTimeout(done, wait))
-    const answer = await fetch(address, { signal: AbortSignal.timeout(20_000) }).catch(() => undefined)
-    if (answer?.ok) return new Uint8Array(await answer.arrayBuffer())
-    trouble = answer ? `GitHub answered ${answer.status}` : 'GitHub did not answer'
+    const answer = await fetch(`${from}/${repository}/tar.gz/refs/heads/main`, { signal: AbortSignal.timeout(20_000) }).catch(() => undefined)
+    if (!answer?.ok) { trouble = answer ? `GitHub answered ${answer.status}` : 'GitHub did not answer'; continue }
+    try {
+      const packed = new Uint8Array(await answer.arrayBuffer())
+      return { packed, files: unpack(packed) }
+    } catch { trouble = 'GitHub sent something that is no whole archive' }
   }
-  throw new Error(`We could not read ${address}: ${trouble}. Nothing is wrong with your change. Try again in a minute.`)
+  throw new Error(`We could not read ${repository} as it stands on GitHub: ${trouble}. Nothing is wrong with your change. Try again in a minute.`)
 }

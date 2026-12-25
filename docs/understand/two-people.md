@@ -3,7 +3,7 @@ kind: understand
 says: Somebody else reads every change, then an approver puts it live. Why two, why not three, and why not on GitHub.
 owner: security
 look-again: 2027-03-25
-needs: [yes-page]
+needs: [yes-page, rollback]
 ---
 
 # Two people are enough

@@ -3,7 +3,7 @@ kind: do
 says: Every alarm, whom it calls, and what to do first.
 owner: platform
 look-again: 2027-03-25
-needs: [alarms]
+needs: [alarms, more-alarms]
 ---
 
 # When it rings
@@ -37,10 +37,12 @@ You are on call for the first time? Read [You are on call](../do/be-on-call.md) 
 |---|---|
 | [A start without a permit worked](start-without-permit-worked.md) | the hourly test got something started that should have been refused |
 | [Many blocked calls](many-blocked-calls.md) | one app knocks on many closed doors |
+| [A blocked image still runs](blocked-image-runs.md) | a program runs on with an image that Security blocked |
+| [The list of blocked images can't be read](blocked-list-not-read.md) | a new block does not reach a cluster, or a line is gone |
 | [A commit came past us](commit-came-past-us.md) | `main` of `org` or `guardrails` holds something that nobody agreed to |
 | [A strong account was used](strong-account-used.md) | somebody signed in with an emergency account |
 
-In public these three say only where to look. The rest stands behind our sign-in, because strangers read our issues too.
+In public these alarms say only where to look. The rest stands behind our sign-in, because strangers read our issues too.
 
 ## Good to know
 

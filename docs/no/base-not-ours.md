@@ -3,7 +3,7 @@ kind: do
 says: An image stands on a base that nobody has approved.
 owner: security
 look-again: 2027-06-25
-needs: [create, custom]
+needs: [build, custom]
 ---
 
 # This base is not ours

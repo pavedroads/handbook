@@ -3,7 +3,7 @@ kind: do
 says: Hand an app to another team, or end it for good.
 owner: platform
 look-again: 2027-03-25
-needs: [create, yes-page]
+needs: [retire]
 ---
 
 # Give an app back

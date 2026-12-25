@@ -30,7 +30,7 @@ The owner of this organisation.
 
 ## Since when
 
-24 December 2026. No team has its wiki yet.
+24 December 2026.
 
 ## When we look again
 

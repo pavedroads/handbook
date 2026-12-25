@@ -3,7 +3,7 @@ kind: understand
 says: "Dependabot opens the pull requests, from one file in org. An agent helps when a test fails."
 owner: platform
 look-again: 2027-06-24
-needs: []
+needs: [agents, dependabot]
 ---
 
 # Dependabot brings new versions

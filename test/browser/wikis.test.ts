@@ -4,18 +4,19 @@ import { mkdtempSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
-import { chromium, type Browser, type Page } from 'playwright-core'
+import { type Browser, type Page } from 'playwright-core'
 import { serve } from '../../site/serve.ts'
+import { start } from './start.ts'
 import { buildWorst } from '../wikis/worst.ts'
 
 // Is your browser in a container without our tools? Then build this site before, with test/wikis/worst.ts, and name its folder in WORST.
 const mine = mkdtempSync(join(tmpdir(), 'handbook-worst-')), folder = process.env.WORST ?? mine
 let browser: Browser, at: string, close: () => void, pages: string[]
 before(async () => {
+  browser = await start()
   if (!process.env.WORST) buildWorst(folder)
   pages = readdirSync(join(folder, 'site/teams'), { recursive: true, encoding: 'utf8' }).filter(file => file.endsWith('index.html')).map(file => `teams/${file.replace(/index\.html$/, '')}`);
   ({ address: at, close } = await serve(join(folder, 'site'), '/handbook/'))
-  browser = await chromium.launch(process.env.CHANNEL ? { channel: process.env.CHANNEL } : {})
 }, { timeout: 120_000 })
 after(async () => { await browser?.close(); close?.(); rmSync(mine, { recursive: true, force: true }) })
 

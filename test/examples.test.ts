@@ -25,7 +25,10 @@ import { examplesOf, type Example } from './examples.ts'
 const forms = /^(run(, as [a-z-]+)?(, and answer --.+|, and type .+|, exit \d+)?|read, because .+|app check, with \S+ in place of \S+|lines of (app-file( of \S+)?|team-file)|shown, because .+|run in the app(, and the last one fails)?|written (at the end of \S+|into \S+, (above|in place of) .+)|the app answers at \S+|pave app check answers, with .+ in place of .+)$/
 const company: Record<string, string> = readCompany(fileURLToPath(new URL('company', import.meta.resolve('@pavedroads/specs'))))
 
-const examples = readPages(join(import.meta.dirname, '../docs')).flatMap(({ file, body }) => examplesOf(file, body))
+const written = readPages(join(import.meta.dirname, '../docs'))
+const examples = written.flatMap(({ file, body }) => examplesOf(file, body))
+/** The commands inside a sentence. Nobody runs them, but a word that `pave` does not know is found there too. */
+const inSentences = (file: string, body: string): Example[] => [...body.replace(/^([ \t]*)```[^]*?^\1```$/gm, '').matchAll(/`(pave [^`]+)`/g)].map(([, line]) => ({ page: file, at: `docs/${file}, in a sentence`, how: '', text: `$ ${line}` }))
 const typed = ({ text }: Example) => text.split('\n').filter(line => line.startsWith('$ pave ')).map(line => line.slice('$ pave '.length))
 const words = (line: string) => [...line.matchAll(/"([^"]*)"|(\S+)/g)].map(found => found[1] ?? found[2]!)
 
@@ -41,6 +44,13 @@ describe('Every example is run', () => {
   test('a word or a flag that the command does not know is found, with its page', () => {
     assert.deepEqual(unknown(examplesOf('do/x.md', '\n```console\n$ pave app status refunds --wat\n```')), ['docs/do/x.md, line 2 below its facts: pave app status refunds --wat: --wat is not a flag of pave app status. Did you mean --wait?'])
     assert.deepEqual(unknown(examples), [])
+  })
+
+  test('the same inside a sentence, where nobody runs it', () => {
+    assert.deepEqual(unknown(inSentences('no/x.md', 'Type `pave app stauts refunds` and wait.\n\n```console\n$ pave nothing\n```\n')), ['docs/no/x.md, in a sentence: pave app stauts refunds: stauts is not a word here. Did you mean status?'])
+    const found = written.flatMap(({ file, body }) => inSentences(file, body))
+    assert.ok(found.length > 20)
+    assert.deepEqual(unknown(found), [])
   })
 
   test('each command runs against the stand-in of Pave, and ends as the page says', { timeout: 60_000 }, async t => {

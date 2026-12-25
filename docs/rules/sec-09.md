@@ -3,7 +3,7 @@ kind: do
 says: Every special right has an end. How long each one lasts, and how to get more time.
 owner: security
 look-again: 2027-03-25
-needs: []
+needs: [look-inside, partners, people, agents, test-copy]
 ---
 
 # SEC-09: special access ends by itself

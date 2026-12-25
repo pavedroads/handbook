@@ -3,7 +3,7 @@ kind: look-up
 says: One word for one thing. What we say, what we mean, and what we do not say.
 owner: platform
 look-again: 2027-06-25
-needs: []
+needs: [signatures, yes-page]
 ---
 
 # Our words
@@ -40,6 +40,6 @@ We use one word for one thing. If two words mean the same, a new colleague looks
 | Name | What it is |
 |---|---|
 | **Pave** | the program behind the command `pave` and the portal. It asks for you, and waits for you |
-| **Porthos** | looks at every image that runs or will run, and says which one breaks a rule |
+| **Porthos** | looks at every image of ours that runs or will run, and says which one breaks a rule |
 | **OpenRiti** | the engine below Pave. It turns descriptions into running programs. Not made by us |
 | **Kubernetes, Flux, Kyverno, Cilium** | parts below the engine. You can work here for years without them |

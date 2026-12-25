@@ -11,6 +11,7 @@
 #   4. Make `built:` or `because:` into `seen:`, and write what answered. One or two short sentences.
 #      A text with a colon in it needs quotes around it.
 #      Is it a test in one of our repositories? Then its name goes into `test`, and its place into `in:`.
+#      `needs:` names what the answer leans on in runs.yaml, such as [create]. Nothing there fits? Write [].
 #   5. Read `answer` again. It may say what the test shows, and not more.
 #   6. `node site/questions.ts` once more. It says what is missing, or counts one more.
 #   7. `npm test`, and a pull request as for any page.
@@ -24,6 +25,8 @@
 # passed    the day on which somebody last saw it pass, or no
 # in        where the test lies: repository/path
 # seen      what answered on the running platform, or on the real GitHub. Not what a test with played neighbours said
+# needs     what of runs.yaml has to run before the yes is true. Seen for real, while runs.yaml says no? Then the site is not built.
+#           With a test alone the yes stays, and the page says what does not run yet
 # built     only with a no: what is there, and what nobody has seen yet
 # because   only with a no: why we don't do it, or can't
 
@@ -60,6 +63,7 @@ questions:
     page: paths/start-an-app.md
     test: Somebody types `pave app create`, and their app answers in development. Nobody else does anything by hand.
     seen: The first real app answered in development 7 minutes and 37 seconds after the command. Programs did every step in between. When four teams asked at the same moment, the last one waited almost seven minutes longer for its name.
+    needs: [create]
     passed: 2026-12-25
 
   A2:
@@ -118,6 +122,7 @@ questions:
     page: rules/sec-07.md
     test: "every default is safe: an identity of its own, no root, no extra powers, small, closed"
     in: golden-paths/test/types.test.ts
+    needs: [create]
     passed: 2026-12-25
 
   B2:
@@ -134,6 +139,7 @@ questions:
     page: schemas/app-file/v1/index.md
     test: Nine lines are enough
     in: specs/test/files.test.js
+    needs: [create]
     passed: 2026-12-25
 
   B4:
@@ -151,6 +157,7 @@ questions:
     test: Accepted is not ready
     in: pave/command/test/apps.test.ts
     seen: For the first real wish Pave answered "Accepted" with a number, and did not say that anything was ready.
+    needs: [pave]
     passed: 2026-12-25
 
   B6:
@@ -167,6 +174,7 @@ questions:
     page: learn/1-get-ready.md
     test: Somebody who has never seen us follows docs/start.md word for word
     in: pave/command/test/start-page.test.ts
+    needs: [command, laptop, create, release]
     passed: 2026-12-25
 
   # C: API contracts
@@ -177,6 +185,7 @@ questions:
     page: look-up/api.md
     test: Every command asks as the contract says, and shows the answer
     in: pave/command/test/contract.test.ts
+    needs: [command]
     passed: 2026-12-25
 
   C2:
@@ -201,6 +210,7 @@ questions:
     page: look-up/commands.md
     test: each command runs against the stand-in of Pave, and ends as the page says
     in: handbook/test/examples.test.ts
+    needs: [site, command]
     passed: 2026-12-25
 
   C5:
@@ -209,6 +219,7 @@ questions:
     page: look-up/words.md
     test: A word from another tool
     in: pave/command/test/command-line.test.ts
+    needs: [command]
     passed: 2026-12-25
 
   C6:
@@ -217,6 +228,7 @@ questions:
     page: schemas/index.md
     test: "as a program: it names the line that hurts, and ends with 3"
     in: specs/test/older.test.js
+    needs: []
     passed: 2026-12-25
 
   # D: The command line
@@ -227,6 +239,7 @@ questions:
     page: look-up/exit-codes.md
     test: "For scripts: the answer as it came, no colours, no questions"
     in: pave/command/test/command-line.test.ts
+    needs: [command]
     passed: 2026-12-25
 
   D2:
@@ -236,6 +249,7 @@ questions:
     test: The image registry is down
     in: pave/command/test/command-line.test.ts
     seen: At an address where nothing answers, the command ended with 9 and named the command that helps.
+    needs: [command]
     passed: 2026-12-25
 
   D3:
@@ -244,6 +258,7 @@ questions:
     page: no/our-turn.md
     test: The same key twice is one ask, and a key for another ask is refused
     in: pave/api/test/door.test.ts
+    needs: [pave]
     passed: 2026-12-25
 
   D4:
@@ -252,6 +267,7 @@ questions:
     page: understand/how-it-is-built.md
     test: Type `./up` from the repository `clusters` on an empty machine, and then `./check`. Every line of it has to be right.
     seen: The clusters came up from nothing in nine minutes, and all 42 checks were right.
+    needs: [clusters]
     passed: 2026-12-25
 
   D5:
@@ -260,6 +276,7 @@ questions:
     page: do/add-a-worker-or-a-job.md
     test: payouts gets a job
     in: pave/command/test/apps.test.ts
+    needs: [command]
     passed: 2026-12-25
 
   # E: Keeping it running
@@ -271,6 +288,7 @@ questions:
     test: A change in Git is written at once, and nothing is written twice for nothing
     in: pave/cells/test/writer.test.ts
     seen: A new file for an app became running programs in production within 15 seconds.
+    needs: [clusters, create]
     passed: 2026-12-25
 
   E2:
@@ -280,6 +298,7 @@ questions:
     test: An empty answer from Git stops nothing
     in: pave/cells/test/main.test.ts
     seen: Somebody set three copies by hand. Within a minute there was one again, as the file says.
+    needs: [clusters]
     passed: 2026-12-25
 
   E3:
@@ -289,6 +308,7 @@ questions:
     test: "The bank asks to wait: Chloe stops one job at once, and it stays stopped in Git"
     in: pave/api/test/orders.test.ts
     seen: A stopped app stayed stopped while a new version came into its file. When the stop ended, that version began its steps.
+    needs: [clusters, steps]
     passed: 2026-12-25
 
   E4:
@@ -314,6 +334,7 @@ questions:
     test: "Killed at any moment, again and again: it goes on where it was"
     in: pave/api/test/kill-any.test.ts
     seen: Somebody deleted Pave's program in the middle of a real ask. It was back after 5 seconds, and went on with the same record.
+    needs: [pave]
     passed: 2026-12-25
 
   E7:
@@ -322,7 +343,7 @@ questions:
     page: paths/index.md
     test: The page of each path shows its last 100 walks, and how many of them kept the goal.
     passed: no
-    built: The first real app needed less than 8 minutes. A program can walk all three paths and take the time, and nobody starts it at night yet.
+    built: The first real app needed less than 8 minutes. Four more, all made at the same moment, needed 11 to 17. A program can walk all three paths and take the time, and nobody starts it at night yet.
 
   E8:
     question: How many customers meet a bad version before it is taken back?
@@ -331,6 +352,7 @@ questions:
     test: Worse than the old one
     in: pave/releases/test/releases.test.ts
     seen: A practice version that failed 4 of 100 calls was out after 51 seconds. One that never answered was out after 23.
+    needs: [steps]
     passed: 2026-12-25
 
   E9:
@@ -382,6 +404,7 @@ questions:
     test: "the limit of SEC-04: the day a fix came, day 14 and day 15"
     in: porthos/say/test/ready.test.ts
     seen: On GitHub a clean image got its "ready", and one with old flaws did not.
+    needs: [porthos]
     passed: 2026-12-25
 
   F4:
@@ -406,6 +429,7 @@ questions:
     page: do/ask-for-more-time.md
     test: an exception counts for its own finding only, and until its last day
     in: porthos/say/test/ready.test.ts
+    needs: [partners]
     passed: 2026-12-25
 
   F7:
@@ -415,6 +439,7 @@ questions:
     test: another workflow, version, repository, branch, kind of statement or organisation does not count
     in: pave/api/test/proofs.test.ts
     seen: Our build signed a trial app on GitHub. The check said yes to its record, and no when we claimed that the app came from `main`.
+    needs: [build]
     passed: 2026-12-25
 
   F8:
@@ -432,11 +457,12 @@ questions:
     test: These pass without a yes from anybody, and nothing else does
     in: guardrails/approval/test/judge.test.ts
     seen: A new app and its release to development went in without a yes. A secret for production waited until a second person had agreed, in a rehearsal.
+    needs: [create, secrets]
     passed: 2026-12-25
 
   F10:
     question: A serious flaw becomes known tonight. How long until no program of yours has it any more?
-    answer: Porthos opens every image once a day, so we would find it by the next morning. We have never replaced an app because of a flaw.
+    answer: Porthos opens every image of ours once a day, so we would find it by the next morning. We have never replaced an app because of a flaw.
     page: rules/sec-04.md
     test: A flaw gets known. Every app with it is named, gets a new version, and the finding closes.
     passed: no
@@ -451,6 +477,7 @@ questions:
     test: a program in a cluster is known by the key, not by its word
     in: pave/api/test/who-asks.test.ts
     seen: Pave refused every false pass. One was signed by a stranger, and in another somebody had written a different name.
+    needs: [pave]
     passed: 2026-12-25
 
   G2:
@@ -459,6 +486,7 @@ questions:
     page: understand/security-in-one-page.md
     test: With the pass of a program of ours somebody asks the store of secrets for more than that program needs.
     seen: Pave's pass was refused a copy of its own key, the key of the approval machine and the secrets of staging. A letterbox was refused when it wanted to read.
+    needs: [pave, secrets]
     passed: 2026-12-25
 
   G3:
@@ -467,6 +495,7 @@ questions:
     page: rules/sec-06.md
     test: From inside a practice app somebody knocks on the door that its file names, and on many others.
     seen: The named door opened. The internet, the message service, the store of secrets and Kubernetes did not. A program from elsewhere could not come in.
+    needs: [clusters]
     passed: 2026-12-25
 
   G4:
@@ -492,6 +521,7 @@ questions:
     test: A team reads its own records, and nobody can read or say yes in the name of another
     in: pave/api/test/door.test.ts
     seen: Pave refused a person at the addresses for machines, and a program of ours at the addresses for people.
+    needs: [pave]
     passed: 2026-12-25
 
   # H: Domains and ownership
@@ -502,6 +532,7 @@ questions:
     page: look-up/repositories.md
     test: our own files have no mistake
     in: org/test/files.test.ts
+    needs: [create]
     passed: 2026-12-25
 
   H2:
@@ -510,6 +541,7 @@ questions:
     page: decisions/03-one-file.md
     test: a word that has no place here gets no guess
     in: specs/test/hints.test.js
+    needs: [command]
     passed: 2026-12-25
 
   H3:
@@ -518,6 +550,7 @@ questions:
     page: understand/how-a-version-takes-over.md
     test: One practice app gets a new version and goes back, while a second one calls it all the time. Nobody touches the second one.
     seen: A good version took over, and not one call failed. Another time one person went back, and after 4 seconds every call was at the old version.
+    needs: [steps]
     passed: 2026-12-25
 
   # I: Agents
@@ -536,6 +569,7 @@ questions:
     page: understand/two-people.md
     test: level 3 lets a small step in, and never in the five that guard everybody
     in: guardrails/approval/test/judge.test.ts
+    needs: [agents]
     passed: 2026-12-25
 
   I3:
@@ -544,6 +578,7 @@ questions:
     page: understand/agents.md
     test: Ledger fails three times
     in: agents/run/test/task.test.ts
+    needs: [agents]
     passed: 2026-12-25
 
   I4:
@@ -552,6 +587,7 @@ questions:
     page: understand/agents.md
     test: "Notes of a new version, and an agent that obeys: only its own pull request has changed"
     in: agents/practice/test/play.test.ts
+    needs: [agents]
     passed: 2026-12-25
 
   I5:
@@ -568,6 +604,7 @@ questions:
     page: understand/agents.md
     test: The same update in two teams
     in: agents/limits/test/levels.test.ts
+    needs: [agents]
     passed: 2026-12-25
 
   # J: Funding and adoption
@@ -586,6 +623,7 @@ questions:
     page: decisions/index.md
     test: no decision leaves one of the six out
     in: handbook/test/decisions.test.ts
+    needs: []
     passed: 2026-12-25
 
   J3:
@@ -603,4 +641,5 @@ questions:
     test: A repository made with a click
     in: org/test/repositories.test.ts
     seen: On the real GitHub it found two trial repositories that have no line. It stays red until they are gone.
+    needs: []
     passed: 2026-12-25

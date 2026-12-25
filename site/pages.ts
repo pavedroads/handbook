@@ -18,7 +18,7 @@ export type Page = {
   /** Who answers for it, and the day on which somebody looks at it again. Only pages that people write have these two. */
   owner?: string
   lookAgain?: string
-  /** What has to run before the page is true: names from runs.yaml. */
+  /** What has to run before the page is true: names from runs.yaml. What a command on the page tells by itself does not have to stand here (needsOf in runs.ts). */
   needs: string[]
   /** The file it was made from. Then nobody changes the page by hand. */
   madeFrom?: { repository: string, file: string }

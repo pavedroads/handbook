@@ -3,7 +3,7 @@ kind: do
 says: A serious flaw with a fix has 14 days. How to bring in the fix, and how to ask for more time.
 owner: security
 look-again: 2027-03-25
-needs: []
+needs: [porthos, release, partners, agents, dependabot, messages]
 ---
 
 # SEC-04: no serious flaw past its limit

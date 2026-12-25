@@ -3,7 +3,7 @@ kind: do
 says: An app, a door or a topic can't go while somebody uses it.
 owner: platform
 look-again: 2027-06-25
-needs: [pave]
+needs: [retire, release]
 ---
 
 # Somebody still calls it

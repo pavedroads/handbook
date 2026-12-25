@@ -3,7 +3,7 @@ kind: do
 says: Programs run as a user without rights, on a disk they cannot write. What to change.
 owner: security
 look-again: 2027-03-25
-needs: [signatures]
+needs: [signatures, custom, partners]
 ---
 
 # SEC-07: no root, no extra powers

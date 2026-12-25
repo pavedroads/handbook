@@ -3,7 +3,7 @@ kind: do
 says: Something of ours failed. It is not you.
 owner: platform
 look-again: 2027-06-25
-needs: [pave]
+needs: [pave, alarms, by-hand]
 ---
 
 # It is our turn

@@ -3,7 +3,7 @@ kind: understand
 says: Who works here, what the five apps do, and where £20 go.
 owner: platform
 look-again: 2027-06-25
-needs: []
+needs: [apps]
 ---
 
 # The company, and a payment of £20

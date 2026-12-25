@@ -10,7 +10,7 @@ needs: [flood]
 
 **You read:** 429 from a public page of one of our apps.
 
-**It means:** more than 240 calls came from your address within one minute. The door lets you wait, so that everybody else goes on. The app itself has not seen those calls.
+**It means:** more than 240 calls came from your address to this one app within a minute. The door lets you wait, so that everybody else goes on. The app itself has not seen those calls. Our other apps still answer you.
 
 **What to do now**
 

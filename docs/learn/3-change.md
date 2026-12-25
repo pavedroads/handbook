@@ -3,7 +3,7 @@ kind: learn
 says: Make a change, and follow it from your laptop to staging.
 owner: platform
 look-again: 2027-03-25
-needs: [create]
+needs: [create, test-copy]
 ---
 
 # 3. Change it

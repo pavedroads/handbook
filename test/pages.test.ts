@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
 import { pageOf, words } from '@pavedroads/specs'
+import { stringify } from 'yaml'
 import { drawings } from '../drawings/all.ts'
 import { onTop, withNote, withOurLinks } from '../site/make.ts'
 import { commandList, commandPage } from '../site/lists.ts'
@@ -10,11 +11,11 @@ import { made } from '../site/made.ts'
 import { onMain } from '../site/on-main.ts'
 import { nav } from '../site/nav.ts'
 import { addressOf, kinds, readPage, readPages, type Page } from '../site/pages.ts'
-import { missing, readRuns } from '../site/runs.ts'
+import { missing, needsOf, readRuns } from '../site/runs.ts'
 
 const root = join(import.meta.dirname, '..')
 const written = readPages(join(root, 'docs'))
-const things = readRuns(join(root, 'runs.yaml'))
+const things = readRuns()
 const fromContracts = (await made(things)).pages
 const pages = [...written, ...fromContracts]
 const page = (file: string) => pages.find(page => page.file === file)!
@@ -124,7 +125,7 @@ describe('What a contract says is not written again', () => {
 
 describe('A page never promises what does not run', () => {
   const promise: Page = { file: 'do/x.md', kind: 'do', title: 'X', body: '# X\n\nText.\n', says: '', needs: ['rollback'] }
-  const thing = (name: string, runs?: string, leans: string[] = []) => ({ name, what: `the ${name}`, runs, leans })
+  const thing = (name: string, runs?: string, leans: string[] = []) => ({ name, what: `the ${name}`, runs, leans, words: [] })
   test('a page says what is not there yet, with everything that leans on', () => {
     const some = new Map([['rollback', thing('rollback', undefined, ['command'])], ['command', thing('command')]])
     assert.match(withNote(promise, some), /^# X\n\n!!! warning "Not there yet"\n[\s\S]*- the rollback\n +- the command\n[\s\S]*\nText\.\n$/)
@@ -132,12 +133,35 @@ describe('A page never promises what does not run', () => {
   test('the note goes away by itself when all of it runs', () => {
     assert.equal(withNote(promise, new Map([['rollback', thing('rollback', '2026-12-26')]])), promise.body)
   })
-  test('each page that shows a command of pave names it in needs', () => {
-    for (const { file, body, needs } of written) {
-      if (!/^\s*\$ pave /m.test(body)) continue
-      assert.ok(needs.length, `docs/${file} shows a command, and its needs are empty`)
-    }
-    for (const { needs } of written) missing(needs, things)
+  test('a page that forgets to name what it leans on says so all the same: its own commands tell', () => {
+    const some = readRuns(stringify({ rollback: { what: 'Going back', runs: 'no', words: ['pave release rollback'] }, command: { what: 'The command', runs: '2026-12-25', seen: 'It ran.', words: ['pave doctor'] }, agents: { what: 'Agents', runs: 'no', words: ['`upkeep`'] } }), '2026-12-25')
+    const on = (body: string, needs: string[] = ['command']) => needsOf({ body, needs }, some)
+    assert.deepEqual(on('```console\n$ pave release rollback refunds\n```'), ['command', 'rollback'])
+    assert.deepEqual(on('Go back with `pave release rollback`, says the agent `upkeep`.', []), ['rollback', 'agents'])
+    assert.deepEqual(on('The upkeep of a house. We release rollbacks. pave release rollbacks.'), ['command'])
+    // A real page, with wrong needs. As long as going back does not run, its top says so.
+    const real = { ...page('do/go-back-a-version.md'), needs: ['command'] }
+    assert.ok(needsOf(real, things).includes('rollback'))
+    assert.match(withNote(real, new Map([...things, ['rollback', { ...things.get('rollback')!, runs: undefined }]])), /!!! warning "Not there yet"/)
+  })
+  test('each command on a page belongs to one thing in runs.yaml', async () => {
+    const { commands } = await commandList(), known = [...things.values()].flatMap(({ words }) => words)
+    const lost = commands.map(({ words }) => `pave ${words}`).filter(command => !known.includes(command))
+    assert.deepEqual(lost, [], 'a new command. Write it into the words of the thing in runs.yaml that has to run before it works')
+    const gone = known.filter(word => word.startsWith('pave ') && !commands.some(({ words }) => `pave ${words}` === word))
+    assert.deepEqual(gone, [], 'runs.yaml names a command that is not there')
+  })
+  test('a day that does not exist, or has not come, is refused', () => {
+    const on = (runs: string, more = {}) => () => readRuns(stringify({ pave: { what: 'Pave', runs, seen: 'It answered.', ...more } }), '2026-12-25')
+    assert.throws(on('2027-02-31'), /runs\.yaml: pave: runs is "no" or a day such as 2026-12-26, not 2027-02-31/)
+    assert.throws(on('yes'), /not yes/)
+    assert.throws(on('2026-12-26'), /pave: 2026-12-26 has not come yet/)
+    assert.throws(on('2026-12-25', { seen: '' }), /nobody wrote how they saw it/)
+    assert.throws(on('2026-12-25', { leans: ['door'] }), /it leans on door, which is not in the file/)
+    assert.equal(on('2026-12-25')().get('pave')!.runs, '2026-12-25')
+  })
+  test('every name in needs stands in runs.yaml', () => {
+    for (const { needs } of pages) missing(needs, things)
   })
 })
 

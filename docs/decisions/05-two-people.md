@@ -3,7 +3,7 @@ kind: understand
 says: "Somebody else reads each change, then an approver puts it live. The yes is given on our own page, and not on GitHub."
 owner: security
 look-again: 2027-06-24
-needs: []
+needs: [yes-page, rollback, stop]
 ---
 
 # Two people, and the yes on a page of our own

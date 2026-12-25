@@ -3,7 +3,7 @@ kind: look-up
 says: All roles in one table. Every right follows from one line in a team file.
 owner: security
 look-again: 2027-03-25
-needs: [people, yes-page]
+needs: [people, yes-page, release, rollback, stop, retire, logs, look-inside]
 ---
 
 # Who can do what

@@ -3,7 +3,7 @@ kind: do
 says: Calls take longer than the app promises. Usually something behind it is full or slow.
 owner: platform
 look-again: 2027-03-25
-needs: [alarms]
+needs: [alarms, more-alarms]
 ---
 
 # Alarm: calls are slow
