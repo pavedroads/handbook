@@ -336,7 +336,7 @@ function teams(wikis: Wiki[], notes: Note[]): Page {
       '# Teams', '', 'Each team has a wiki: what its apps do, how it works, what it decided, and how to ask it for something. The search looks into all of them.', '',
       '| Team | What it does | Who is in it |', '|---|---|---|', ...wikis.map(row), '',
       'A team changes its own pages, and nobody has to read them first. So each page says at its top whose it is. Only words, links and pictures come from there: no form and no program.', '',
-      'A change is here within the hour.', '',
+      'A change is here about ten minutes later, and within the hour if Pave is down.', '',
       '## What waits for its team', '',
       ...(notes.length ? ['The site could not show these as they were written:', '', ...notes.map(({ team, file, line, says }) => `- **team-${team}${file && `/${words(file)}`}${line ? `, line ${line}` : ''}:** ${says[0]!.toUpperCase()}${says.slice(1)}`)] : ['Nothing. Every page is shown as its team wrote it.']), ''
     ].join('\n')

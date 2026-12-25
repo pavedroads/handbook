@@ -33,7 +33,7 @@ The site is built from six repositories: this one, and the wiki of each of our f
 
 **The page of the API shows each call with an example to copy.** It can't try one, because the platform has no public address. Whoever wants to try it uses `pave`, with `--plan`.
 
-**The start goes through Pave.** The workflow of a wiki can reach its own repository only. So it leaves a request in its run (`specs/pave-api`), Pave finds it within a minute and starts the build here. Several changes in a row become one build. Once an hour everything is built anyway, in case a request got lost. Pave does not pass a request on yet, so until then a wiki is up to an hour behind.
+**The start goes through Pave.** The workflow of a wiki can reach its own repository only. So it leaves a request in its run (`specs/pave-api`), Pave finds it within a minute and starts the build here. Several changes in a row become one build. Once an hour everything is built anyway, in case a request got lost.
 
 **Every example says how it is tried:** run it, check it against its contract, or only show it with a reason. The ones that are run use the practice names of `golden-paths/paths`, and `--plan` where a command would make a repository every night.
 

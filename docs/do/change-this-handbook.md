@@ -39,7 +39,7 @@ Press "This did not work" at the end of the page, and write one sentence. That i
 
 ## You want to change the wiki of your team
 
-Press the pen on a page of your wiki, change it, and save it on `main`. Nobody has to read it first. The site shows it within the hour.
+Press the pen on a page of your wiki, change it, and save it on `main`. Nobody has to read it first. The site shows it about ten minutes later.
 
 Only words, links and pictures of your own get onto the site:
 

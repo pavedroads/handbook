@@ -38,7 +38,7 @@ Two commands try it:
 
 ## How it is released
 
-There are no versions. What is on `main` is on the site ten minutes later ([site.yml](.github/workflows/site.yml)). A change in the wiki of a team is there within the hour.
+There are no versions. What is on `main` is on the site ten minutes later ([site.yml](.github/workflows/site.yml)). So is a change in the wiki of a team: its run asks Pave for a new build.
 
 ## Where the rest is written
 
