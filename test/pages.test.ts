@@ -5,6 +5,7 @@ import { describe, test } from 'node:test'
 import { pageOf, words } from '@pavedroads/specs'
 import { drawings } from '../drawings/all.ts'
 import { onTop, withNote } from '../site/make.ts'
+import { commandList, commandPage } from '../site/lists.ts'
 import { made } from '../site/made.ts'
 import { nav } from '../site/nav.ts'
 import { addressOf, kinds, readPage, readPages, type Page } from '../site/pages.ts'
@@ -70,6 +71,11 @@ describe('Written pages have an owner and a day', () => {
       assert.match(lookAgain!, /^\d{4}-\d\d-\d\d$/, file)
     }
   })
+  test('A page that nobody has looked at', () => {
+    const old: Page = { file: 'do/x.md', kind: 'do', title: 'X', body: '# X\n\nText.\n', says: '', needs: [], lookAgain: '2027-03-25' }
+    assert.match(withNote(old, things, '2027-03-26'), /^# X\n\n!!! info "Is this still true\?"\n[\s\S]*on 2027-03-25\. It waits since then/)
+    assert.equal(withNote(old, things, '2027-03-25'), old.body)
+  })
 })
 
 describe('The page is wrong, never the reader', () => {
@@ -84,6 +90,12 @@ describe('The page is wrong, never the reader', () => {
 })
 
 describe('What a contract says is not written again', () => {
+  test('A new flag', async () => {
+    const { commands, common } = await commandList()
+    const one = commands.find(({ words }) => words === 'app list')!
+    const { body } = commandPage({ commands: [{ ...one, flags: [{ name: 'sleeping', value: 'DAYS', what: 'only apps that nobody called' }] }], common })
+    assert.match(body, /\| `--sleeping DAYS` \| only apps that nobody called \|/)
+  })
   test('the pen on a made page opens the file behind it', () => {
     assert.equal(onTop(page('look-up/what-runs-today.md')).edit, 'https://github.com/pavedroads/handbook/edit/main/runs.yaml')
     assert.equal(onTop(page('do/add-a-database.md')).edit, 'https://github.com/pavedroads/handbook/edit/main/docs/do/add-a-database.md')

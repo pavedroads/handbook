@@ -24,11 +24,11 @@ Somebody wants to put a version live, or needs something that takes two people. 
     - Is somebody there for the next hour, if it goes wrong?
 4. Say yes with your key: a finger, a face or a PIN. One touch is for this one change. The next change asks again.
 
-Or say no, and why. Your reason goes into the run record, and the person who asked reads it:
+Or say no, on the same page. Write why: your reason goes into the run record, and the person who asked reads it. This command opens the page too:
 
 <!-- try: run -->
 ```console
-$ pave refuse R-1077 --reason "The new limit is not agreed with the bank"
+$ pave refuse R-1077
 ```
 
 ## Before you touch your key

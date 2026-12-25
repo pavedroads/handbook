@@ -30,18 +30,13 @@ Nothing stops while this happens, and no customer notices.
 
 1. See who still calls it, and what would be lost:
 
-    <!-- try: run -->
+    <!-- try: run, exit 6 -->
     ```console
     $ pave app retire fees --plan
     ```
 
 2. Talk to every team on that list. They take the line out of `calls` and put that live. Pave refuses to end an app while [somebody still calls it](../no/still-called.md).
-3. Ask without `--plan`:
-
-    <!-- try: run -->
-    ```console
-    $ pave app retire fees
-    ```
+3. Ask again, without `--plan`.
 
 4. A second person agrees. One of the two is an approver.
 

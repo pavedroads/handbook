@@ -14,7 +14,7 @@ You want `refunds` to call `payments`:
 
 1. **The called app opens its door.** Ask its team, or send them the pull request yourself. In `app.yaml` of `payments`:
 
-    <!-- try: lines of app-file -->
+    <!-- try: lines of app-file of payments -->
     ```yaml
     components:
       api:

@@ -12,7 +12,7 @@ You need: the code in a repository, and a team that owns it.
 
 1. In the repository, ask for what would happen:
 
-    <!-- try: run -->
+    <!-- try: run, and answer --purpose "Counts what we sold" --tier standard --data internal -->
     ```console
     $ pave app create reports --type api --plan
     ```

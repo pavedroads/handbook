@@ -15,14 +15,15 @@ type Command = { words: string, args?: { name: string, what: string, optional?: 
 const things: Record<string, string> = { app: 'Your app', release: 'A new version', partner: 'Another company', exception: 'More time with a rule', access: 'A look inside', team: 'Your team', secret: 'Secrets', agent: 'Agents', '': 'You' }
 const sentence = (text: string) => `${text[0]!.toUpperCase()}${text.slice(1)}${/[.?!]$/.test(text) ? '' : '.'}`
 
-export async function commandList(): Promise<{ commands: Command[], common: (command: Command) => Flag[], read: (typed: string[]) => { command?: Command } }> {
+type List = { commands: Command[], common: (command: Command) => Flag[], read: (typed: string[]) => { command?: Command } }
+
+export async function commandList(): Promise<List> {
   const pave = await folderOf('pave')
   const [{ commands }, { common, read }] = await Promise.all([import(`${pave}/command/commands.ts`), import(`${pave}/command/read.ts`)])
   return { commands, common, read }
 }
 
-async function commandPage(): Promise<Page> {
-  const { commands, common } = await commandList()
+export function commandPage({ commands, common }: Pick<List, 'commands' | 'common'>): Page {
   const groups = Map.groupBy(commands, ({ words }) => words.includes(' ') ? words.split(' ')[0]! : '')
   const flags = (list: Flag[]) => table(['Flag', 'It does'], list.filter(flag => flag.what).map(({ name, value, words, what }) => [code(`--${name}${value ? ` ${value}` : ''}`), `${what}${words ? `. One of ${words.map(code).join(', ')}` : ''}`]))
   const line = ({ words, args = [] }: Command) => `pave ${words}${args.map(({ name, optional }) => optional ? ` [${name}]` : ` <${name}>`).join('')}`
@@ -156,4 +157,4 @@ export async function withFacts(page: Page): Promise<Page> {
   return { ...page, body: page.body.replace(line, (card.kind === 'Rule' ? ruleFacts(card) : pathFacts(card)).join('\n').trimEnd()) }
 }
 
-export const lists = async (): Promise<Page[]> => [await commandPage(), exitCodes(), addresses(), await repositories(), await images()]
+export const lists = async (): Promise<Page[]> => [commandPage(await commandList()), exitCodes(), addresses(), await repositories(), await images()]

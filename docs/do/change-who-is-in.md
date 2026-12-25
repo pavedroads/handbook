@@ -17,7 +17,7 @@ Who is in stands in one file for each team, in the repository [org](https://gith
 
     <!-- try: run -->
     ```console
-    $ pave team add checkout a-real-account --role engineer
+    $ pave team add a-real-account --team checkout --role engineer
     ```
 
 3. One person from Security agrees, because this account is new to us.
@@ -32,18 +32,19 @@ The same command with `--role approver`. One person from Security agrees. Nobody
 
 <!-- try: run -->
 ```console
-$ pave team move leila-haddad --to settlement
+$ pave team move leila-haddad --team settlement
 ```
 
 An approver of each team agrees, and one of the two may be the one who asks. The old rights end first. The request lists the open cards that need a new name.
 
 ## Somebody is away
 
-Everybody may mark themselves, alone:
+Everybody may mark themselves, alone. Open the file of your team in [org](https://github.com/pavedroads/org/tree/main/teams), and give your own line the first day on which you are back:
 
-<!-- try: run -->
-```console
-$ pave team add checkout yuki-tanaka --away 2027-01-15
+<!-- try: lines of team-file -->
+```yaml
+members:
+  yuki-tanaka: {role: approver, away: 2027-01-15}
 ```
 
 The access stops and the place stays, until that day.
@@ -52,8 +53,10 @@ The access stops and the place stays, until that day.
 
 <!-- try: run -->
 ```console
-$ pave team remove checkout owen-price
+$ pave team remove owen-price --leaves
 ```
+
+Without `--leaves` they only leave this team, and stay with us.
 
 Sign-ins end within five minutes, GitHub with the merge. In a hurry Security does it alone, at once.
 

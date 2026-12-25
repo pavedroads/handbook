@@ -14,7 +14,7 @@ In all commands of this morning put your own first name in place of `owen`.
 
 ## See first what would happen
 
-<!-- try: run -->
+<!-- try: run, and answer --purpose "To learn how things work here" --tier low --data internal -->
 ```console
 $ pave app create practice-owen --type api --plan
 ```
@@ -23,7 +23,7 @@ $ pave app create practice-owen --type api --plan
 
 ## Now make it
 
-<!-- try: run -->
+<!-- try: run, and answer --purpose "To learn how things work here" --tier low --data internal -->
 ```console
 $ pave app create practice-owen --type api
 ```

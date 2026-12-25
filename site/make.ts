@@ -36,18 +36,20 @@ export function onTop(page: Page): Record<string, string> {
   }
 }
 
-/** The note about what does not run yet stands right below the title. */
-export function withNote(page: Page, things: Map<string, Thing>): string {
-  const not = missing(page.needs, things)
-  if (!not.length) return page.body
-  const up = '../'.repeat(page.file.split('/').length - 1)
-  const note = [
+/** What a reader has to know first stands right below the title: what does not run yet, and that nobody has looked at the page in time. */
+export function withNote(page: Page, things: Map<string, Thing>, today = new Date().toISOString().slice(0, 10)): string {
+  const up = '../'.repeat(page.file.split('/').length - 1), not = missing(page.needs, things), notes: string[] = []
+  if (not.length) notes.push([
     '!!! warning "Not there yet"', '',
     '    This page shows how it will be. Today this does not run yet:', '',
     ...not.map(thing => `    - ${thing.what}`), '',
     `    [What runs today](${up}look-up/what-runs-today.md) has the whole list.`, ''
-  ].join('\n')
-  return page.body.replace(/^(# .+\n)/, `$1\n${note}\n`)
+  ].join('\n'))
+  if (page.lookAgain && page.lookAgain < today) notes.push([
+    '!!! info "Is this still true?"', '',
+    `    Somebody should have looked at this page on ${page.lookAgain}. It waits since then, so take care with it.`, ''
+  ].join('\n'))
+  return notes.length ? page.body.replace(/^(# .+\n)/, `$1\n${notes.join('\n')}\n`) : page.body
 }
 
 /** A drawing goes into the page itself, so that it follows the switch for light and dark, and its words can be searched and copied. */

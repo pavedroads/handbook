@@ -1,5 +1,6 @@
 // What the other repositories have on main right now. Pages about their files are made from it each time the site is built.
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { unpack } from '@pavedroads/specs'
 
@@ -12,18 +13,25 @@ export async function onMain(repository: string): Promise<Files> {
   if (!existsSync(copy) || Date.now() - statSync(copy).mtimeMs > 600_000) {
     const packed = await get(`https://codeload.github.com/pavedroads/${repository}/tar.gz/refs/heads/main`)
     mkdirSync(kept, { recursive: true })
-    writeFileSync(copy, packed)
+    writeFileSync(`${copy}.${process.pid}`, packed)
+    renameSync(`${copy}.${process.pid}`, copy)
   }
   return unpack(readFileSync(copy))
 }
 
-/** The same files in a folder, for a program of theirs that we want to run. */
+/** The same files in a folder, for a program of theirs that we want to run. Several of us may ask at once, so a folder is put there whole or not at all. */
 export async function folderOf(repository: string): Promise<string> {
-  const folder = join(kept, repository)
-  rmSync(folder, { recursive: true, force: true })
-  for (const [file, text] of Object.entries(await onMain(repository))) {
-    mkdirSync(dirname(join(folder, file)), { recursive: true })
-    writeFileSync(join(folder, file), text)
+  const files = Object.entries(await onMain(repository))
+  const folder = join(kept, `${repository}-${createHash('sha256').update(JSON.stringify(files)).digest('hex').slice(0, 12)}`)
+  if (existsSync(folder)) return folder
+  const mine = `${folder}.${process.pid}`
+  for (const [file, text] of files) {
+    mkdirSync(dirname(join(mine, file)), { recursive: true })
+    writeFileSync(join(mine, file), text)
+  }
+  try { renameSync(mine, folder) } catch (error) {
+    if (!existsSync(folder)) throw error
+    rmSync(mine, { recursive: true, force: true })
   }
   return folder
 }
