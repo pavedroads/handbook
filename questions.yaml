@@ -59,7 +59,7 @@ questions:
     answer: Yes. `pave app create` makes the repository with its first code, and brings it to development. No person has to say yes for that.
     page: paths/start-an-app.md
     test: Somebody types `pave app create`, and their app answers in development. Nobody else does anything by hand.
-    seen: The first real app answered in development 7 minutes and 37 seconds after the command. Programs did every step in between.
+    seen: The first real app answered in development 7 minutes and 37 seconds after the command. Programs did every step in between. When four teams asked at the same moment, the last one waited almost seven minutes longer for its name.
     passed: 2026-12-25
 
   A2:
@@ -155,11 +155,11 @@ questions:
 
   B6:
     question: Is it as easy to change and remove a thing as to make it, and do trial copies end by themselves?
-    answer: One command gives an app back, and its data stays. Trial copies of a pull request are not there yet.
+    answer: One command gives an app back, and its data stays. A pull request gets a trial copy, but nobody has seen yet that one ends by itself.
     page: do/give-an-app-back.md
     test: A trial copy comes up, somebody uses it, and it is gone after its last day. Nothing of it is left, and nobody touched it.
     passed: no
-    built: In tests an app goes back, but not while another app still calls it. Pave can't make a trial copy yet.
+    built: The first trial copy was up 4 minutes after the push, and somebody read the new answer there. In tests an app goes back, but not while another app still calls it.
 
   B7:
     question: Can a new colleague get everything running with the written steps alone?
