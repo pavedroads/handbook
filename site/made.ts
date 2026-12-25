@@ -17,14 +17,14 @@ function whatRuns(things: Map<string, Thing>): Page {
   const all = [...things.values()]
   const row = (thing: Thing) => `| ${thing.what} | ${thing.runs} | ${thing.seen} |`
   return {
-    file: 'look-up/what-runs-today.md', kind: 'look-up', title: 'What runs today', needs: [], says: 'What somebody saw running, and what is not there yet.',
+    file: 'look-up/what-runs-today.md', kind: 'look-up', title: 'What runs today', needs: [], says: 'What was seen running, and what is not there yet.',
     madeFrom: { repository: 'handbook', file: 'runs.yaml' },
     body: [
       '# What runs today', '',
       'Many pages here were written before the thing they describe was finished. Each of those pages says so at its top. This is the whole list.', '',
-      'Something stands in the first table only after a person saw it running.', '',
+      'Something stands in the first table only after it was seen running, with the day and how.', '',
       '## It runs', '', '| What | Since | How we saw it |', '|---|---|---|', ...all.filter(thing => thing.runs).map(row), '',
-      '## Not there yet', '', ...all.filter(thing => !thing.runs).map(thing => `- ${thing.what}`), ''
+      '## Not there yet', '', ...all.filter(thing => !thing.runs).map(thing => `- **${thing.what}**${thing.soFar ? `<br>So far: ${thing.soFar}.` : ''}`), ''
     ].join('\n')
   }
 }

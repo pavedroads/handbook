@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { describe, test } from 'node:test'
 import { pageOf, words } from '@pavedroads/specs'
 import { drawings } from '../drawings/all.ts'
-import { onTop, withNote } from '../site/make.ts'
+import { onTop, withNote, withOurLinks } from '../site/make.ts'
 import { commandList, commandPage } from '../site/lists.ts'
 import { made } from '../site/made.ts'
 import { nav } from '../site/nav.ts'
@@ -99,6 +99,11 @@ describe('What a contract says is not written again', () => {
   test('the pen on a made page opens the file behind it', () => {
     assert.equal(onTop(page('look-up/what-runs-today.md')).edit, 'https://github.com/pavedroads/handbook/edit/main/runs.yaml')
     assert.equal(onTop(page('do/add-a-database.md')).edit, 'https://github.com/pavedroads/handbook/edit/main/docs/do/add-a-database.md')
+  })
+  test('a link to a made page works on GitHub, and stays inside the site here', () => {
+    const at = 'https://pavedroads.github.io/handbook', from = (body: string): Page => ({ file: 'no/x.md', kind: 'look-up', title: 'X', body, says: '', needs: [] })
+    assert.equal(withOurLinks(from(`[a](${at}/look-up/commands/#pave-why) [b](${at}/schemas/app-file/v1/)`), pages), '[a](../look-up/commands.md#pave-why) [b](../schemas/app-file/v1/index.md)')
+    assert.throws(() => withOurLinks(from(`[a](${at}/look-up/gone/)`), pages), /docs\/no\/x\.md leads to \/look-up\/gone\/, and no page of ours has that address/)
   })
   test('Tom mends the wrong file: nobody can write a page that is made', () => {
     const files = new Set(written.map(page => page.file))

@@ -3,7 +3,7 @@ kind: learn
 says: Find out what is wrong, mend it, and let the practice app go.
 owner: platform
 look-again: 2027-03-25
-needs: [command, create]
+needs: [create]
 ---
 
 # 5. Mend it, and let it go

@@ -1,14 +1,27 @@
 ---
 kind: learn
-says: Two commands make your laptop ready.
+says: Get the command, sign in, and see whether your laptop has what it needs.
 owner: platform
 look-again: 2027-03-25
-needs: [command]
+needs: [install, pave]
 ---
 
 # 1. Get ready
 
-You need two commands. This page takes about ten minutes, most of it waiting for downloads.
+You get one program, sign in, and see whether your laptop is ready. It takes about ten minutes, most of it waiting for downloads.
+
+## Get the command
+
+`pave` is one file. On Linux with an Intel or AMD chip:
+
+<!-- try: read, because there is no version to download yet -->
+```console
+$ mkdir -p ~/.local/bin
+$ curl -fsSL https://github.com/pavedroads/pave/releases/latest/download/pave-linux-x64.gz | gunzip > ~/.local/bin/pave
+$ chmod +x ~/.local/bin/pave
+```
+
+You have another computer, or your shell says "command not found"? [Installing](https://github.com/pavedroads/pave/blob/main/docs/install.md) has the rest.
 
 ## Sign in
 

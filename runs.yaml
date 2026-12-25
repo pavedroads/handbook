@@ -1,6 +1,7 @@
 # What runs today, and what does not. The page "What runs today" is made from this file.
 # A page names what it leans on with `needs: [...]`. While one of them does not run, the page says so at its top.
-# Write the day on which somebody saw it running, and how they saw it. Nobody writes a day because it should work.
+# `runs` is the day on which it was seen running, and `seen` says how. Nobody writes a day because it should work.
+# While something does not run yet, `so-far` says what was tried already.
 site:
   what: This handbook
   runs: 2026-12-25
@@ -9,10 +10,14 @@ clusters:
   what: Three clusters with the engine OpenRiti, on one machine
   runs: 2026-12-25
   seen: 42 checks on clusters made from nothing, all of them well
-sharing-calls:
-  what: Sharing the calls between two versions of an app
+steps:
+  what: A new version gets 10, 50 and 100% of the calls, and goes back by itself when it fails
   runs: 2026-12-25
-  seen: 4,000 calls to a test app at 10, 50 and 100%. None was lost, and none came twice
+  seen: A practice version that failed 4 of 100 calls on purpose went back after 51 seconds. A good one took all the calls, and not one of them failed
+stores:
+  what: A database, a topic and files for an app, with a login for each component
+  runs: 2026-12-25
+  seen: A practice app wrote a row, a message and a file on the clusters. Its database was ready after 18 seconds
 signatures:
   what: The clusters start only what our own build signed
   runs: 2026-12-25
@@ -21,61 +26,78 @@ copies:
   what: Copies of the images of others, signed by us
   runs: 2026-12-25
   seen: Thirteen are public. A computer without any sign-in checked who signed the copy of Node
+porthos:
+  what: Porthos, which looks at every image
+  runs: 2026-12-25
+  seen: It looked at our thirteen copies on GitHub, and wrote what it found into its private list
 command:
   what: The command `pave`
+  runs: 2026-12-25
+  seen: A test types every command of these pages, against a small program that plays Pave
+laptop:
+  what: "`pave app run`, an app on your laptop"
+  runs: 2026-12-25
+  seen: Four of our five apps ran with it, each with a database of its own
+boards:
+  what: A board and a wiki for each team
+  runs: 2026-12-25
+  seen: Five boards and five wikis are open to everybody. The wikis are still empty
+install:
+  what: A version of `pave` that you can download
   runs: no
+  so-far: It runs from a copy of its repository, with Node 26
+pave:
+  what: Pave itself, which answers the command and does the work
+  runs: no
+  so-far: It answers in its own tests
 create:
   what: Making an app, from the command to an address in development
   runs: no
-  leans: [command]
+  leans: [pave]
 release:
-  what: Putting a version live, at 10, 50 and 100% of the calls
+  what: Putting a version live with `pave`
   runs: no
-  leans: [command, yes-page]
+  so-far: The steps themselves work, see above. Asking for them does not yet
+  leans: [pave, yes-page]
 yes-page:
   what: The page for a yes, with a second factor
   runs: no
 rollback:
   what: Going back a version with `pave`
   runs: no
-  leans: [command]
+  so-far: On the clusters every call was back at the old version 4 seconds after the order
+  leans: [pave]
 by-hand:
   what: Going back or stopping by hand, while Pave is silent
   runs: no
+  so-far: On the production cluster a practice app was back within two seconds, with a key made for the test. Nobody has a real key yet
 people:
   what: Joining, moving and leaving through a line in a file
   runs: no
-boards:
-  what: A board and a wiki for each team
-  runs: no
+  so-far: Our five teams on GitHub were made from these files. Nobody has joined this way yet
 partners:
   what: Asking for a partner or an exception with `pave`
   runs: no
-  leans: [command, yes-page]
+  leans: [pave, yes-page]
 look-inside:
   what: A look inside production, for one hour
   runs: no
-  leans: [command, yes-page]
+  so-far: The tool worked in a running app outside production, and hid the password that lay there for the test
+  leans: [pave, yes-page]
 secrets:
   what: Setting a secret with `pave`
   runs: no
-  leans: [command]
-laptop:
-  what: "`pave app run`, an app on your laptop"
-  runs: no
-  leans: [command]
+  leans: [pave]
 portal:
   what: The portal with our own tabs
   runs: no
 alarms:
   what: Alarms that open an issue for whoever is on call
   runs: no
-porthos:
-  what: Porthos, which looks at every image
-  runs: no
 agents:
   what: Agents with a card and levels
   runs: no
+  so-far: The limits held while a small program played the model. No model has worked here yet
 night:
   what: The nightly run of the tutorial and the paths
   runs: no

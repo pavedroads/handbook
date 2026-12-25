@@ -16,7 +16,7 @@ needs: [command]
 
 1. Go to the line that the answer names.
 2. If it names another word, that is almost always the right one.
-3. Without a guess, look at the list of keys: [every key of app.yaml](../schemas/app-file/v1/index.md).
+3. Without a guess, look at the list of keys: [every key of app.yaml](https://pavedroads.github.io/handbook/schemas/app-file/v1/).
 4. Run `pave app check` again.
 
 **Nothing was changed.** No other part of the file was used.

@@ -3,7 +3,7 @@ kind: learn
 says: Take the card with your name on it, and bring it to customers before the evening.
 owner: platform
 look-again: 2027-03-25
-needs: [command, create, release, boards]
+needs: [create, release]
 ---
 
 # 6. Your first change

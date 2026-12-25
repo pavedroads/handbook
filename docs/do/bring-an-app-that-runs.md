@@ -3,7 +3,7 @@ kind: do
 says: Let an app that already runs join the platform, without changing its code.
 owner: platform
 look-again: 2027-06-25
-needs: [command, create]
+needs: [create]
 ---
 
 # Bring an app that runs already

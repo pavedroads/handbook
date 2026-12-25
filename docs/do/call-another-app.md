@@ -3,7 +3,7 @@ kind: do
 says: Open a way between two apps. The app that is called opens first.
 owner: platform
 look-again: 2027-06-25
-needs: [command, create]
+needs: [create]
 ---
 
 # Call another app

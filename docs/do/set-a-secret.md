@@ -3,7 +3,7 @@ kind: do
 says: Give a component a secret that nobody can read back.
 owner: platform
 look-again: 2027-03-25
-needs: [command, secrets]
+needs: [secrets]
 ---
 
 # Set a secret
