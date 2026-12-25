@@ -63,6 +63,7 @@ release:
 yes-page:
   what: The page for a yes, with a second factor
   runs: no
+  so-far: An approver signed in there and read what waits. Nobody has given a yes with a key yet
 rollback:
   what: Going back a version with `pave`
   runs: no
