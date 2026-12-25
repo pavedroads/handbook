@@ -26,4 +26,4 @@ needs: [alarms]
 
 ## It is over when
 
-Calls are within the goal for 30 minutes.
+Calls are within the goal again. The issue closes by itself and says how long it took.

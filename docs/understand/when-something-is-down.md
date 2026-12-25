@@ -33,6 +33,8 @@ The platform is built so that customers do not need it. If all of our own progra
 
 A silent system can't say that it is silent. So the approval machine, which stands apart, looks at the clusters from outside and raises the alarm: [No figures arrive](../alarms/no-figures.md), [Pave is silent](../alarms/pave-is-silent.md).
 
+And who looks at the approval machine? GitHub does. The machine leaves a sign there every ten minutes, and GitHub raises the alarm when the sign is older than half an hour: [Nobody looks from outside](../alarms/nobody-looks.md). That can take an hour, because GitHub's own timer is often late.
+
 ## In the demo
 
 All parts stand on one computer, so they can also go down together. At work each of them has a place of its own.
