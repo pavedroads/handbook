@@ -11,7 +11,7 @@ site:
 clusters:
   what: Three clusters with the engine OpenRiti, on one machine
   runs: 2026-12-25
-  seen: 42 checks on clusters made from nothing, all of them well
+  seen: 42 checks on clusters made from nothing, all of them well. Then we stopped parts of the platform on purpose, and the apps went on. Without one of the two machines of production nobody could finish a payment for ten minutes, but none was lost
 steps:
   what: A new version gets 10, 50 and 100% of the calls, and goes back by itself when it fails
   runs: 2026-12-25

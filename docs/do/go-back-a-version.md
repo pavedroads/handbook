@@ -25,7 +25,7 @@ A version does worse than the one before? Go back first, and think afterwards. Y
     $ pave app status refunds
     ```
 
-All calls move first, and Git follows. So it does not need GitHub. On 25 December 2026 it did not work while GitHub was silent, because Pave waited for an answer. That is mended, and [nobody has tried it again](../understand/when-something-is-down.md#what-we-have-seen).
+All calls move first, and Git follows. So it does not need GitHub. On 25 December 2026 it did not work while GitHub was silent, because Pave waited for an answer. That is mended. In a second silence the plan for going back came at once, but [nobody has really gone back in one](../understand/when-something-is-down.md#what-we-have-seen).
 
 ## What goes back, and what does not
 

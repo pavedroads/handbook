@@ -366,7 +366,7 @@ questions:
     page: understand/when-something-is-down.md
     test: Each part that can stop everybody has a goal, somebody on call, and a day on which its way back was tried.
     passed: no
-    built: The machine for approvals stands apart from the clusters and looks at them from outside. When we stopped Pave on purpose, an issue named the two who are on call after 1 minute and 40 seconds. Meanwhile a release went on by itself, and the customers of that app lost no call. Three clusters came back from nothing once. The copies of four databases, Pave's own and the one of the sign-in among them, were brought back beside the first in under a minute each.
+    built: The machine for approvals stands apart from the clusters and looks at them from outside. When we stopped Pave on purpose, an issue named the two who are on call after 1 minute and 40 seconds. Meanwhile a release went on by itself, and the customers of that app lost no call. We stopped seven more parts that day, one after the other. Without one of the two machines of production nobody could finish a payment for ten minutes, and that is not mended yet. Three clusters came back from nothing once. The copies of four databases, Pave's own and the one of the sign-in among them, were brought back beside the first in under a minute each.
 
   E10:
     question: Can a team bring out an urgent fix while the platform is down, with the important checks still on?
