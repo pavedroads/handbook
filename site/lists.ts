@@ -130,7 +130,7 @@ const runs: Record<string, [starts: string, gets: string]> = {
 }
 const keeps: Record<string, [holds: string, good: string]> = {
   database: ['rows that belong together', 'PostgreSQL, one for each app and environment. Nobody else can open it'], topic: ['messages from one part to another', 'the same message can come twice'],
-  files: ['files that have to stay', 'not for what belongs into a row']
+  files: ['files that have to stay', 'not for what belongs into a row. There is room for about 1.8 GB in each environment. A full store answers every new file with 500, and no alarm rings before']
 }
 
 async function types(): Promise<Page> {
