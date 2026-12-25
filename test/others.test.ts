@@ -12,9 +12,13 @@ test('every address that another repository of ours names has a page', async () 
   const { pages, files } = await made(new Map())
   const there = new Set([...[...readPages('docs'), ...pages].map(page => addressOf(page.file)), ...[...files.keys()].map(file => `/${file}`)].map(address => address.replace(/\/$/, '')))
   const list = parse((await onMain('org'))['repositories.yaml']!) as Record<string, { visibility?: string, retired?: string }>
-  const open = Object.entries(list).filter(([name, { visibility, retired }]) => name !== 'handbook' && visibility !== 'private' && !retired).map(([name]) => name)
-  const found = (await Promise.all(open.map(async name => Object.entries(await onMain(name)).filter(([file]) => !/(^|\/)tests?\//.test(file)).flatMap(([file, text]) => [...text.matchAll(named)].map(([, address]) => ({ address: address!, by: `${name}/${file}` })))))).flat()
+  // A practice app is there to try things out, so a wrong address in one is nobody's mistake.
+  const open = Object.entries(list).filter(([name, { visibility, retired }]) => name !== 'handbook' && !name.startsWith('practice-') && visibility !== 'private' && !retired).map(([name]) => name)
+  const found = (await Promise.all(open.map(async name => Object.entries(await onMain(name).catch(notYet)).filter(([file]) => !/(^|\/)tests?\//.test(file)).flatMap(([file, text]) => [...text.matchAll(named)].map(([, address]) => ({ address: address!, by: `${name}/${file}` })))))).flat()
   assert.ok(found.length > 20, 'the pattern still finds what others write')
   const lost = Map.groupBy(found.filter(({ address }) => !there.has(address)), ({ address }) => address)
   assert.deepEqual([...lost].map(([address, all]) => `${address} is named in ${all.map(({ by }) => by).slice(0, 3).join(', ')}`), [])
 })
+
+/** Its line in `org` comes first, and the repository a little later. Until then it leads nobody anywhere. */
+const notYet = (error: Error) => { if (error.message.includes('answered 404')) return {}; throw error }
