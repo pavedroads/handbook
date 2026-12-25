@@ -519,7 +519,7 @@ questions:
     page: no/over-the-budget.md
     test: One team asks for more than its share and is refused. Another team can still start something.
     passed: no
-    built: In a test Pave refuses an app that the budget can't pay. Nobody has tried to fill a cluster.
+    built: In a test Pave refuses an app that the budget can't pay. Nobody has filled a cluster on purpose. But the one for development and staging was full on 25 December. Five test copies of four apps had not come when their pull requests were merged.
 
   G6:
     question: Does the platform refuse to do for me what I may not do myself?

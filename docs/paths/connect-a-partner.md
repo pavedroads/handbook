@@ -3,7 +3,7 @@ kind: do
 says: Let one app call another company, or let it call us.
 owner: security
 look-again: 2027-03-25
-needs: [partners, more-alarms, ends]
+needs: [partners, ends]
 ---
 
 # Connect a partner

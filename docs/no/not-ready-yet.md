@@ -3,7 +3,7 @@ kind: do
 says: Pave has accepted what you asked for, and is still working.
 owner: platform
 look-again: 2027-06-25
-needs: [pave, more-alarms]
+needs: [pave]
 ---
 
 # Not ready yet

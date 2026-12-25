@@ -12,6 +12,8 @@ needs: [alarms, more-alarms]
 
 **It means:** the app works, and nothing is lost. But if the disk of this database broke now, everything since its last copy would be gone for good. So mend it today, and not after the weekend.
 
+**It calls:** day and night for an app in production. For the databases of Pave and of the sign-in it waits for working hours, unless the whole store of files is down.
+
 You are not from Platform? [Call Platform](https://github.com/pavedroads/team-platform/blob/main/ask-us.md), and put no new version of this app live until it is over.
 
 ## Do this first

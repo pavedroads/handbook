@@ -10,7 +10,7 @@ needs: []
 
 ## What we do
 
-All code, all lists and all decisions are public, under the MIT licence. One repository is private: the list of flaws that Porthos has found. Twenty-four repositories in all.
+All code, all lists and all decisions are public, under the MIT licence. One repository is private: the list of flaws that Porthos has found. Twenty-four repositories in all, and one more for each app that is there for practice.
 
 ## Why
 
