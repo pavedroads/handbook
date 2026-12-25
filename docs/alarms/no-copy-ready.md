@@ -3,7 +3,7 @@ kind: do
 says: Nothing answers any more. This is the loudest alarm there is.
 owner: platform
 look-again: 2027-03-25
-needs: [alarms]
+needs: [alarms, more-alarms]
 ---
 
 # Alarm: no copy is ready

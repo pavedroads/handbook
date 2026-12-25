@@ -3,7 +3,7 @@ kind: do
 says: You take away or rename a database, a topic or files.
 owner: platform
 look-again: 2027-06-25
-needs: [create]
+needs: [create, stores, yes-page]
 ---
 
 # Something would be lost

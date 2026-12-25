@@ -3,7 +3,7 @@ kind: do
 says: Your team would spend more in a month than its file allows.
 owner: platform
 look-again: 2027-06-25
-needs: [create]
+needs: [create, retire]
 ---
 
 # Over the budget

@@ -3,7 +3,7 @@ kind: do
 says: The ten rules of Security, where each one is checked, and what to do when it says no.
 owner: security
 look-again: 2027-03-25
-needs: []
+needs: [signatures, partners]
 ---
 
 # The ten rules

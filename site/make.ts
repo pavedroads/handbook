@@ -9,7 +9,7 @@ import { withFacts } from './lists.ts'
 import { made } from './made.ts'
 import { nav, toToml, type Entry } from './nav.ts'
 import { addressOf, kinds, readPages, type Page } from './pages.ts'
-import { missing, readRuns, type Thing } from './runs.ts'
+import { missing, needsOf, readRuns, type Things } from './runs.ts'
 import { slideFiles } from './slides.ts'
 import { wikiPages, type Note, type Source } from './wikis.ts'
 
@@ -52,8 +52,8 @@ function onTopOfWiki({ file: place, title, says }: Page, { team, title: name, fi
 }
 
 /** What a reader has to know first stands right below the title: what does not run yet, and that nobody has looked at the page in time. */
-export function withNote(page: Page, things: Map<string, Thing>, today = new Date().toISOString().slice(0, 10)): string {
-  const up = '../'.repeat(page.file.split('/').length - 1), not = missing(page.needs, things), notes: string[] = []
+export function withNote(page: Page, things: Things, today = new Date().toISOString().slice(0, 10)): string {
+  const up = '../'.repeat(page.file.split('/').length - 1), not = missing(needsOf(page, things), things), notes: string[] = []
   if (not.length) notes.push([
     '!!! warning "Not there yet"', '',
     '    This page shows how it will be. Today this does not run yet:', '',
@@ -100,7 +100,7 @@ export async function make(bad?: Set<string>, from: Source = 'git'): Promise<{ n
     .replace(/^nav = \[\]$/m, () => `nav = ${toToml(list)}`))
   settings([])
 
-  const things = readRuns(join(root, 'runs.yaml'))
+  const things = readRuns()
   const { pages: fromContracts, files } = await made(things), ours = new Map<string, string | Buffer>([...files, ...await slideFiles()])
   const pages = [...await Promise.all(readPages(join(root, 'docs')).map(withFacts)), ...fromContracts]
   const twice = pages.map(page => page.file).filter((file, i, all) => all.indexOf(file) !== i)

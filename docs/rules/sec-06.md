@@ -3,7 +3,7 @@ kind: do
 says: Every way in and out is closed until a line in app.yaml opens it. How to open one.
 owner: security
 look-again: 2027-03-25
-needs: [signatures]
+needs: [signatures, partners, more-alarms]
 ---
 
 # SEC-06: closed, unless a line opens it

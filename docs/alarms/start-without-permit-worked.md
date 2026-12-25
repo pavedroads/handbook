@@ -3,7 +3,7 @@ kind: do
 says: The last lock of production is open. Close it before anything else.
 owner: security
 look-again: 2027-03-25
-needs: [alarms, signatures]
+needs: [alarms, more-alarms, signatures]
 ---
 
 # Alarm: a start without a permit worked

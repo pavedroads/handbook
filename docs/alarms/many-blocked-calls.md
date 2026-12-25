@@ -3,7 +3,7 @@ kind: do
 says: One app knocks on many closed doors. A wrong setting, or somebody who looks around.
 owner: security
 look-again: 2027-03-25
-needs: [alarms]
+needs: [alarms, more-alarms]
 ---
 
 # Alarm: many blocked calls

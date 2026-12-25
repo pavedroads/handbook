@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { parse } from 'yaml'
 import { onMain } from './on-main.ts'
 import type { Page } from './pages.ts'
+import { isDay, missing, readRuns, type Things } from './runs.ts'
 
 const root = join(import.meta.dirname, '..')
 const github = 'https://github.com/pavedroads'
@@ -13,17 +14,14 @@ const github = 'https://github.com/pavedroads'
 /** How many questions each topic has. A question that gets lost would leave a gap, so the numbers stand here too. */
 export const counts = { A: 7, B: 7, C: 6, D: 5, E: 11, F: 10, G: 6, H: 3, I: 6, J: 4 }
 const ids = Object.entries(counts).flatMap(([topic, count]) => Array.from({ length: count }, (_, i) => `${topic}${i + 1}`))
-const always = ['question', 'answer', 'page', 'test', 'passed'] as const, sometimes = ['in', 'seen', 'built', 'because'] as const
-
-/** 31 February has the right form, and is no day. */
-const isDay = (text: string) => /^\d{4}-\d\d-\d\d$/.test(text) && !Number.isNaN(Date.parse(text)) && new Date(text).toISOString().startsWith(text)
+const always = ['question', 'answer', 'page', 'test', 'passed'] as const, sometimes = ['in', 'seen', 'built', 'because', 'needs'] as const
 
 /** `passed` is missing as long as the answer counts as no. */
-export type Question = { id: string, question: string, answer: string, page: string, test: string, passed?: string, in?: string, seen?: string, built?: string, because?: string, lost?: true }
+export type Question = { id: string, question: string, answer: string, page: string, test: string, passed?: string, in?: string, seen?: string, built?: string, because?: string, needs?: string[], lost?: true }
 export type Questions = { text: string, topics: Record<string, string>, runs: Record<string, string>, all: Question[] }
 
 export function readQuestions(text = readFileSync(join(root, 'questions.yaml'), 'utf8'), today = new Date().toISOString().slice(0, 10)): Questions {
-  const { topics, runs, questions } = yaml(text) as { topics: Record<string, string>, runs: Record<string, string>, questions: Record<string, Record<string, string>> }
+  const { topics, runs, questions } = yaml(text) as { topics: Record<string, string>, runs: Record<string, string>, questions: Record<string, Record<string, string> & { needs?: string[] }> }
   const wrong = (id: string, says: string) => new Error(`questions.yaml: ${id}: ${says}`)
   for (const id of Object.keys(questions)) if (!ids.includes(id)) throw wrong(id, `there is no such question. The topics have ${Object.entries(counts).map(([topic, count]) => `${topic} ${count}`).join(', ')}`)
   const all = ids.map(id => {
@@ -31,9 +29,9 @@ export function readQuestions(text = readFileSync(join(root, 'questions.yaml'), 
     if (!one) throw wrong(id, 'this question is missing')
     for (const key of Object.keys(one)) if (![...always, ...sometimes].includes(key as 'in')) throw wrong(id, `${key} is not a key. We know ${[...always, ...sometimes].join(', ')}`)
     for (const key of always) if (!one[key]) throw wrong(id, `${key} is missing`)
-    const { passed, ...rest } = one as Record<typeof always[number], string> & Partial<Record<typeof sometimes[number], string>>
+    const { passed, ...rest } = one as Record<typeof always[number], string> & Partial<Record<Exclude<typeof sometimes[number], 'needs'>, string>> & { needs?: string[] }
     if (passed === 'no') {
-      if (one.in || one.seen) throw wrong(id, 'it says no, so "in" and "seen" have no place. Write what is there already into "built"')
+      if (one.in || one.seen || one.needs) throw wrong(id, 'it says no, so "in", "seen" and "needs" have no place. Write what is there already into "built"')
       if (Boolean(one.built) === Boolean(one.because)) throw wrong(id, 'a no needs "built" (what is there, and what nobody has seen yet) or "because" (why we don\'t do it), and not both')
       return { id, ...rest }
     }
@@ -41,6 +39,7 @@ export function readQuestions(text = readFileSync(join(root, 'questions.yaml'), 
     if (passed > today) throw wrong(id, `${passed} has not come yet`)
     if (!one.in && !one.seen) throw wrong(id, `it passed on ${passed}, but nobody wrote what proves it. Write what answered into "seen", or the place of the test into "in"`)
     if (one.built || one.because) throw wrong(id, `it passed on ${passed}, so "built" and "because" are over. Write what answered into "seen"`)
+    if (!Array.isArray(one.needs)) throw wrong(id, `it passed on ${passed}, so "needs" has to name what it leans on in runs.yaml, such as [create]. Nothing there fits? Write []`)
     if (one.in && !runs[one.in.split('/')[0]!]) throw wrong(id, `"runs" names no run of ${one.in.split('/')[0]}, so nobody can look the test up`)
     return { id, ...rest, passed }
   })
@@ -67,26 +66,31 @@ export async function withoutLost(questions: Questions, read = fileOf): Promise<
     if (!one.passed || !one.in) return one
     const [repository, ...path] = one.in.split('/'), text = await read(repository!, path.join('/'))
     if (text?.replaceAll('\\', '').includes(one.test)) return one
-    const { passed, in: place, seen, ...rest } = one
+    const { passed, in: place, seen, needs, ...rest } = one
     return { ...rest, lost: true, built: `It passed on ${dayOf(passed)}. Today \`${place}\` ${text === undefined ? 'is gone' : 'holds no test of that name'}, so this counts as no until somebody has looked.` }
   }))
   return { ...questions, all }
 }
 
-/** `titles` holds the title of every other page, so that a link says where it leads. */
-export function questionsPage({ text, topics, runs, all }: Questions = readQuestions(), titles?: Map<string, string>): { page: Page, files: Map<string, string> } {
+/** `titles` holds the title of every other page, so that a link says where it leads. `things` is what runs today: the two pages never say different things. */
+export function questionsPage({ text, topics, runs, all }: Questions = readQuestions(), titles?: Map<string, string>, things: Things = readRuns()): { page: Page, files: Map<string, string> } {
   const passed = all.filter(one => one.passed), open = all.filter(one => !one.passed), real = passed.filter(one => one.seen)
   const more = ({ id, page }: Question) => {
     const file = page.split('#')[0]!
     if (titles && !titles.has(file)) throw new Error(`questions.yaml: ${id}: there is no page ${file}`)
     return `More: [${titles?.get(file) ?? file}](${posix.relative('look-up', page)})`
   }
+  const notYet = ({ id, needs = [], seen }: Question) => {
+    const not = missing(needs, things)
+    if (seen && not.length) throw new Error(`questions.yaml: ${id}: it says that it was seen for real, and runs.yaml says that ${not.map(({ name }) => name).join(', ')} does not run yet. One of the two is old`)
+    return not.length ? [`**Only a test, because this does not run yet:** ${not.map(({ what }) => what).join('. ')}.`] : []
+  }
   const proof = ({ test, in: place, seen, passed }: Question) => [
     `**Passed on ${dayOf(passed!)}:** ${place ? `the test [${test}](${github}/${place.replace('/', '/blob/main/')}) in \`${place.split('/')[0]}\`.` : `a test by hand. ${test}`}`,
     ...(seen ? [`**What answered for real:** ${seen}`] : [])
   ]
   const nothing = ({ test, built, because }: Question) => [built ? `**So far:** ${built}` : `**Why not:** ${because}`, `**It counts when:** ${test}`]
-  const section = (one: Question) => [`#### ${one.id}. ${one.question} { #${one.id.toLowerCase()} }`, '', one.answer, '', ...[...(one.passed ? proof(one) : nothing(one)), more(one)].flatMap(line => [`- ${line}`]), '']
+  const section = (one: Question) => [`#### ${one.id}. ${one.question} { #${one.id.toLowerCase()} }`, '', one.answer, '', ...[...(one.passed ? [...proof(one), ...notYet(one)] : nothing(one)), more(one)].flatMap(line => [`- ${line}`]), '']
   const mine = (topic: string, some: Question[]) => some.filter(({ id }) => id.startsWith(topic))
   const body = [
     '# 65 questions to ask any platform', '',

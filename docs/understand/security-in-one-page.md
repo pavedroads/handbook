@@ -3,7 +3,7 @@ kind: understand
 says: What an engineer has to know about security, on one page.
 owner: security
 look-again: 2027-03-25
-needs: [signatures]
+needs: [signatures, yes-page, passes, dependabot]
 ---
 
 # Security in one page
@@ -14,7 +14,7 @@ You do not have to be an expert. Most of it comes with the platform. This page s
 
 - Your program runs without rights, on a disk that it can't write. ([SEC-07](../rules/sec-07.md))
 - Nobody can call it until a line in your file opens a door. ([SEC-06](../rules/sec-06.md))
-- Its calls to other apps are encrypted, and both sides prove who they are.
+- Its calls from one machine to another are encrypted. Each call shows a pass, and the app that is called checks who it is and what they may do.
 - It gets its own database, which no other app can open.
 - Its image is built, listed and signed by us. ([SEC-01](../rules/sec-01.md), [SEC-02](../rules/sec-02.md))
 - Known flaws in its packages come to you as a ready pull request. ([SEC-04](../rules/sec-04.md))

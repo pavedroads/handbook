@@ -34,7 +34,7 @@ Press "This did not work" at the end of the page, and write one sentence. That i
     If it wants to be two of them, write two pages.
 
 2. Copy a page of that kind, and keep the facts at its top: who answers for it, and when somebody looks at it again.
-3. Name what it leans on in `needs`. While that does not run, the page says so by itself.
+3. Name what it leans on in `needs`, with the names in `runs.yaml`. While that does not run, the page says so by itself. The commands on a page count without that.
 4. Add it to `docs/nav.yaml`.
 
 ## You want to change the wiki of your team

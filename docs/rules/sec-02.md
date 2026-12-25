@@ -3,7 +3,7 @@ kind: do
 says: Each image brings a list of everything that is in it. What to do when the list is missing.
 owner: security
 look-again: 2027-03-25
-needs: []
+needs: [build, custom]
 ---
 
 # SEC-02: a list of parts for every image

@@ -3,7 +3,7 @@ kind: understand
 says: "The build signs what it built, Porthos what it looked at, and pave-approval what a person agreed to."
 owner: security
 look-again: 2027-06-24
-needs: [signatures]
+needs: [signatures, yes-page]
 ---
 
 # Whoever saw it signs it

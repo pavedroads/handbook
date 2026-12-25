@@ -3,7 +3,7 @@ kind: do
 says: Something that runs every hour or every night did not end well.
 owner: platform
 look-again: 2027-03-25
-needs: [alarms]
+needs: [alarms, more-alarms]
 ---
 
 # Alarm: a timed run is missing
@@ -25,4 +25,4 @@ Nobody is woken for this. It calls Platform in working hours, after two missed r
 |---|---|
 | every hour | people and repositories, GitHub's settings, the test of the last check |
 | every night | the golden paths, the examples in this handbook, the comparison of the records |
-| every day | the look of Porthos at everything that runs, days that end |
+| every day | the look of Porthos at everything of ours that runs, days that end |

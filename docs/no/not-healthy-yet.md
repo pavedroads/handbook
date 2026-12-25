@@ -3,7 +3,7 @@ kind: do
 says: A version needs 30 healthy minutes in staging before production.
 owner: platform
 look-again: 2027-06-25
-needs: [release]
+needs: [release, rollback, logs]
 ---
 
 # Not healthy for long enough

@@ -3,7 +3,7 @@ kind: understand
 says: Every app runs without us. What waits when a part of the platform is down, and what still works.
 owner: platform
 look-again: 2027-03-25
-needs: [release, by-hand]
+needs: [release, rollback, by-hand, more-alarms]
 ---
 
 # When something of ours is down

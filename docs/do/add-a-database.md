@@ -3,7 +3,7 @@ kind: do
 says: Give your app a database, in one command and one pull request.
 owner: platform
 look-again: 2027-03-25
-needs: [create, stores]
+needs: [create, stores, more-alarms]
 ---
 
 # Add a database

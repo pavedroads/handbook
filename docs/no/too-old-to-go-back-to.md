@@ -3,7 +3,7 @@ kind: do
 says: Going back without a yes works for the last two healthy versions only.
 owner: platform
 look-again: 2027-06-25
-needs: [rollback]
+needs: [rollback, stop]
 ---
 
 # Too old to go back to

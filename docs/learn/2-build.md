@@ -3,7 +3,7 @@ kind: learn
 says: Build an app of your own in ten minutes. It is for practice, so nothing you do there hurts anybody.
 owner: platform
 look-again: 2027-03-25
-needs: [create]
+needs: [create, portal]
 ---
 
 # 2. Build your practice app

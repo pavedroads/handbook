@@ -2,19 +2,20 @@
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
-import { chromium, type Browser } from 'playwright-core'
+import { type Browser } from 'playwright-core'
 import { serve } from '../../site/serve.ts'
+import { start } from './start.ts'
 
 const numberOf = (picture: string) => parseInt(picture.split('/').at(-1)!)
-let browser: Browser, at: string, close: () => void
+let browser: Browser | undefined, at: string, close: (() => void) | undefined
 before(async () => {
+  browser = await start();
   ({ address: at, close } = await serve(join(import.meta.dirname, '../../.made/site'), '/handbook/'))
-  browser = await chromium.launch(process.env.CHANNEL ? { channel: process.env.CHANNEL } : {})
 })
-after(async () => { await browser.close(); close() })
+after(async () => { await browser?.close(); close?.() })
 
 test('with the arrow keys from one slide to the next, and back', async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })
+  const page = await browser!.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })
   await page.goto(`${at}slides/`)
   const now = () => page.evaluate(() => { const box = document.activeElement!.getBoundingClientRect(); return { slide: document.activeElement!.getAttribute('href'), seen: box.top >= 0 && box.bottom <= innerHeight } })
   const press = async (key: string) => { await page.keyboard.press(key); return now() }
@@ -29,7 +30,7 @@ test('with the arrow keys from one slide to the next, and back', async () => {
 })
 
 test('a phone fetches only the slides that somebody looks at', async () => {
-  const page = await browser.newPage({ viewport: { width: 390, height: 800 } }), asked = new Set<string>()
+  const page = await browser!.newPage({ viewport: { width: 390, height: 800 } }), asked = new Set<string>()
   page.on('request', request => { if (request.url().endsWith('.webp')) asked.add(request.url()) })
   await page.goto(`${at}slides/`, { waitUntil: 'networkidle' })
   assert.ok(asked.size > 0 && asked.size < 12, `it asked for ${asked.size} slides at once`)

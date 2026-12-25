@@ -1,9 +1,9 @@
 ---
 kind: do
-says: A job has no good end by its time. It failed, it hangs, or it never started.
+says: A job has no good end by its time, such as the payout file for the bank. It failed, it hangs, or it never started.
 owner: platform
 look-again: 2027-03-25
-needs: [alarms]
+needs: [alarms, more-alarms]
 ---
 
 # Alarm: a job did not end well
@@ -30,6 +30,6 @@ needs: [alarms]
 3. **It hangs:** look at whom it calls last. Is the bank down? Then wait, and start it again later.
 4. **It fails a second time:** stop there, and write into the issue what you saw. The team goes on in the morning. There is no way yet to wake an approver at night.
 
-## Before you start it again
+## A payout file that did not leave
 
-Read the runbook when the job pays money out. Two people agree to an extra run. A run that failed or was missed takes one.
+A payout file sends money to a bank, so read the runbook of its team before you start the job again. Two people agree to an extra run. A run that failed or was missed takes one.

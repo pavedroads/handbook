@@ -3,7 +3,7 @@ kind: do
 says: A workflow names somebody else's action by a tag, and a tag can move.
 owner: security
 look-again: 2027-06-25
-needs: []
+needs: [dependabot]
 ---
 
 # An action without its commit

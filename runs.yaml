@@ -2,6 +2,8 @@
 # A page names what it leans on with `needs: [...]`. While one of them does not run, the page says so at its top.
 # `runs` is the day on which it was seen running, and `seen` says how. Nobody writes a day because it should work.
 # While something does not run yet, `so-far` says what was tried already.
+# `words` are the commands and the names of programs that belong to this thing. A page with one of them on it leans on the thing by itself.
+# So `needs` is for what a page promises in other words. Each command on a page has to belong to one thing here.
 site:
   what: This handbook
   runs: 2026-12-25
@@ -18,6 +20,10 @@ stores:
   what: A database, a topic and files for an app, with a login for each component
   runs: 2026-12-25
   seen: A practice app wrote a row, a message and a file on the clusters. Its database was ready after 18 seconds
+build:
+  what: The shared build, which makes each image, lists its parts and signs it
+  runs: 2026-12-25
+  seen: It built and signed our five apps on GitHub, and Pave believed only what it had signed
 signatures:
   what: The last check, so that the clusters start only what our own build signed and what keeps the rules
   runs: no
@@ -26,22 +32,29 @@ copies:
   what: Copies of the images of others, signed by us
   runs: 2026-12-25
   seen: Thirteen are public. A computer without any sign-in checked who signed the copy of Node
+blocks:
+  what: A block for one image, so that it starts in no cluster any more
+  runs: 2026-12-25
+  seen: A practice image was blocked. The copy that ran went on. When it had to start again, Kubernetes refused it and named the rule
 porthos:
-  what: Porthos, which looks at every image
+  what: Porthos, which looks at every image of ours
   runs: 2026-12-25
   seen: It looked at our thirteen copies on GitHub, and wrote what it found into its private list
 command:
   what: The command `pave`
   runs: 2026-12-25
-  seen: A test types every command of these pages, against a small program that plays Pave
+  seen: A test types the commands of these pages, against a small program that plays Pave. The few that need a laptop or a real app are only checked for their words
+  words: [pave app add, pave app check, pave doctor, pave completion]
 laptop:
   what: "`pave app run`, an app on your laptop"
   runs: 2026-12-25
   seen: Four of our five apps ran with it, each with a database of its own
+  words: [pave app run]
 boards:
   what: A board and a wiki for each team
   runs: 2026-12-25
   seen: Five boards are open to everybody. The five wikis are pages of this site, below "Teams". New issues do not come onto a board by themselves yet
+  words: [pave team open]
 install:
   what: A version of `pave` that you can download
   runs: no
@@ -50,11 +63,31 @@ pave:
   what: Pave itself, which answers the command
   runs: 2026-12-25
   seen: On the clusters it signed somebody in, said who they are and what waits for them, and took a wish for a new app
+  words: [pave login, pave logout, pave whoami, pave todo, pave why, pave app list, pave app status]
 create:
   what: Making an app, from the command to an address in development
+  runs: 2026-12-25
+  seen: Five apps were made with one command each. They ran in development after 8 to 17 minutes, and nobody did anything by hand. The goal is 10 minutes
+  leans: [pave, build]
+  words: [pave app create]
+test-copy:
+  what: A test copy for each pull request, with an address of its own
+  runs: 2026-12-25
+  seen: The address stood in the pull request 4 minutes after the push. Without a sign-in nobody got in. Soon after the merge the copy was gone
+passes:
+  what: A pass that says which app is calling, and an app that checks it
   runs: no
-  so-far: Four minutes after the command a practice app had its repository, its rules and the code that a new app begins with. It does not run in development yet
+  so-far: On a laptop a call with a pass was let in, and one without was refused. On the clusters each app has its pass, and the keys to check those of others. No two real apps have called each other there yet
+apps:
+  what: The five apps with their real work, and a payment that goes through all of them
+  runs: no
+  so-far: On one computer, without the clusters, they took 1,000 payments, and the books were right to the penny. On the clusters they run with the code that a new app begins with
+logs:
+  what: The lines of an app, with `pave app logs`
+  runs: 2026-12-25
+  seen: An engineer of Merchants asked for the lines of their app in staging, and had them a second later
   leans: [pave]
+  words: [pave app logs]
 bring:
   what: Bringing an app that has code already
   runs: no
@@ -64,20 +97,36 @@ custom:
   what: The type `custom`, and the base `debian-13` for it
   runs: no
   so-far: The type is written. The shared build still refuses every base that is not on the list, and `debian-13` is not there yet
+  words: ["`custom`", "`debian-13`"]
 release:
   what: Putting a version live with `pave`
   runs: no
   so-far: The steps themselves work, see above. Asking for them does not yet
   leans: [pave, yes-page]
+  words: [pave release promote, pave release status, pave release list]
 yes-page:
   what: The page for a yes, with a second factor
   runs: no
   so-far: Programs played an approver's yes with keys of their own, and what they agreed to was done. Nobody has said yes with a real key yet
+  words: [pave approve, pave refuse]
 rollback:
   what: Going back a version with `pave`
   runs: no
-  so-far: On the clusters every call was back at the old version 4 seconds after the order
+  so-far: On the clusters every call was back at the old version 4 seconds after the order. The order did not come from the command yet
   leans: [pave]
+  words: [pave release rollback]
+stop:
+  what: Stopping something and starting it again with `pave`
+  runs: no
+  so-far: Pave stopped a practice app in development for an engineer. On the clusters an app stayed stopped when a new version came. Nobody has seen yet that the command also starts it again
+  leans: [pave]
+  words: [pave app pause, pave app resume, pave app start]
+retire:
+  what: Ending an app, or giving it to another team
+  runs: no
+  so-far: Tests end an app and move one, and refuse both while somebody still calls it. No real app has ended yet
+  leans: [pave, yes-page]
+  words: [pave app retire, pave app move, pave team retire]
 by-hand:
   what: Going back or stopping by hand, while Pave is silent
   runs: no
@@ -90,36 +139,55 @@ staff-door:
   runs: 2026-12-25
   seen: In a real browser Chloe opened a page of Settlement outside production, and Leila from Checkout read that it is not hers. The page never saw her call
 flood:
-  what: A limit for calls from one address, so that a flood stops at the door
-  runs: no
+  what: A limit for calls from one address to one app, so that a flood stops at the door
+  runs: 2026-12-25
+  seen: 24,000 calls came from one address in two seconds. 240 got through, and the others read "wait a minute". A neighbour who called at the same time got every answer
 people:
   what: Joining, moving and leaving through a line in a file
   runs: no
   so-far: Our five teams on GitHub were made from these files. Nobody has joined this way yet
+  words: [pave team create, pave team add, pave team move, pave team remove, pave team away, pave team status]
 partners:
   what: Asking for a partner or an exception with `pave`
   runs: no
+  so-far: Four teams asked for a partner with the command, and each got a number. The answer has to come from a real person of Security, and nobody has given one yet
   leans: [pave, yes-page]
+  words: [pave partner request, pave exception request]
 look-inside:
   what: A look inside production, for one hour
   runs: no
   so-far: The tool worked in a running app outside production, and hid the password that lay there for the test
   leans: [pave, yes-page]
+  words: [pave access request]
 secrets:
   what: Setting a secret with `pave`
   runs: 2026-12-25
   seen: A made-up value lay on its shelf 5 seconds after the command, and for production after a rehearsed yes. A search through 126,339 lines of logs did not find it anywhere
   leans: [pave]
+  words: [pave secret set, pave secret list]
 portal:
   what: The portal with our own tabs
   runs: no
+  so-far: People of all teams signed in, and saw what runs, what waits and what it costs on the page of their app. Some of its pages still lead nowhere
+  words: [pave app open]
 alarms:
   what: Alarms that open an issue for whoever is on call
+  runs: 2026-12-25
+  seen: A program failed every call on purpose. 91 seconds later an issue stood on GitHub, with the two who are on call this week and the way to our page. No phone has rung yet
+more-alarms:
+  what: An alarm for anything but failing calls, missing figures and a page that does not open
   runs: no
+  so-far: They are written, and tests ring them. Nobody has seen one of them open an issue yet
 agents:
   what: Agents with a card and levels
   runs: no
   so-far: The limits held while a small program played the model. No model has worked here yet
+  words: [pave agent list, pave agent pause, pave agent resume, "`upkeep`"]
+dependabot:
+  what: Dependabot in every repository, set up by one file
+  runs: no
+  so-far: Five of our repositories have the file already, and it opens pull requests there. Pave does not copy it into the others yet
+  words: [Dependabot]
 night:
   what: The nightly run of the tutorial and the paths
   runs: no

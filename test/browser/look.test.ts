@@ -5,8 +5,9 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { after, before, describe, test } from 'node:test'
-import { chromium, type Browser, type Page } from 'playwright-core'
+import { type Browser, type Page } from 'playwright-core'
 import { serve } from '../../site/serve.ts'
+import { start } from './start.ts'
 import { problems } from './problems.ts'
 
 const site = join(import.meta.dirname, '../../.made/site')
@@ -16,16 +17,16 @@ const pages = addresses.map(address => address.slice(base.length))
 const screens = [{ name: 'phone', width: 390, height: 800 }, { name: 'big screen', width: 1280, height: 900 }]
 const schemes = ['light', 'dark'] as const
 
-let browser: Browser, at: string, close: () => void
+let browser: Browser | undefined, at: string, close: (() => void) | undefined
 before(async () => {
+  browser = await start();
   ({ address: at, close } = await serve(site, base))
-  browser = await chromium.launch(process.env.CHANNEL ? { channel: process.env.CHANNEL } : {})
 })
-after(async () => { await browser.close(); close() })
+after(async () => { await browser?.close(); close?.() })
 
 /** Opens tabs that hold everything against us: a request to somebody else, and a program that stumbles. */
 async function tab(screen = screens[1]!, colorScheme: typeof schemes[number] = 'light') {
-  const context = await browser.newContext({ viewport: screen, colorScheme, reducedMotion: 'reduce' }), page = await context.newPage(), heard: string[] = []
+  const context = await browser!.newContext({ viewport: screen, colorScheme, reducedMotion: 'reduce' }), page = await context.newPage(), heard: string[] = []
   page.on('request', request => { if (!request.url().startsWith(at) && !request.url().startsWith('data:') && !request.url().startsWith('blob:')) heard.push(`it asks ${request.url()}`) })
   page.on('pageerror', error => heard.push(`a program on it stumbles: ${error.message}`))
   return { page, heard, end: () => context.close() }

@@ -3,7 +3,7 @@ kind: do
 says: The oldest message of a worker waits longer than its goal.
 owner: platform
 look-again: 2027-03-25
-needs: [alarms]
+needs: [alarms, more-alarms]
 ---
 
 # Alarm: a message waits

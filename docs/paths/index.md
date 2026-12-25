@@ -16,7 +16,9 @@ A golden path is the ready-made, safe way to do something that teams do often. I
 | [Ship a change](ship-a-change.md) | "I changed something. Get it to customers safely" | with customers within an hour of the yes, and back in 5 minutes if it does worse |
 | [Connect a partner](connect-a-partner.md) | "Our app has to call another company" | an answer on the same working day |
 
-The numbers are goals. Each night a program walks all three paths, and the page of each path will say how often it kept its promise.
+The numbers are goals. No program walks the paths at night yet, so their pages can't say how often a promise was kept.
+
+On 25 December somebody walked them once by hand, as a plan, which changes nothing. "Start an app" went through. The two others stopped at their first command, because they need an app in staging and a partner to practise with.
 
 ## You may leave the path
 

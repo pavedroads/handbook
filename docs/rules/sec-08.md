@@ -3,7 +3,7 @@ kind: do
 says: Who asked, who agreed and why stays, and nobody can change it. What that means for you.
 owner: security
 look-again: 2027-03-25
-needs: []
+needs: [pave]
 ---
 
 # SEC-08: every decision kept, and never edited

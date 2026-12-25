@@ -3,7 +3,7 @@ kind: do
 says: A page for one team, or for everybody of ours. Your app finds out who is there.
 owner: platform
 look-again: 2027-06-25
-needs: [create, staff-door]
+needs: [create, staff-door, test-copy, release]
 ---
 
 # Open a page for your own people
@@ -20,7 +20,7 @@ Whoever opens such a page signs in first. Your app never sees anybody else, and 
         openTo: [team/settlement]
     ```
 
-    `team/settlement` are the people of that team. `staff` is everybody in a team of ours, and no guest. `public` is something else: the whole internet, and Security has to agree.
+    `team/settlement` are the people of that team. Two teams? `[team/checkout, team/settlement]` lets both in. `staff` is everybody in a team of ours, and no guest. `public` is something else: the whole internet, and Security has to agree.
 
 2. **Read who is there.** Each call brings a name, as it stands in the team file:
 

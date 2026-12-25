@@ -3,7 +3,7 @@ kind: do
 says: Give your app a part that works on messages, or one that the clock starts.
 owner: platform
 look-again: 2027-03-25
-needs: [create]
+needs: [create, more-alarms]
 ---
 
 # Add a worker or a job

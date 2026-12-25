@@ -3,7 +3,7 @@ kind: do
 says: main of org or guardrails holds a change that nobody agreed to.
 owner: security
 look-again: 2027-03-25
-needs: [alarms]
+needs: [alarms, more-alarms]
 ---
 
 # Alarm: a commit came past us

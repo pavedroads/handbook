@@ -3,7 +3,7 @@ kind: learn
 says: Break your practice app on purpose, and see how the platform tells you.
 owner: platform
 look-again: 2027-03-25
-needs: [create]
+needs: [create, steps]
 ---
 
 # 4. Break it

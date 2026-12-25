@@ -3,7 +3,7 @@ kind: understand
 says: "Keys lie in OpenBao on the approval machine, and an alarm is an issue on GitHub."
 owner: platform
 look-again: 2027-06-24
-needs: []
+needs: [alarms]
 ---
 
 # No service of others in the demo

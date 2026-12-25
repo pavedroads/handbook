@@ -3,7 +3,7 @@ kind: do
 says: What you may do alone, what to do first, and what waits until the morning.
 owner: platform
 look-again: 2027-03-25
-needs: [alarms, rollback]
+needs: [alarms, more-alarms, rollback, stop, logs, look-inside]
 ---
 
 # You are on call

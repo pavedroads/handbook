@@ -3,7 +3,7 @@ kind: do
 says: Somebody signed in with an emergency account. The other holder looks whether that was right.
 owner: security
 look-again: 2027-03-25
-needs: [alarms]
+needs: [alarms, more-alarms]
 ---
 
 # Alarm: a strong account was used
