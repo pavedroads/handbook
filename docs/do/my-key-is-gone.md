@@ -13,8 +13,9 @@ Your key is what says yes for you: a security key, or the finger or face sensor 
 ## It may be stolen
 
 1. Tell Security now, at any hour. The page of your team names who is on call.
-2. They put you out everywhere at once, and every yes of yours that was not used yet is asked again.
-3. Go on with step 1 below.
+2. They put you out at once. Your sign-in closes, your keys are gone, and every yes of yours that was not used yet is asked again.
+3. When it is safe, two people let you in again. Somebody from Security reads your line in our list before it comes back, so it takes some minutes. They tell you when you can sign in.
+4. Add a new key, as in step 1 below. Somebody from Security confirms it.
 
 Do not wait until you are sure. Being put out for an hour costs little.
 
