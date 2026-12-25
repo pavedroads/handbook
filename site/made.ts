@@ -15,7 +15,8 @@ export async function made(things: Map<string, Thing>): Promise<Made> {
 
 function whatRuns(things: Map<string, Thing>): Page {
   const all = [...things.values()]
-  const row = (thing: Thing) => `| ${thing.what} | ${thing.runs} | ${thing.seen} |`
+  const day = (runs: string) => `<time datetime="${runs}">${new Date(runs).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>`
+  const row = (thing: Thing) => `| ${thing.what} | ${day(thing.runs!)} | ${thing.seen} |`
   return {
     file: 'look-up/what-runs-today.md', kind: 'look-up', title: 'What runs today', needs: [], says: 'What was seen running, and what is not there yet.',
     madeFrom: { repository: 'handbook', file: 'runs.yaml' },
