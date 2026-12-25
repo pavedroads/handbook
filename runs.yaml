@@ -15,7 +15,7 @@ clusters:
 steps:
   what: A new version gets 10, 50 and 100% of the calls, and goes back by itself when it fails
   runs: 2026-12-25
-  seen: A practice version that failed 4 of 100 calls on purpose went back after 51 seconds. A good one took all the calls, and not one of them failed
+  seen: A practice version that failed 4 of 100 calls on purpose went back after 51 seconds. The first change of an app with customers had a tenth of them one minute after the yes, and all of them after 21 minutes. No call was lost
 stores:
   what: A database, a topic and files for an app, with a login for each component
   runs: 2026-12-25
@@ -27,7 +27,7 @@ build:
 signatures:
   what: The last check, so that the clusters start only what our own build signed and what keeps the rules
   runs: 2026-12-25
-  seen: 29 ways to start something were asked in production. An app with both signatures was let in. An image that nobody signed, one without a yes, one of another app and a shell in a running program were refused, each with a sentence that says what to do. The two other clusters refuse too
+  seen: 29 ways to start something were asked in production. An app with both signatures was let in. An image that nobody signed, one without a yes, one of another app and a shell in a running program were refused, each with a sentence that says what to do. The two other clusters refuse too. Each hour a small program in production tries two forbidden things again, the first time at 06:17
 copies:
   what: Copies of the images of others, signed by us
   runs: 2026-12-25
@@ -81,7 +81,7 @@ passes:
 apps:
   what: The five apps with their real work, and a payment that goes through all of them
   runs: 2026-12-25
-  seen: In staging a made-up café signed up, took three payments and gave a part of one back. In production customers paid, the first file went to the pretend bank, and at 06:00 that bank had exactly what the ledger's book says
+  seen: In production a made-up café signed up, a customer paid £12.50, and £2.50 of it went back. The first file went to the pretend bank, and at 06:00 that bank had exactly what the ledger's book says
 logs:
   what: The lines of an app, with `pave app logs`
   runs: 2026-12-25
@@ -177,7 +177,7 @@ alarms:
 more-alarms:
   what: The other alarms, such as slow calls, a message that waits or a job that did not end
   runs: no
-  so-far: They are written, and tests ring them. Nobody has seen one of them open an issue yet. The one for many blocked calls can't ring today, because the figures do not say whose call was refused
+  so-far: They are written, and tests ring them. Nobody has seen one of them open an issue yet. Two can't ring today. For many blocked calls the figures do not say whose call was refused. For a message that waits, the alarm looks for another name than the messages have
 agent-switch:
   what: Stopping an agent with `pave`, and letting it go on
   runs: 2026-12-25
