@@ -28,6 +28,7 @@ Two commands try it:
 |---|---|
 | `docs/` | the pages, plain Markdown. `docs/nav.yaml` holds their order |
 | `runs.yaml` | what runs today. A page that needs something else says so at its top, by itself. The commands on a page count as well, so nobody has to remember them |
+| `pictures.yaml` | the pictures on the same page: what each one shows, also for people who can't see it, when it was taken, and what is invented in it. The files lie in `docs/pictures/` |
 | `questions.yaml` | 65 questions to ask any platform, our answers, and the test behind each. Its top says how to add a day |
 | `slides/` | the slides: the drawing, the PDF that draw.io made from it, and what we say to each slide |
 | `site/` | puts the site together, and makes the pages that nobody writes by hand: the 65 questions, commands, the API, contracts, types, exit codes, repositories, images, signed statements. `site/wikis.ts` brings in the wikis of our teams, and `site/guests.py` says what may not come with them |

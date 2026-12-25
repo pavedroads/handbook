@@ -5,6 +5,7 @@ import { contractPages } from './contracts.ts'
 import { evidencePages } from './evidence.ts'
 import { lists } from './lists.ts'
 import { readPages, type Page } from './pages.ts'
+import { picturesPart } from './pictures.ts'
 import { questionsPage, readQuestions, withoutLost } from './questions.ts'
 import type { Thing, Things } from './runs.ts'
 import { slidesPage } from './slides.ts'
@@ -28,9 +29,14 @@ function whatRuns(things: Things): Page {
     body: [
       '# What runs today', '',
       'Many pages here were written before the thing they describe was finished. Each of those pages says so at its top. This is the whole list.', '',
-      'Something stands in the first table only after it was seen running, with the day and how.', '',
+      'Something stands in the first table only after it was seen running, with the day and how. [What it looks like](#what-it-looks-like) shows some of it.', '',
       '## It runs', '', '| What | Since | How we saw it |', '|---|---|---|', ...all.filter(thing => thing.runs).map(row), '',
-      '## Not there yet', '', ...all.filter(thing => !thing.runs).map(thing => `- **${thing.what}**${thing.soFar ? `<br>So far: ${thing.soFar}.` : ''}`), ''
+      '## Not there yet', '', ...all.filter(thing => !thing.runs).map(thing => `- **${thing.what}**${thing.soFar ? `<br>So far: ${thing.soFar}.` : ''}`), '',
+      '## What it looks like', '',
+      'Each picture shows a page of the running platform, at the minute that stands below it. We cut it to the part that matters, and changed nothing. The firm, its people and its customers are invented. Click a picture to see it alone.', '',
+      ...picturesPart(),
+      '### An alarm', '',
+      'An alarm has no page of its own. It is an issue on GitHub, such as [the one about messages that waited](https://github.com/pavedroads/payments/issues/8). We had stopped the program that reads them, to hear it ring.', ''
     ].join('\n')
   }
 }

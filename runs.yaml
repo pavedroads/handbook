@@ -1,4 +1,4 @@
-# What runs today, and what does not. The page "What runs today" is made from this file.
+# What runs today, and what does not. The page "What runs today" is made from this file, and its pictures from pictures.yaml.
 # A page names what it leans on with `needs: [...]`. While one of them does not run, the page says so at its top.
 # `runs` is the day on which it was seen running, and `seen` says how. Nobody writes a day because it should work.
 # While something does not run yet, `so-far` says what was tried already.
