@@ -19,9 +19,9 @@ stores:
   runs: 2026-12-25
   seen: A practice app wrote a row, a message and a file on the clusters. Its database was ready after 18 seconds
 signatures:
-  what: The clusters start only what our own build signed
-  runs: 2026-12-25
-  seen: A right signature started, and a wrong version, branch or owner was refused, also without the internet
+  what: The last check, so that the clusters start only what our own build signed and what keeps the rules
+  runs: no
+  so-far: In a trial a right signature started, and a wrong version, branch or owner was refused, also without the internet. It is not switched on for good yet
 copies:
   what: Copies of the images of others, signed by us
   runs: 2026-12-25
@@ -55,6 +55,15 @@ create:
   runs: no
   so-far: Pave took the first wish, and opened the pull request for it on GitHub. No app has come out of it yet
   leans: [pave]
+bring:
+  what: Bringing an app that has code already
+  runs: no
+  so-far: Pave writes into an empty repository only
+  leans: [create]
+custom:
+  what: The type `custom`, and the base `debian-13` for it
+  runs: no
+  so-far: The type is written. The shared build still refuses every base that is not on the list, and `debian-13` is not there yet
 release:
   what: Putting a version live with `pave`
   runs: no
@@ -73,6 +82,9 @@ by-hand:
   what: Going back or stopping by hand, while Pave is silent
   runs: no
   so-far: On the production cluster a practice app was back within two seconds, with a key made for the test. Nobody has a real key yet
+messages:
+  what: A message from Pave when something concerns you
+  runs: no
 people:
   what: Joining, moving and leaving through a line in a file
   runs: no
@@ -103,6 +115,7 @@ agents:
 night:
   what: The nightly run of the tutorial and the paths
   runs: no
+  so-far: Each night a test does the first morning with the code of a new app. What needs Pave or a cluster goes to a stand-in
 domain:
   what: The address pavedroads.dev
   runs: no

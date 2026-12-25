@@ -3,7 +3,7 @@ kind: do
 says: Nothing starts that our own shared build did not make and sign. What to do when it says no.
 owner: security
 look-again: 2027-03-25
-needs: []
+needs: [signatures]
 ---
 
 # SEC-01: only images that carry our signature

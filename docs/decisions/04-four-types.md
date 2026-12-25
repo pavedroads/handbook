@@ -3,7 +3,7 @@ kind: understand
 says: "api, web, worker and job. Everything else is custom, and leaves the path."
 owner: platform
 look-again: 2027-12-24
-needs: []
+needs: [custom]
 ---
 
 # Four types

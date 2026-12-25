@@ -106,8 +106,10 @@ describe('What a contract says is not written again', () => {
     const cards = (await Promise.all([['guardrails', /^rules\/[^/]+\.yaml$/], ['golden-paths', /^paths\/[^/]+\.yaml$/]].map(async ([repository, which]) =>
       Object.keys(await onMain(repository as string)).filter(file => (which as RegExp).test(file)).map(file => `${repository}/${file}`)))).flat().sort()
     assert.deepEqual(shown, cards)
-    const types = [...page('look-up/types.md').body.matchAll(/^\| `([a-z]+)` \|/gm)].map(([, type]) => type)
-    assert.deepEqual(types.sort(), [...words.componentTypes, ...words.resourceTypes].sort())
+    const all: string[] = [...words.componentTypes, ...words.resourceTypes].sort(), { body } = page('look-up/types.md')
+    // Each type stands there twice: what it is for, and which version is new today.
+    assert.deepEqual([...body.matchAll(/^\| `([a-z]+)` \| [^0-9]/gm)].map(([, type]) => type).filter(type => all.includes(type!)).sort(), all)
+    assert.deepEqual([...body.matchAll(/^\| `([a-z]+)` \| \d+\.\d+\.\d+ \|/gm)].map(([, type]) => type).sort(), all)
   })
   test('a link to a made page works on GitHub, and stays inside the site here', () => {
     const at = 'https://pavedroads.github.io/handbook', from = (body: string): Page => ({ file: 'no/x.md', kind: 'look-up', title: 'X', body, says: '', needs: [] })

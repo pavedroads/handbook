@@ -116,6 +116,51 @@ async function repositories(): Promise<Page> {
   }
 }
 
+// ---------------------------------------------------------------- types
+/** What a person has to know to choose one. Versions and sizes come from the type itself, and a type without words here is refused. */
+const runs: Record<string, [starts: string, gets: string]> = {
+  api: ['another program', 'an address, copies, and a share of the calls when a new version comes'], web: ['a person in a browser', 'the same, and it can be opened to the internet'],
+  worker: ['a message', 'one topic to read from, and five tries for each message'], job: ['the clock, or one of us by hand', 'a time, and an alarm when it does not end well'],
+  custom: ['you say', 'one container, started your own way. It leaves the path, so Security agrees. The rules stay on']
+}
+const keeps: Record<string, [holds: string, good: string]> = {
+  database: ['rows that belong together', 'PostgreSQL, one for each app and environment. Nobody else can open it'], topic: ['messages from one part to another', 'the same message can come twice'],
+  files: ['files that have to stay', 'not for what belongs into a row']
+}
+
+async function types(): Promise<Page> {
+  const files = await onMain('golden-paths')
+  // The last line is the newest: a new app begins with it.
+  const newest = Object.values(parse(files['versions.yaml']!, { schema: 'failsafe' }) as Record<string, Record<string, string>>).at(-1)!
+  const behind = Object.entries(newest).map(([type, version]) => {
+    if (!(type in runs) && !(type in keeps)) throw new Error(`golden-paths has a new type, ${type}. Say in site/lists.ts what a person has to know to choose it.`)
+    // The first line of a file says which words of app.yaml it stands behind.
+    const file = Object.keys(files).find(name => name.endsWith(`-${version}.yaml`) && name.startsWith('types/') && files[name]!.split('\n')[0]!.includes(code(type)))
+    if (!file) throw new Error(`versions.yaml in golden-paths names ${type} ${version}, and no file in types/ says that it stands behind ${type}`)
+    return { type, version, file, text: files[file]! }
+  })
+  /** The three sizes as they stand in the type: 'memory: ${{"small": "384Mi", ...}[...size]}'. The last one of a kind is the most that it may take. */
+  const sizes = (type: string, what: 'cpu' | 'memory') => {
+    const found = [...behind.find(one => one.type === type)!.text.matchAll(new RegExp(`^ *${what}: '\\$\\{(\\{.+?\\})\\[environmentConfigs\\.size\\]`, 'gm'))].at(-1)
+    if (!found) throw new Error(`types/ in golden-paths does not say any more how much ${what} each size of ${type} gets`)
+    return JSON.parse(found[1]!) as Record<string, string>
+  }
+  const cpu = (text: string) => text.endsWith('m') ? `${Number(text.slice(0, -1)) / 10}% of a core` : `${text} core${text === '1' ? '' : 's'}`, memory = (text: string) => text.replace(/(M|G)i$/, ' $1B')
+  const rows = (words: typeof runs) => Object.entries(words).map(([type, [first, second]]) => [code(type), first, second])
+  return {
+    file: 'look-up/types.md', kind: 'look-up', title: 'Types', says: 'Five types for a part that runs, and three for what it keeps.', needs: ['create', 'custom'], madeFrom: { repository: 'golden-paths', file: 'versions.yaml' },
+    body: ['# Types', '', 'A type says what a part of your app is, and the platform then knows how to run it. A type is for good. To change it, add a new part and take the old one out.', '',
+      '## Parts that run', '', 'Ask: who starts the work?', '', ...table(['Type', 'Who starts the work', 'It gets'], rows(runs)),
+      '## What it keeps', '', ...table(['Type', 'For', 'Good to know'], rows(keeps)),
+      '## Sizes', '', 'You choose a word and never a number. A part may take more computing time than this while nobody else needs it, but never more memory.', '',
+      ...table(['Size', 'Computing time', 'Memory of a part', 'Memory of a database'], Object.keys(sizes('api', 'cpu')).map(size => [code(size), cpu(sizes('api', 'cpu')[size]!), memory(sizes('api', 'memory')[size]!), memory(sizes('database', 'memory')[size]!)])),
+      '## If you write nothing else', '', 'Everything is `small`. Development and staging have one copy, production has two. A `job` has no copies: it runs once each time.', '',
+      `Every key of the file, with what it takes, stands in the contract [app.yaml](../schemas/app-file/v1/index.md).`, '',
+      '## Which version is new today', '', 'A new app begins with these. An app that exists moves when its team takes a new line in its `ci.yml`, and not before.', '',
+      ...table(['Type', 'Version', 'What stands behind it'], behind.map(({ type, version, file }) => [code(type), version, `[${file.slice('types/'.length)}](https://github.com/pavedroads/golden-paths/blob/main/${file})`]))].join('\n')
+  }
+}
+
 // ---------------------------------------------------------------- images
 async function images(): Promise<Page> {
   const files = await onMain('images')
@@ -157,4 +202,4 @@ export async function withFacts(page: Page): Promise<Page> {
   return { ...page, body: page.body.replace(line, (card.kind === 'Rule' ? ruleFacts(card) : pathFacts(card)).join('\n').trimEnd()) }
 }
 
-export const lists = async (): Promise<Page[]> => [commandPage(await commandList()), exitCodes(), addresses(), await repositories(), await images()]
+export const lists = async (): Promise<Page[]> => [commandPage(await commandList()), exitCodes(), addresses(), await types(), await repositories(), await images()]
