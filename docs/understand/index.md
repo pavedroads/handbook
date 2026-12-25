@@ -19,3 +19,4 @@ These pages give reasons. They hold no steps, so nothing here has to be learned 
 - [Security in one page](security-in-one-page.md): what an engineer has to know
 - [When something of ours is down](when-something-is-down.md)
 - [How far an agent may go](agents.md)
+- [Decisions](../decisions/index.md): what we chose, and what we turned down
