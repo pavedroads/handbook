@@ -328,7 +328,7 @@ questions:
     answer: Yes to both. A copy of Pave's database goes to another place all the time, and we have put one back to see that it works.
     page: understand/when-something-is-down.md
     test: The newest backup becomes a second database, and both hold the same records.
-    seen: The copy came back as a second database in 49 seconds, up to the last change, and each table had as many rows as the first one. When the machine went off and on, Pave answered after 37 seconds, with all its records.
+    seen: The copy came back as a second database in 49 seconds, up to the last change, and each table had as many rows as the first one. When the machine went off and on, Pave answered after 37 seconds, with all its records. At a later restart somebody had said yes one second before the stop, and after the start the work went on.
     needs: [pave, stores]
     passed: 2026-12-25
 
@@ -428,7 +428,7 @@ questions:
     page: alarms/many-blocked-calls.md
     test: A practice app knocks on many closed doors. An alarm names it, and calls its team and Security.
     passed: no
-    built: The doors were tried and hold. What to do when an app knocks on many of them is written down. The alarm can't ring today. Three programs knocked on about 200 closed doors in a minute, and nobody was called.
+    built: The doors were tried and hold. What to do when an app knocks on many of them is written down. At first the alarm could not ring. Three programs knocked on about 200 closed doors in a minute, and nobody was called. Now it can. Its first ring was for nothing, and that is mended. Nobody has tried it yet with an app that really knocks.
 
   F6:
     question: Who may let a rule wait, for what exactly, and does it end by itself?
