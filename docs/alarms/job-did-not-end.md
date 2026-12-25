@@ -14,7 +14,7 @@ needs: [alarms]
 
 1. See what became of it:
 
-    <!-- try: run -->
+    <!-- try: run, as chloe-dubois -->
     ```console
     $ pave app status payouts
     $ pave app logs payouts --env production
@@ -22,7 +22,7 @@ needs: [alarms]
 
 2. **It failed or never started:** start it again. It uses the same key as the missed run, so nothing is sent twice.
 
-    <!-- try: run -->
+    <!-- try: run, as chloe-dubois -->
     ```console
     $ pave app start payouts/payout-file --reason "The run of 02:30 failed"
     ```

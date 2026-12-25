@@ -22,7 +22,7 @@ A team can start with one person. That person leads it and is its first approver
 4. A minute later you have a team on GitHub, a board and a wiki with five pages to begin with.
 5. Add your people:
 
-    <!-- try: run -->
+    <!-- try: run, as ines-carvalho -->
     ```console
     $ pave team add a-real-account --team merchants --role engineer
     ```

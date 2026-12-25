@@ -1,4 +1,4 @@
-# On each pull request: the pages, their links at both addresses, the language and the drawings.
+# On each pull request: the pages, every command on them, their links at both addresses, the language, and a look with a real browser.
 name: ci
 on:
   pull_request:
@@ -26,3 +26,7 @@ jobs:
       - run: npm run tools
       - run: npm run types
       - run: npm test
+      # With the Chrome that the runner has.
+      - run: npm run build
+      - run: node --test --test-reporter=spec test/browser/look.test.ts
+        env: {CHANNEL: chrome}

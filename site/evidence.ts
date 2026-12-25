@@ -65,7 +65,7 @@ function page(name: string, { title, says, needs, facts, parts = [], examples = 
     '| You may ask | The answer |', '|---|---|', `| Who signs it | ${signs} |`, `| Where it lies | ${lies} |`, `| How long it counts | ${counts} |`, `| Who asks for it | ${asks} |`, `| Its type | \`${types[name]}\` |`, '',
     ...more.slice(0, parts.length ? 2 : more.length),
     ...parts.flatMap(([heading, place]) => tablesOf(schema, place, heading)),
-    ...examples.flatMap(([heading, file]) => [`## ${heading}`, '', '```json', readFileSync(join(specs, `contracts/evidence/v1/examples/${file}.json`), 'utf8').trimEnd(), '```', '']),
+    ...examples.flatMap(([heading, file]) => [`## ${heading} { data-search-exclude }`, '', '```json', readFileSync(join(specs, `contracts/evidence/v1/examples/${file}.json`), 'utf8').trimEnd(), '```', '']),
     ...(parts.length ? more.slice(2) : []),
     ...(parts.length ? ['## For programs', '', `The same as JSON Schema: [${name}.schema.json](../../../schemas/evidence/v1/${name}.schema.json). [specs](https://github.com/pavedroads/specs) also has a function that says why a statement does not count.`, ''] : [])
   ]

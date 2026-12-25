@@ -14,7 +14,7 @@ needs: [alarms]
 
 1. See what it tried to reach:
 
-    <!-- try: run -->
+    <!-- try: run, as chloe-dubois -->
     ```console
     $ pave app logs payouts --env production
     ```

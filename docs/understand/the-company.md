@@ -34,12 +34,12 @@ A buddy team reads changes when nobody of the own team can. It is how somebody w
 
 ## Where £20 go
 
-![A guest pays £20 for lunch. £0.30 stay with the firm, and £19.70 go to the café.](../drawings/payment.svg){ .wide }
+![A guest pays £20 for lunch. £0.33 stay with the firm, and £19.67 go to the café.](../drawings/payment.svg){ .wide }
 
 1. A guest pays £20 in a café, on the page of the card processor. **The card number never reaches us.** We get a token, which is worth nothing to a thief.
 2. `payments` writes down that the payment is good, and tells `ledger`.
-3. `ledger` books two lines that belong together: £0.30 are ours, £19.70 belong to the café. It never changes a line. A mistake is put right with a new one.
+3. `ledger` books two lines that belong together: £0.33 are ours, £19.67 belong to the café. We take 1.4% and 5 pence of each payment. It never changes a line. A mistake is put right with a new one.
 4. At half past two in the night `payouts` asks `ledger` what each café is owed, and sends one file to the bank.
-5. In the morning the café sees £19.70 on its page.
+5. In the morning the café sees £19.67 on its page.
 
 The money of the cafés is never ours, not for one night. The law asks us to keep it apart and to compare our books with the bank every day. That is why `ledger` is critical and gets the strictest care.

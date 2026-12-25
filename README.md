@@ -17,7 +17,10 @@ $ npm run build
 $ npm run serve       # then open http://127.0.0.1:8123/handbook/
 ```
 
-`npm test` builds the site for both addresses and follows every link. It also looks at the language, and at the promise that a page never shows what does not run.
+Two commands try it:
+
+- `npm test` builds the site for both addresses and follows every link. It runs every command that stands on a page, the real `pave` against a stand-in of the platform. It also looks at the language.
+- `npm run look` opens every page in a real browser: phone and big screen, light and dark, and with the keyboard only. It opens no window. Get the browser once, with `npx playwright-core install chromium-headless-shell`.
 
 ## What is where
 
@@ -25,7 +28,7 @@ $ npm run serve       # then open http://127.0.0.1:8123/handbook/
 |---|---|
 | `docs/` | the pages, plain Markdown. `docs/nav.yaml` holds their order |
 | `runs.yaml` | what runs today. A page that needs something else says so at its top, by itself |
-| `site/` | puts the site together, and makes the pages that nobody writes by hand |
+| `site/` | puts the site together, and makes the pages that nobody writes by hand: commands, contracts, exit codes, repositories, images, signed statements |
 | `drawings/` | the program that draws. `npm run drawings` writes the pictures |
 | `parts/` | the few parts of Zensical's look that we changed |
 

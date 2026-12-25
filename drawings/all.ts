@@ -1,7 +1,7 @@
 // Every drawing of the handbook. `npm run drawings` writes them to docs/drawings/.
 import { arrow, box, drawing, frame, words } from './kit.ts'
 
-const payment = drawing(960, 330, 'A guest pays £20 on the page of the card processor. payments writes it down, ledger books £0.30 for us and £19.70 for the café, and payouts sends the £19.70 to the café in the night.', [
+const payment = drawing(960, 330, 'A guest pays £20 on the page of the card processor. payments writes it down, ledger books £0.33 for us and £19.67 for the café, and payouts sends the £19.67 to the café in the night.', [
   box(10, 40, 150, 92, 'plain', 'A guest', ['pays £20', 'for lunch']),
   arrow([[160, 86], [198, 86]]),
   box(200, 40, 190, 92, 'grey', 'Card processor', ['sees the card number', 'We never do']),
@@ -10,14 +10,14 @@ const payment = drawing(960, 330, 'A guest pays £20 on the page of the card pro
   arrow([[620, 86], [678, 86]]),
   box(680, 40, 270, 92, 'gold', 'ledger', ['writes every movement down', 'and never changes a line']),
   arrow([[750, 132], [750, 188]]), arrow([[880, 132], [880, 188]]),
-  box(660, 190, 150, 70, 'gold', '£0.30', ['is ours']),
-  box(820, 190, 130, 70, 'green', '£19.70', ['is the café\'s']),
+  box(660, 190, 150, 70, 'gold', '£0.33', ['is ours']),
+  box(820, 190, 130, 70, 'green', '£19.67', ['is the café\'s']),
   arrow([[885, 260], [885, 296], [622, 296]]),
   box(450, 250, 170, 70, 'green', 'payouts', ['at 02:30, one file']),
   arrow([[450, 285], [392, 285]]),
   box(200, 250, 190, 70, 'grey', 'Bank', ['moves the money']),
   arrow([[200, 285], [162, 285]]),
-  box(10, 250, 150, 70, 'plain', 'The café', ['has £19.70'])
+  box(10, 250, 150, 70, 'plain', 'The café', ['has £19.67'])
 ])
 
 const clusters = drawing(960, 640, 'GitHub holds code, lists and wishes. The platform cluster runs Pave, the sign-in, the portal and OpenRiti. The non-production cluster runs development and staging, the production cluster runs what customers use. The approval machine stands apart. All of them ask outwards, and nothing calls into them.', [
@@ -43,7 +43,7 @@ const clusters = drawing(960, 640, 'GitHub holds code, lists and wishes. The pla
   words(480, 610, 'The clusters ask, and nobody calls into them. What has no door can not be left open.', { kind: 's', note: true, middle: true })
 ])
 
-const step = (n: number, x: number, tone: Parameters<typeof box>[4], title: string, lines: string[]) => box(x, 20, 124, 128, tone, title, lines)
+const step = (n: number, x: number, tone: Parameters<typeof box>[4], title: string, lines: string[]) => box(x, 20, 124, 128, tone, title, lines, { small: true })
 const change = drawing(960, 300, 'The way of a change: your desk, pull request, build, development, staging, a yes, production. It goes back from production in under five minutes, by one person or by itself.', [
   step(1, 10, 'plain', 'Your desk', ['pave app', 'check']),
   step(2, 146, 'grey', 'Pull request', ['tests, rules,', 'and a', 'colleague']),
@@ -76,13 +76,13 @@ const takesOver = drawing(960, 330, 'The new version gets no calls, then 10%, th
 
 const twoLocks = drawing(960, 330, 'Production starts an image only when two signatures fit. The build record comes from the shared build on GitHub. The permit comes from the approval machine, after a person said yes. The last check in production compares both at every start.', [
   box(10, 20, 270, 116, 'grey', '1. The build record', ['signed by our shared build:', 'from main of this repository,', 'by our own workflow']),
-  box(10, 194, 270, 116, 'purple', '2. The permit', ['signed by the approval machine', 'after a person said yes: this app,', 'this image, in production']),
+  box(10, 194, 270, 116, 'purple', '2. The permit', ['by the approval machine:', 'a person agreed to this app,', 'this image, in production']),
   arrow([[280, 78], [372, 78], [372, 140], [418, 140]]), arrow([[280, 252], [372, 252], [372, 190], [418, 190]]),
   box(420, 100, 240, 130, 'dark', 'The last check', ['in the production cluster,', 'at every start,', 'also without the internet']),
-  arrow([[660, 140], [742, 140], [742, 78], [778, 78]]), arrow([[660, 190], [742, 190], [742, 252], [778, 252]]),
-  words(700, 128, 'both', { kind: 's', note: true, middle: true }), words(700, 212, 'one', { kind: 's', note: true, middle: true }),
-  box(780, 36, 170, 84, 'green', 'It starts', ['and gets 10%', 'of the calls']),
-  box(780, 210, 170, 84, 'red', 'It does not start', ['and Security', 'is called'])
+  arrow([[660, 140], [716, 140], [716, 78], [746, 78]]), arrow([[660, 190], [716, 190], [716, 252], [746, 252]]),
+  words(688, 128, 'both', { kind: 's', note: true, middle: true }), words(688, 212, 'one', { kind: 's', note: true, middle: true }),
+  box(748, 36, 202, 84, 'green', 'It starts', ['and gets 10%', 'of the calls']),
+  box(748, 210, 202, 84, 'red', 'It does not start', ['and Security', 'is called'])
 ])
 
 export const drawings: Record<string, string> = { payment, clusters, change, 'takes-over': takesOver, 'two-locks': twoLocks }

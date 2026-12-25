@@ -12,7 +12,7 @@ You may pause an app of your team, or any app while you are on call. You need no
 
 1. Stop it. All data stays:
 
-    <!-- try: run -->
+    <!-- try: run, as chloe-dubois -->
     ```console
     $ pave app pause payouts/payout-file --reason "The bank asks us to wait"
     ```
@@ -23,14 +23,14 @@ You may pause an app of your team, or any app while you are on call. You need no
 
 3. Start it again. One person of the team is enough:
 
-    <!-- try: run -->
+    <!-- try: run, as chloe-dubois -->
     ```console
     $ pave app resume payouts/payout-file --reason "The bank is ready"
     ```
 
 ## A job that failed or was missed
 
-<!-- try: run -->
+<!-- try: run, as chloe-dubois -->
 ```console
 $ pave app start payouts/payout-file --reason "The run of last night failed"
 ```

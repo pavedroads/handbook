@@ -25,7 +25,7 @@ const style = [
   `.d{${names(light, wire.light)}font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}`,
   `@media (prefers-color-scheme:dark){.d:not([data-page]){${names(dark, wire.dark)}}}`,
   `[data-md-color-scheme="slate"] .d{${names(dark, wire.dark)}}`,
-  '.d text{font-size:16px}.d .t{font-weight:700;font-size:18px}.d .s{font-size:15px}.d .b{font-weight:700}',
+  '.d text{font-size:16px}.d .t{font-weight:700;font-size:18px}.d .s{font-size:15px}.d .b{font-weight:700;font-size:15px}',
   '.d .w{stroke:var(--d-wire);stroke-width:2.5;fill:none}.d .h{fill:var(--d-wire)}.d .dash{stroke-dasharray:7 6}',
   ...Object.keys(light).map(tone => `.d .${tone}{fill:var(--d-${tone});stroke:var(--d-${tone}-edge)}.d .${tone}-t{fill:var(--d-${tone}-title)}.d .${tone}-n{fill:var(--d-${tone}-note)}`)
 ].join('\n')
@@ -36,9 +36,9 @@ const safe = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&l
 export const words = (x: number, y: number, text: string, { tone = 'plain' as Tone, kind = '', note = false, middle = false } = {}) =>
   `<text x="${x}" y="${y}" class="${kind ? `${kind} ` : ''}${tone}-${note ? 'n' : 't'}"${middle ? ' text-anchor="middle"' : ''}>${safe(text)}</text>`
 
-/** A box with a title and some lines below it. The browser test sees to it that the words stay inside. */
+/** A box with a title and some lines below it. The browser test sees to it that the words stay inside, also with the wide letters of another computer. */
 export function box(x: number, y: number, w: number, h: number, tone: Tone, title: string, lines: string[] = [], { middle = false, small = false } = {}) {
-  const at = middle ? x + w / 2 : x + 14
+  const at = middle ? x + w / 2 : x + (small ? 10 : 14)
   const top = middle && !lines.length ? y + h / 2 + 6 : y + (small ? 24 : 30)
   return `<g class="box"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" stroke-width="1.5" class="${tone}"/>`
     + words(at, top, title, { tone, kind: small ? 'b' : 't', middle })

@@ -1,5 +1,6 @@
 // Every example on a page says, in a comment before it, how it is tried:
-//   try: run                              each command runs, the real one, against a stand-in of Pave, and has to end well
+//   try: run                              each command runs, the real one, against the stand-in of Pave in specs, and has to end well
+//   try: run, as marta-nowak              the same, but not as Leila, who is an engineer in Checkout
 //   try: run, and answer --purpose "..."  the same, and these are the answers to what Pave asks
 //   try: run, exit 6                      the page shows a no, so the command has to end with this code
 //   try: read, because ...                the command can't run here, so only its words and flags are checked
@@ -12,6 +13,7 @@ import { join } from 'node:path'
 import { describe, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { checkFile, readCompany } from '@pavedroads/specs'
+import { StandIn } from '@pavedroads/specs/stand-in'
 import { parse, stringify } from 'yaml'
 import { commandList } from '../site/lists.ts'
 import { folderOf } from '../site/on-main.ts'
@@ -19,7 +21,7 @@ import { readPages } from '../site/pages.ts'
 
 type Example = { page: string, at: string, how: string, text: string }
 
-const forms = /^(run(, and answer --.+|, exit \d+)?|read, because .+|app check, with \S+ in place of \S+|lines of (app-file( of \S+)?|team-file)|shown, because .+)$/
+const forms = /^(run(, as [a-z-]+)?(, and answer --.+|, exit \d+)?|read, because .+|app check, with \S+ in place of \S+|lines of (app-file( of \S+)?|team-file)|shown, because .+)$/
 const company: Record<string, string> = readCompany(fileURLToPath(new URL('company', import.meta.resolve('@pavedroads/specs'))))
 
 const examplesOf = (page: string, body: string): Example[] => [...body.matchAll(/(?:^ *<!-- try: ([^\n]*?) -->\n)?^( *)```\w*\n([\s\S]*?)\n *```$/gm)].map(found => ({
@@ -32,7 +34,7 @@ const words = (line: string) => [...line.matchAll(/"([^"]*)"|(\S+)/g)].map(found
 
 const { read } = await commandList()
 const pave = await folderOf('pave')
-const [{ platform }, { compared }, { readApp }] = await Promise.all(['test/help.ts', 'do/check.ts', 'app-file.ts'].map(file => import(`${pave}/command/${file}`)))
+const [{ platform }, { people }, { compared }, { readApp }] = await Promise.all(['test/help.ts', 'test/stand-in.ts', 'do/check.ts', 'app-file.ts'].map(file => import(`${pave}/command/${file}`)))
 
 describe('Every example is run', () => {
   test('each one says how it is tried', () => {
@@ -45,20 +47,24 @@ describe('Every example is run', () => {
   })
 
   test('each command runs against the stand-in of Pave, and ends as the page says', { timeout: 60_000 }, async t => {
-    const pages = Map.groupBy(examples.filter(({ how }) => how.startsWith('run')), ({ page }) => page)
+    // The pages of the first day are one story: what is made on the second is used on the fifth.
+    const pages = Map.groupBy(examples.filter(({ how }) => how.startsWith('run')), ({ page }) => page.startsWith('learn/') ? 'learn' : page)
     const wrong = await Promise.all([...pages].map(async ([, some]) => {
-      const { it, pave, write } = await platform(t)
+      const { it, pave, write } = await platform(t), api = new StandIn()
+      // The sign-in is the one of the command's own tests. What Pave answers comes from the contract.
+      it.pave = (request: { method: string, headers: Record<string, string> }, url: URL, text: string) => api.answer({ method: request.method, path: url.pathname + url.search, headers: request.headers, body: text ? JSON.parse(text) : undefined })
       write('app.yaml', begun)
-      const signedIn = await pave('login')
-      assert.equal(signedIn.exit, 0, signedIn.err)
-      const lines = some.flatMap(example => typed(example).map(line => ({ example, line })))
-      // The stand-in knows the apps of the slides. An app that this page makes answers as refunds does.
-      for (const { line } of lines) for (const what of ['', '/releases', '/logs']) {
-        const name = /^app create (\S+)/.exec(line)?.[1] ?? /(practice-\S+)/.exec(line)?.[1]
-        if (name) it.says[`GET /v1/apps/${name}${what}`] = () => it.look(`/v1/apps/refunds${what}`, new URLSearchParams(), 'leila-haddad')
+      const signIn = async (person: string) => {
+        people[person] ??= { name: person, groups: [] }
+        it.person = person
+        const { exit, err } = await pave('login')
+        assert.equal(exit, 0, err)
       }
+      const lines = some.flatMap(example => typed(example).map(line => ({ example, line })))
       const bad: string[] = []
       for (const { example: { at, how }, line } of lines) {
+        const person = /^run, as ([a-z-]+)/.exec(how)?.[1] ?? 'leila-haddad'
+        if (it.person !== person || line === lines[0]!.line) await signIn(person)
         const wanted = Number(/exit (\d+)/.exec(how)?.[1] ?? 0), answers = /and answer (.+)/.exec(how)?.[1] ?? ''
         const { exit, out, err } = await pave(`${line} ${answers}`.trim())
         // 10 is "accepted, and not ready yet": a good end as well.

@@ -7,7 +7,8 @@ import { parse } from 'yaml'
 import type { Page } from './pages.ts'
 
 type Schema = Record<string, any>
-type At = { schema: Schema, file: string }
+/** A schema, the file it stands in, and the whole document that a "#" in it speaks of. */
+type At = { schema: Schema, file: string, whole: Schema }
 type Table = { title: string, about?: string, rows: string[], notes: string[] }
 
 /** Where the package of specs lies. */
@@ -38,29 +39,29 @@ const titles: Record<string, [string, string]> = {
 export const contracts = () => readdirSync(folder).filter(name => readdirSync(join(folder, name)).includes('v1')).sort()
 
 /** Follows "$ref" to where the words stand. What stands beside it wins. */
-function follow({ schema, file }: At): At {
-  if (!schema.$ref) return { schema, file }
+function follow({ schema, file, whole }: At): At {
+  if (!schema.$ref) return { schema, file, whole }
   const [to, place] = schema.$ref.split('#') as [string, string]
-  const there = to ? join(dirname(file), to) : file
-  const found = place.split('/').slice(1).reduce((at: Schema, key) => at[key], read(there))
+  const there = to ? join(dirname(file), to) : file, all = to ? read(there) : whole
+  const found = place.split('/').slice(1).reduce((at: Schema, key) => at[key], all)
   const { $ref, ...own } = schema
-  const deeper = follow({ schema: found, file: there })
-  return { schema: { ...deeper.schema, ...own }, file: deeper.file }
+  const deeper = follow({ schema: found, file: there, whole: all })
+  return { ...deeper, schema: { ...deeper.schema, ...own } }
 }
 
 const code = (text: unknown) => `\`${String(text)}\``
 /** Words of a contract inside a table. Whatever has the look of YAML becomes code, and no letter of it is read as Markdown. */
-const cell = (text: string) => text.replaceAll('\n', ' ').split(/(`[^`]*`)/).map(part => part.startsWith('`') ? part
+export const cell = (text: string) => text.replaceAll('\n', ' ').split(/(`[^`]*`)/).map(part => part.startsWith('`') ? part
   : part.replace(/\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|\[[^\]]*\]/g, code).split(/(`[^`]*`)/).map(one => one.startsWith('`') ? one : one.replace(/[*_\\]/g, '\\$&').replaceAll('<', '&lt;')).join('')).join('').replaceAll('|', '\\|')
 
 /** The answer for a mistake holds what is right: "{key} takes a share, such as 99.9%." becomes "a share, such as 99.9%". */
 const fromSay = (say: string, key: string) => say.replaceAll('{key}', key).replace(/^\S+ takes /, '').replace(/^[\w{}./-]+: /, '').replace(/^write /, '').replace(/\.$/, '').replaceAll('{value}', '...')
 
 function takes(at: At, key: string): string {
-  const { schema, file } = follow(at)
+  const { schema, ...where } = follow(at)
   if ('const' in schema) return code(schema.const)
   if (schema.enum) return schema.enum.map(code).join(', ')
-  if (schema.items && !schema.say) return `a list: ${takes({ schema: schema.items, file }, key)}`
+  if (schema.items && !schema.say) return `a list: ${takes({ schema: schema.items, ...where }, key)}`
   if (schema.say) return fromSay(schema.say, key)
   if (schema.if || schema.oneOf || schema.anyOf) return 'one value, or one for each tier'
   if (schema.properties || schema.additionalProperties) return 'more keys, see below'
@@ -77,8 +78,8 @@ const below = (title: string, key: string) => {
 
 /** One table for the file itself, and one for each block inside it. */
 function tables(at: At, title: string, out: Table[] = [], seen = new Set<string>()): Table[] {
-  const { schema, file } = follow(at)
-  const mark = `${file}#${JSON.stringify(schema).slice(0, 400)}`
+  const { schema, ...where } = follow(at)
+  const mark = `${where.file}#${JSON.stringify(schema).slice(0, 400)}`
   if (seen.has(mark)) return out
   seen.add(mark)
   const must = new Set<string>(schema.required ?? [])
@@ -87,25 +88,25 @@ function tables(at: At, title: string, out: Table[] = [], seen = new Set<string>
   if (properties.length || schema.allOf) {
     const table: Table = { title, about: schema.description, rows: [], notes: [] }
     for (const [key, value] of properties) {
-      const own = follow({ schema: value, file })
-      table.rows.push(`| ${code(key)} | ${must.has(key) ? 'yes' : ''} | ${cell(own.schema.description ?? '')} | ${cell(takes({ schema: value, file }, key))} |`)
+      const own = follow({ schema: value, ...where })
+      table.rows.push(`| ${code(key)} | ${must.has(key) ? 'yes' : ''} | ${cell(own.schema.description ?? '')} | ${cell(takes({ schema: value, ...where }, key))} |`)
       if (own.schema.properties || typeof own.schema.additionalProperties === 'object' || own.schema.items?.properties || own.schema.items?.$ref) inside.push([own, below(title, key)])
     }
     out.push(table)
     for (const { if: when, then } of schema.allOf ?? []) {
       const type = when?.properties?.type, which = type ? [type.const ?? type.enum].flat().map(code).join(' or ') : ''
-      const rest = then && follow({ schema: then, file })
+      const rest = then && follow({ schema: then, ...where })
       if (!which || !rest) continue
       if (rest.schema.properties && Object.values<Schema>(rest.schema.properties).some(value => value.description || value.$ref)) tables(rest, `${title} with the type ${which.replaceAll('`', '')}`, out, seen)
       if (rest.schema.required) table.notes.push(`With the type ${which} these have to be there too: ${rest.schema.required.map(code).join(', ')}.`)
     }
   }
   if (typeof schema.additionalProperties === 'object') {
-    const own = follow({ schema: schema.additionalProperties, file })
+    const own = follow({ schema: schema.additionalProperties, ...where })
     if (own.schema.properties || own.schema.allOf) inside.push([own, below(title, 'NAME')])
   }
   if (schema.items && typeof schema.items === 'object') {
-    const own = follow({ schema: schema.items, file })
+    const own = follow({ schema: schema.items, ...where })
     if (own.schema.properties) inside.push([own, `${title}, each entry`])
   }
   for (const [own, name] of inside) tables(own, name, out, seen)
@@ -119,9 +120,14 @@ const show = ({ title, about, rows, notes }: Table, top: string) => [
 
 /** The tables of one schema, or of one part of it, below a heading. */
 export function tablesOf(file: string, part: string, heading: string): string[] {
-  const at = { schema: part ? { $ref: `#/$defs/${part}` } : read(join(specs, file)), file: join(specs, file) }
-  const [first, ...rest] = tables(at, '')
-  return [`## ${heading}`, '', ...show({ ...first!, about: undefined }, '').slice(2), ...rest.flatMap(table => show(table, ''))]
+  const whole = read(join(specs, file))
+  return tablesOfSchema(whole, part, `## ${heading}`, join(specs, file))
+}
+
+/** The same for a schema that stands in no file of its own, such as one of Pave's API. */
+export function tablesOfSchema(whole: Schema, part: string, heading: string, file = ''): string[] {
+  const [first, ...rest] = tables({ schema: part ? { $ref: `#/$defs/${part}` } : whole, file, whole }, '')
+  return [heading, '', ...(first ? show({ ...first, about: undefined }, '').slice(2) : []), ...rest.flatMap(table => show(table, ''))]
 }
 
 /** The first good file of each kind in the example company. */
@@ -142,6 +148,7 @@ function best(contract: string): [string, string][] {
   return [['refunds/app.yaml', readFileSync(join(specs, 'company/refunds/app.yaml'), 'utf8')]]
 }
 
+// Examples and mistakes stay out of the search. Whoever looks for "payout file" wants the page that helps, not the tenth example that names it.
 function page(contract: string): Page {
   const [title, says] = titles[contract] ?? []
   if (!title || !says) throw new Error(`The contract ${contract} of specs has no title for its page. Add it to site/contracts.ts.`)
@@ -149,21 +156,21 @@ function page(contract: string): Page {
   const files = readdirSync(home).filter(name => name.endsWith('.schema.json')).sort()
   const body = [`# ${title}`, '', says, '']
   const shown = best(contract)
-  if (shown.length) body.push('## Example', '', ...shown.flatMap(([file, text]) => [`From the invented company, \`${file}\`:`, '', '```yaml', text.trimEnd(), '```', '']))
+  if (shown.length) body.push('## Example { data-search-exclude }', '', ...shown.flatMap(([file, text]) => [`From the invented company, \`${file}\`:`, '', '```yaml', text.trimEnd(), '```', '']))
   for (const name of files) {
     const schema = read(join(home, name))
     if (schema.description && files.length > 1) body.push(`## ${schema.title}`, '', schema.description, '')
     else body.push('## Every key', '', ...(schema.description ? [schema.description, ''] : []))
     if (contract === 'common') {
-      body.push('| Form | It takes |', '|---|---|', ...Object.keys(schema.$defs).map(key => `| ${code(key)} | ${cell(takes({ schema: { $ref: `#/$defs/${key}` }, file: join(home, name) }, key))} |`), '')
+      body.push('| Form | It takes |', '|---|---|', ...Object.keys(schema.$defs).map(key => `| ${code(key)} | ${cell(takes({ schema: { $ref: `#/$defs/${key}` }, file: join(home, name), whole: schema }, key))} |`), '')
       continue
     }
-    const all = tables({ schema, file: join(home, name) }, '')
+    const all = tables({ schema, file: join(home, name), whole: schema }, '')
     if (all[0] && !all[0].title) delete all[0].about
     body.push(...all.flatMap(table => show(table, 'At the top of the file')))
   }
   const wrong = readdirSync(home).includes('mistakes.yaml') ? (parse(readFileSync(join(home, 'mistakes.yaml'), 'utf8')) as { what: string, says?: string[] }[]).filter(one => one.says?.length) : []
-  if (wrong.length) body.push('## What people get wrong', '', 'Each of these is a test. The answer comes with the line.', '', '| What somebody wrote | What they read |', '|---|---|', ...wrong.map(({ what, says = [] }) => `| ${cell(what)} | ${cell(says.map(one => one.replace(/^line \d+: /, '')).join(' '))} |`), '')
+  if (wrong.length) body.push('## What people get wrong { data-search-exclude }', '', 'Each of these is a test. The answer comes with the line.', '', '| What somebody wrote | What they read |', '|---|---|', ...wrong.map(({ what, says = [] }) => `| ${cell(what)} | ${cell(says.map(one => one.replace(/^line \d+: /, '')).join(' '))} |`), '')
   body.push('## For programs', '', `The same as JSON Schema: ${files.map(name => `[${name}](${name})`).join(', ')}. The address of this page does not change while the version is \`v1\`.`, '')
   return { file: `schemas/${contract}/v1/index.md`, kind: 'look-up', title, says, needs: [], madeFrom: { repository: 'specs', file: `contracts/${contract}/v1/${files[0] ?? ''}` }, body: body.join('\n') }
 }
