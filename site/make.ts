@@ -30,7 +30,8 @@ export function onTop(page: Page): Record<string, string> {
     title: page.title.replaceAll('`', ''),
     description: page.says,
     kind: page.kind,
-    kind_says: kinds[page.kind],
+    // The front page leads to all four kinds, and is none of them.
+    kind_says: page.file === 'index.md' ? '' : kinds[page.kind],
     edit: `${github}/${repository}/edit/main/${file}`,
     edit_says: page.madeFrom ? `Change the file behind this page: ${file} in ${repository}` : 'Change this page',
     report: `${github}/handbook/issues/new?${report}`,

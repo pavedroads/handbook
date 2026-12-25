@@ -90,6 +90,14 @@ describe('With the keyboard only', () => {
     const here = label ?? active, box = here.getBoundingClientRect(), look = getComputedStyle(here)
     return { says: (active.getAttribute('aria-label') || active.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60), tag: active.tagName, seen: box.width > 1 && box.height > 1 && box.bottom > 0 && box.top < innerHeight, marked: look.outlineStyle !== 'none' || look.boxShadow !== 'none' }
   })
+  test('a page says of which kind it is, and the front page is none of the four', async () => {
+    const { page, end } = await tab()
+    await page.goto(at)
+    assert.equal(await page.locator('p.kind').count(), 0)
+    await page.goto(`${at}do/add-a-database/`)
+    assert.equal(await page.locator('p.kind').textContent(), 'Do')
+    await end()
+  })
   test('the first key leads past the menu, and every stop can be seen', async () => {
     const { page, end } = await tab()
     await page.goto(at)
