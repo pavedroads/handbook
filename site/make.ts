@@ -53,7 +53,7 @@ function onTopOfWiki({ file: place, title, says }: Page, { team, title: name, fi
 
 /** What a reader has to know first stands right below the title: what does not run yet, and that nobody has looked at the page in time. */
 export function withNote(page: Page, things: Things, today = new Date().toISOString().slice(0, 10)): string {
-  const up = '../'.repeat(page.file.split('/').length - 1), not = missing(needsOf(page, things), things), notes: string[] = []
+  const up = '../'.repeat(page.file.split('/').length - 1), not = page.saysItself ? [] : missing(needsOf(page, things), things), notes: string[] = []
   if (not.length) notes.push([
     '!!! warning "Not there yet"', '',
     '    This page shows how it will be. Today this does not run yet:', '',

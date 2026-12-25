@@ -3,6 +3,7 @@ import { words } from '@pavedroads/specs'
 import { parse } from 'yaml'
 import { folderOf, onMain, type Files } from './on-main.ts'
 import { addressOf, type Page } from './pages.ts'
+import { missing, needsOf, type Things } from './runs.ts'
 
 const code = (text: unknown) => `\`${String(text)}\``
 const cell = (text: string) => text.replaceAll('|', '\\|').replaceAll('\n', ' ')
@@ -12,7 +13,7 @@ const table = (head: string[], rows: string[][]) => [`| ${head.join(' | ')} |`, 
 type Flag = { name: string, value?: string, words?: readonly string[], what: string }
 type Command = { words: string, args?: { name: string, what: string, optional?: true }[], flags?: Flag[], says: string, more?: string, example: string, changes?: 'pave' | 'here', who?: string }
 
-const things: Record<string, string> = { app: 'Your app', release: 'A new version', partner: 'Another company', exception: 'More time with a rule', access: 'A look inside', team: 'Your team', secret: 'Secrets', agent: 'Agents', '': 'You' }
+const headings: Record<string, string> = { app: 'Your app', release: 'A new version', partner: 'Another company', exception: 'More time with a rule', access: 'A look inside', team: 'Your team', secret: 'Secrets', agent: 'Agents', '': 'You' }
 const sentence = (text: string) => `${text[0]!.toUpperCase()}${text.slice(1)}${/[.?!]$/.test(text) ? '' : '.'}`
 
 type List = { commands: Command[], common: (command: Command) => Flag[], read: (typed: string[]) => { command?: Command } }
@@ -23,22 +24,26 @@ export async function commandList(): Promise<List> {
   return { commands, common, read }
 }
 
-export function commandPage({ commands, common }: Pick<List, 'commands' | 'common'>): Page {
+/** `things` is what runs today. Somebody who looks a command up reads right there whether it works already. */
+export function commandPage({ commands, common }: Pick<List, 'commands' | 'common'>, things: Things): Page {
+  const missingFor = ({ words }: Command) => missing(needsOf({ needs: [], body: `pave ${words}` }, things), things).map(({ what }) => what)
   const groups = Map.groupBy(commands, ({ words }) => words.includes(' ') ? words.split(' ')[0]! : '')
   const flags = (list: Flag[]) => table(['Flag', 'It does'], list.filter(flag => flag.what).map(({ name, value, words, what }) => [code(`--${name}${value ? ` ${value}` : ''}`), `${what}${words ? `. One of ${words.map(code).join(', ')}` : ''}`]))
   const line = ({ words, args = [] }: Command) => `pave ${words}${args.map(({ name, optional }) => optional ? ` [${name}]` : ` <${name}>`).join('')}`
   const body = [
     '# Every command', '', 'A command reads `pave <thing> <what to do> <name>`. `pave --help` shows the same on your laptop, and `pave app create --help` everything about one command.', '',
     'What stands in `[ ]` can be left out. A word that is wrong is refused, with the one that you probably meant.', '',
-    ...table(['Command', 'It does'], commands.map(command => [`[${code(`pave ${command.words}`)}](#pave-${command.words.replaceAll(' ', '-')})`, sentence(command.says)])),
+    ...table(['Command', 'It does', 'Runs today'], commands.map(command => [`[${code(`pave ${command.words}`)}](#pave-${command.words.replaceAll(' ', '-')})`, sentence(command.says), missingFor(command).length ? 'not yet' : 'yes'])),
     '## Everywhere the same', '', 'Every command that asks Pave for a change knows these:', '', ...flags(common({ changes: 'pave' } as Command)),
     'Every end has a code that says whose turn it is: [exit codes](exit-codes.md).', ''
   ]
   for (const [thing, list] of groups) {
-    if (!(thing in things) && !list.every(({ words }) => !words.includes(' '))) throw new Error(`pave has a new word, ${thing}. Give it a heading in site/lists.ts.`)
-    body.push(`## ${things[thing] ?? thing}`, '')
+    if (!(thing in headings) && !list.every(({ words }) => !words.includes(' '))) throw new Error(`pave has a new word, ${thing}. Give it a heading in site/lists.ts.`)
+    body.push(`## ${headings[thing] ?? thing}`, '')
     for (const command of list) {
+      const not = missingFor(command)
       body.push(`### pave ${command.words}`, '', sentence(command.says), '', '```text', line(command), '```', '')
+      if (not.length) body.push(`**Not there yet:** ${not.join('. ')}. [What runs today](what-runs-today.md) says how far it is.`, '')
       if (command.more) body.push(command.more, '')
       if (command.args?.length) body.push(...command.args.map(({ name, what }) => `- ${code(name)}: ${what}`), '')
       if (command.flags?.length) body.push(...flags(command.flags))
@@ -46,7 +51,7 @@ export function commandPage({ commands, common }: Pick<List, 'commands' | 'commo
       body.push('For example:', '', '```console', ...command.example.split('\n').map(one => `$ ${one}`), '```', '')
     }
   }
-  return { file: 'look-up/commands.md', kind: 'look-up', title: 'Every command', says: 'Every command of pave, what it does and which flags it takes.', needs: ['command'], madeFrom: { repository: 'pave', file: 'command/commands.ts' }, body: body.join('\n') }
+  return { file: 'look-up/commands.md', kind: 'look-up', title: 'Every command', says: 'Every command of pave, what it does and which flags it takes.', needs: ['command'], saysItself: true, madeFrom: { repository: 'pave', file: 'command/commands.ts' }, body: body.join('\n') }
 }
 
 // ---------------------------------------------------------------- exit codes
@@ -202,4 +207,4 @@ export async function withFacts(page: Page): Promise<Page> {
   return { ...page, body: page.body.replace(line, (card.kind === 'Rule' ? ruleFacts(card) : pathFacts(card)).join('\n').trimEnd()) }
 }
 
-export const lists = async (): Promise<Page[]> => [commandPage(await commandList()), exitCodes(), addresses(), await types(), await repositories(), await images()]
+export const lists = async (things: Things): Promise<Page[]> => [commandPage(await commandList(), things), exitCodes(), addresses(), await types(), await repositories(), await images()]

@@ -116,7 +116,7 @@ export function questionsPage({ text, topics, runs, all }: Questions = readQuest
   ]
   return {
     page: {
-      file: 'look-up/questions.md', kind: 'look-up', title: '65 questions to ask any platform', needs: [], says: `65 questions to check any platform by, and what ours can answer today. ${passed.length} have passed.`,
+      file: 'look-up/questions.md', kind: 'look-up', title: '65 questions to ask any platform', needs: [], saysItself: true, says: `65 questions to check any platform by, and what ours can answer today. ${passed.length} have passed.`,
       madeFrom: { repository: 'handbook', file: 'questions.yaml' }, body: body.join('\n')
     },
     files: new Map([['look-up/questions.yaml', text]])

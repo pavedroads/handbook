@@ -52,7 +52,7 @@ An open door that nobody uses yet does no harm. A call to a closed door is refus
 
 - **"payments is not open to refunds":** step 1 is not merged yet. See [The door is closed](../no/door-is-closed.md).
 - **It works in staging, and `promote` says no:** `payments` runs in production without that door. Its team has to put its version live first.
-- **`payments` answers 401:** your program sent no pass, or an old one. **403:** the door is open, but not for this action.
+- **`payments` answers 401:** your program sent an old pass, or a wrong one. **403:** it sent none, or the door is not open for this action. The answer names the line that would open it.
 - **`pave app logs` says "blocked":** your program calls somebody who does not stand in the file. Either add the line, or find out why it calls.
 
 ## To end it
