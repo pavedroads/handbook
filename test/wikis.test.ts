@@ -49,9 +49,9 @@ describe('The pages of a wiki', () => {
         'README.md': '# Checkout', 'org/keys.md': '# Keys\n\n## My key is gone\n\n## Again\n\n## Again', 'org/plan.yaml': 'a: b', 'p/a.png': pixel,
         'a.md': [
           '# A', '[1](org/keys.md) [2](org/) [3](./org/keys.md#my-key-is-gone) [4](org/keys.md#again-1) [5](org/plan.yaml) [6](README.md) [7](https://github.com/pavedroads/team-settlement/blob/main/ledger.md) [8](https://github.com/pavedroads/team-settlement) [26](https://github.com/pavedroads/team-settlement/tree/main/more)',
-          '[9](https://pavedroads.github.io/handbook/do/stop-something/) [10](https://pavedroads.dev/do/stop-something/#stop-it-at-once) [11](https://pavedroads.dev/schemas/app.schema.json) [12](https://pavedroads.dev/teams/settlement/ledger/) [13](https://a.example/x) [14](mailto:me@a.example) [15](#a) ![16](p/a.png)',
+          '[9](https://pavedroads.github.io/handbook/do/stop-something/) [10](https://pavedroads.dev/do/stop-something/#stop-it-at-once) [11](https://pavedroads.dev/schemas/app.schema.json) [12](https://pavedroads.dev/teams/settlement/ledger/) [13](https://a.example/x) [14](mailto:me@a.example) [15](#a) ![16](p/a.png) [28](https://pavedroads.github.io/handbook/#home)',
           '[17][k] and [k] and [K][]', '', '[k]: org/keys.md', '',
-          'Gone: [18](gone.md) [19](../../../etc/passwd) [20](https://pavedroads.dev/gone/) [21](#gone) [22][g] ![23](gone.png) [24](org/keys.md#gone) [25](/do/stop-something/)', '', '[g]: gone.md', '', 'Plain: [later] a[0][1] [ ]'
+          'Gone: [18](gone.md) [19](../../../etc/passwd) [20](https://pavedroads.dev/gone/) [21](#gone) [22][g] ![23](gone.png) [24](org/keys.md#gone) [25](/do/stop-something/) [27](https://pavedroads.github.io/handbook/#gone)', '', '[g]: gone.md', '', 'Plain: [later] a[0][1] [ ]'
         ].join('\n')
       }],
       settlement: [{ 'README.md': '# Settlement', 'ledger.md': '# Ledger', 'more/README.md': '# More' }]
@@ -59,9 +59,9 @@ describe('The pages of a wiki', () => {
     const lines = page('teams/checkout/a.md').body.split('\n').filter(Boolean)
     assert.deepEqual(lines.slice(1), [
       '[1](org/keys.md) [2](https://github.com/pavedroads/team-checkout/tree/main/org) [3](org/keys.md#my-key-is-gone) [4](org/keys.md#again_1) [5](https://github.com/pavedroads/team-checkout/blob/main/org/plan.yaml) [6](index.md) [7](../settlement/ledger.md) [8](../settlement/index.md) [26](../settlement/more/index.md)',
-      '[9](../../do/stop-something.md) [10](../../do/stop-something.md#stop-it-at-once) [11](../../schemas/app.schema.json) [12](../settlement/ledger.md) [13](https://a.example/x) [14](mailto:me@a.example) [15](#a) ![16](p/a.png)',
+      '[9](../../do/stop-something.md) [10](../../do/stop-something.md#stop-it-at-once) [11](../../schemas/app.schema.json) [12](../settlement/ledger.md) [13](https://a.example/x) [14](mailto:me@a.example) [15](#a) ![16](p/a.png) [28](../../index.md#home)',
       '[17][k] and [k] and [K][]', '[k]: org/keys.md',
-      'Gone: 18 19 20 21 22 23 [24](org/keys.md) 25', 'Plain: \\[later] a\\[0]\\[1] \\[ ]'
+      'Gone: 18 19 20 21 22 23 [24](org/keys.md) 25 [27](../../index.md)', 'Plain: \\[later] a\\[0]\\[1] \\[ ]'
     ])
     assert.equal(said.length, 7)
     assert.ok(said.includes('checkout/a.md:8 `gone.md` is not there. The words stay, without the link.'), said.join('\n'))
@@ -101,6 +101,11 @@ describe('One broken page stops only itself', () => {
     assert.deepEqual(pages.map(({ file }) => file), ['teams/index.md', 'teams/checkout/index.md'])
     assert.match(said.join(), /^checkout\/sign-in\.md:5 `<form action="https:\/\/evil\.example">` is HTML/)
     assert.doesNotMatch(files.get('teams/checkout/wiki.json')!.toString(), /password/)
+  })
+
+  test('a page that its team has emptied is gone, and no older version comes back', async () => {
+    const { pages, said } = await read({ checkout: [{ 'README.md': '# Checkout', 'a.md': '# A\n\nNobody should have written this' }, { 'a.md': '\n' }] })
+    assert.deepEqual([pages.map(({ file }) => file), said], [['teams/index.md', 'teams/checkout/index.md'], []])
   })
 
   test('a version with which the site could not be built is left out too', async () => {

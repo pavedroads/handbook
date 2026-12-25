@@ -29,10 +29,10 @@ const heaviest = { page: 300_000, picture: 1_000_000, pages: 300, wiki: 5_000_00
 const inAddress = (file: string) => file.split('/').map(encodeURIComponent).join('/')
 
 // ---------------------------------------------------------------- where a wiki comes from
-const git = async (folder: string, ...words: string[]) => (await promisify(execFile)('git', words, { cwd: folder, encoding: 'buffer', maxBuffer: 64 * 1024 * 1024, timeout: 60_000, env: { PATH: process.env.PATH, HOME: '/nowhere', GIT_CONFIG_NOSYSTEM: '1', GIT_TERMINAL_PROMPT: '0' } })).stdout
+const git = async (folder: string, until: AbortSignal, ...words: string[]) => (await promisify(execFile)('git', words, { cwd: folder, encoding: 'buffer', maxBuffer: 64 * 1024 * 1024, signal: until, env: { PATH: process.env.PATH, HOME: '/nowhere', GIT_CONFIG_NOSYSTEM: '1', GIT_TERMINAL_PROMPT: '0' } })).stdout
 
 /** A copy with all its history and without a working folder, so that nothing in it is ever run. Within ten minutes the same one will do. */
-async function copyOf(repository: string, from: string): Promise<string> {
+async function copyOf(repository: string, from: string, until: AbortSignal): Promise<string> {
   const folder = join(kept, `${repository}-${from.startsWith('http') ? Math.floor(Date.now() / 600_000) : `${process.pid}-${Date.now()}`}.git`)
   if (existsSync(folder)) return folder
   mkdirSync(kept, { recursive: true })
@@ -42,7 +42,7 @@ async function copyOf(repository: string, from: string): Promise<string> {
   for (const wait of waits) {
     await new Promise(done => setTimeout(done, wait))
     try {
-      await git(tmpdir(), 'clone', '--quiet', '--bare', '--single-branch', '--branch', 'main', '--no-tags', from, mine)
+      await git(tmpdir(), until, 'clone', '--quiet', '--bare', '--single-branch', '--branch', 'main', '--no-tags', from, mine)
       try { renameSync(mine, folder) } catch { if (!existsSync(folder)) return mine; rmSync(mine, { recursive: true, force: true }) }
       return folder
     } catch (error) { if (wait === waits.at(-1)) { rmSync(mine, { recursive: true, force: true }); throw new Error(`${from} could not be read`, { cause: error }) } }
@@ -58,7 +58,9 @@ export function placeOf(file: string): string {
 }
 
 async function readWiki(team: string, facts: Pick<Wiki, 'title' | 'purpose' | 'ended'>, from: string): Promise<Wiki> {
-  const folder = await copyOf(`team-${team}`, from), text = async (...words: string[]) => (await git(folder, ...words)).toString('utf8')
+  // A minute and a half for each wiki, and a minute more for its older versions and pictures. A wiki that needs longer stays as it was shown last.
+  let until = AbortSignal.timeout(90_000), later = false
+  const folder = await copyOf(`team-${team}`, from, until), more = () => { if (!later) { later = true; until = AbortSignal.timeout(60_000) } }, text = async (...words: string[]) => (await git(folder, until, ...words)).toString('utf8')
   const commit = (await text('rev-parse', 'main')).trim(), pages = new Map<string, Version>(), others = new Map<string, number>(), blobs = new Map<string, string>()
   let sum = 0
   for (const line of (await text('ls-tree', '-r', '-z', '--long', 'main')).split('\0')) {
@@ -72,16 +74,16 @@ async function readWiki(team: string, facts: Pick<Wiki, 'title' | 'purpose' | 'e
   }
   return {
     team, ...facts, commit, pages, others,
-    older: async file => Promise.all((await text('log', '--format=%H %cs', `--max-count=${heaviest.versions + 1}`, 'main', '--', file)).trim().split('\n').slice(1).map(async line => {
+    older: async file => (more(), Promise.all((await text('log', '--format=%H %cs', `--max-count=${heaviest.versions + 1}`, 'main', '--', file).catch(() => '')).trim().split('\n').slice(1).map(async line => {
       const [commit, at] = line.split(' ') as [string, string], inside = await text('show', `${commit}:${file}`).catch(() => '')
       return { commit, at, text: inside.length > heaviest.page ? '' : clean(inside) }
-    })),
-    bytes: file => git(folder, 'cat-file', 'blob', blobs.get(file)!)
+    }))),
+    bytes: file => (more(), git(folder, until, 'cat-file', 'blob', blobs.get(file)!))
   }
 }
 
 /** Facts at the top are for the team, and signs that no keyboard writes are for nobody. Some of those turn round all the words after them, also ours. */
-export const clean = (text: string) => text.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f\ufeff\u202a-\u202e\u2066-\u2069]/g, '').replace(/^---\n(?:[\s\S]*?\n)?---\n/, '').trimEnd() + '\n'
+export const clean = (text: string) => text.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\ufeff\u2028-\u202e\u2066-\u2069]/g, '').replace(/^---\n(?:[\s\S]*?\n)?---\n/, '').trimEnd() + '\n'
 
 /** A wiki that nobody can read right now: the site gives back what it showed last. */
 async function lastSeen(team: string, facts: Pick<Wiki, 'title' | 'purpose' | 'ended'>, site: string): Promise<Wiki> {
@@ -119,10 +121,11 @@ const mend: Record<string, (what: string) => string> = {
   link: what => `a link leads to \`${short(what)}\`. Only https, http and mailto may begin one, because others can start a program.`,
   picture: what => `the picture \`${short(what)}\` comes from another site, and that one would learn who reads this page. Put the file into the wiki.`,
   file: what => `\`${short(what)}\` is not a picture that we show. Take PNG, JPEG or WebP. An SVG can hold a program.`,
+  title: what => `the title of a link or the words of a picture hold \`${short(what)}\`, and a sign such as \`<\` can begin a program there. Write it in words.`,
   box: what => `\`${short(what)}\` is a kind of box or code that we do not know.`,
   deep: () => 'something is nested more than 80 times.',
   slow: () => 'the page takes longer than five seconds to read. Is there a very long line of brackets or stars in it?',
-  broken: () => 'the page could not be read.'
+  broken: () => 'the page could not be read, or a link in it could not be followed.'
 }
 /** The first line outside a block of code that holds these words. */
 function lineOf(text: string, what: string): number | undefined {
@@ -134,7 +137,7 @@ function lineOf(text: string, what: string): number | undefined {
 
 // ---------------------------------------------------------------- pages of the site
 /** Zensical writes a title into its menus as it stands, on every page of the site. So the title of a guest is words, and never a sign that begins a tag or ends an attribute. */
-export const plain = (html: string, most = 100) => html.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&').replace(/[<>"`\\]|&(?=#|lt|gt|quot|apos|amp|nbsp)/gi, '').replaceAll("'", '’').replace(/\s+/g, ' ').trim().slice(0, most).trim()
+export const plain = (html: string, most = 100) => html.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&').replace(/[<>"`\\\u0000-\u0008\u000e-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]|&(?=#|lt|gt|quot|apos|amp|nbsp)/gi, '').replaceAll("'", '’').replace(/\s+/g, ' ').trim().slice(0, most).trim()
 const asTitle = (html: string) => plain(html).replaceAll('&', '&amp;')
 
 type Page1 = { wiki: Wiki, file: string, place: string, version: Version }
@@ -172,9 +175,10 @@ async function pagesFrom(source: Source, others: Page[], files: Set<string>, set
   const first = reading(new Map(round.map(({ place, version }) => [place, version.text]))), waiting: { one: Page1, versions: Version[] }[] = []
   for (const one of round) {
     const said = first.get(one.place)!, [wrong] = wrongIn(one, one.version, said)
-    if (!wrong && one.version.text.trim()) { shown.set(one.place, { ...one, read: said, newest: true }); continue }
-    const line = wrong && lineOf(one.version.text, wrong[1])
-    if (wrong) notes.push({ team: one.wiki.team, file: one.file, ...(line && { line }), says: mend[wrong[0]]!(wrong[1]) })
+    // Whoever empties a page wants it gone. So no older version takes its place.
+    if (!wrong) { if (one.version.text.trim()) shown.set(one.place, { ...one, read: said, newest: true }); continue }
+    const line = lineOf(one.version.text, wrong[1])
+    notes.push({ team: one.wiki.team, file: one.file, ...(line && { line }), says: mend[wrong[0]]!(wrong[1]) })
     waiting.push({ one, versions: await one.wiki.older(one.file) })
   }
   // The older ones all at once: the reader has a limited time for each wiki, whatever is in it.
