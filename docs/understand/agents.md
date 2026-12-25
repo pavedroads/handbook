@@ -27,7 +27,9 @@ A level is for one kind of work in one team, not for everything.
 
 ## Up slowly, down at once
 
-An agent goes up one level after 50 runs of which people accepted 95%, when the team asks and Security agrees. One serious mistake takes it down at once. So does a new model or new instructions, until its tests pass again.
+Each agent begins at 0. For the step to 1 it does 100 old tasks whose good end we know, and 95 of them have to end well. For each step after that people have to accept 95 of 100 pieces of its real work, after at least 50. Every time the team asks, and Security agrees.
+
+One serious mistake takes it down at once. So does a new model or new instructions, until its tests pass again.
 
 ## Limits for each run
 

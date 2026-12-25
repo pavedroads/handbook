@@ -39,7 +39,7 @@ blocks:
 porthos:
   what: Porthos, which looks at every image of ours
   runs: 2026-12-25
-  seen: It looked at our thirteen copies on GitHub, and wrote what it found into its private list
+  seen: It began its first daily round by itself at 05:00, looked at everything of ours that runs, and was through after 34 minutes. What it finds goes into a private list
 command:
   what: The command `pave`
   runs: 2026-12-25
@@ -132,7 +132,8 @@ by-hand:
   so-far: On the production cluster a practice app was back within two seconds, with a key made for the test. Nobody has a real key yet
 messages:
   what: A message from Pave when something concerns you
-  runs: no
+  runs: 2026-12-25
+  seen: An app went live, and three seconds later its team could read on GitHub what, why, what runs now and what to do. The one for an app that is stopped is built in the same way, and nobody has seen it yet
 staff-door:
   what: The company sign-in in front of pages for our own people
   runs: 2026-12-25
@@ -199,7 +200,7 @@ ends:
 night:
   what: The nightly run of the tutorial and the paths
   runs: no
-  so-far: Each night a test does the first morning with the code of a new app. Somebody walked the three paths once by hand, as a plan. The first one went through, and the two others stopped at their first command
+  so-far: A test does the first morning with the code of a new app, at each change of this handbook. The first path was walked five times for real. No clock starts any of this yet
 domain:
   what: The address pavedroads.dev
   runs: no

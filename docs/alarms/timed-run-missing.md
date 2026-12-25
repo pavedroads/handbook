@@ -1,6 +1,6 @@
 ---
 kind: do
-says: Something that runs every hour or every night did not end well.
+says: Something that starts by the clock did not end well, or did not start.
 owner: platform
 look-again: 2027-03-25
 needs: [alarms, more-alarms]
@@ -8,21 +8,27 @@ needs: [alarms, more-alarms]
 
 # Alarm: a timed run is missing
 
-**It says:** "The hourly check of org has no good end since 14:00."
+**It says:** "The timed run people.yml ended as "failure" at 05:22." Or: "The run people of org has no good end."
 
-Nobody is woken for this. It calls Platform in working hours, after two missed runs.
+Nobody is woken for this. The first one calls Platform in working hours. The second one is an issue in `clusters`, after two hours without a good end.
 
 ## Do this first
 
-1. Open the last run. The issue links to it.
-2. It is red: read the first red line. It names what it could not do.
-3. There is no run at all: is Pave well? It starts them. See [Pave is silent](pave-is-silent.md). GitHub's own timer is the second way in, and it can be hours late.
+1. Open the last run. In the repository, choose Actions, and then the file that the alarm names.
+2. It is red: read its last lines. They name what it could not do, and often who has to do it by hand.
+3. There is no run at all: is Pave well? Pave starts each of them. See [Pave is silent](pave-is-silent.md). GitHub's own timer is the second way in, and nobody can count on it: it has not started one run of ours yet.
 4. Mend it, and start it again. A run that was missed does no harm: the next one compares everything.
 
 ## Which runs there are
 
-| When | What |
-|---|---|
-| every hour | people and repositories, GitHub's settings, the test of the last check |
-| every night | the golden paths, the examples in this handbook, the comparison of the records |
-| every day | the look of Porthos at everything of ours that runs, days that end |
+| When, in London | What | Where |
+|---|---|---|
+| every hour | people, teams and repositories | `people.yml` in `org` |
+| every hour | GitHub's settings | `settings.yml` in `org` |
+| 02:00 | our run records against their copy outside | inside Pave |
+| 04:00 | this handbook is built again, and each page and link is asked for | `site.yml` in `handbook` |
+| 05:00 | Porthos looks at everything of ours that runs | `look.yml` in `porthos` |
+| 08:00 | what ends soon, such as an exception or a guest | inside Pave |
+| Mondays, 04:00 | the tasks that we try our agents with | `tests.yml` in `agents` |
+
+Two more do not start by themselves yet: walking [each golden path](../paths/index.md), and trying the last check in production. Somebody starts them by hand.

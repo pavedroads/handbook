@@ -30,6 +30,8 @@ const examples = written.flatMap(({ file, body }) => examplesOf(file, body))
 /** The commands inside a sentence. Nobody runs them, but a word that `pave` does not know is found there too. */
 const inSentences = (file: string, body: string): Example[] => [...body.replace(/^([ \t]*)```[^]*?^\1```$/gm, '').matchAll(/`(pave [^`]+)`/g)].map(([, line]) => ({ page: file, at: `docs/${file}, in a sentence`, how: '', text: `$ ${line}` }))
 const typed = ({ text }: Example) => text.split('\n').filter(line => line.startsWith('$ pave ')).map(line => line.slice('$ pave '.length))
+/** A command refuses a last day that is over, and the day on a page gets old. So a day in two weeks is typed in its place. */
+const soon = (line: string) => line.replace(/\b20\d\d-\d\d-\d\d\b/g, new Date(Date.now() + 14 * 86_400_000).toISOString().slice(0, 10))
 const words = (line: string) => [...line.matchAll(/"([^"]*)"|(\S+)/g)].map(found => found[1] ?? found[2]!)
 
 const { read } = await commandList()
@@ -75,7 +77,7 @@ describe('Every example is run', () => {
         const wanted = Number(/exit (\d+)/.exec(how)?.[1] ?? 0), answers = /and answer (.+)/.exec(how)?.[1] ?? ''
         const hidden = /, and type (.+)$/.exec(how)?.[1]
         // A secret is sealed with the real public keys of our clusters. Only they could open it, and it never gets there.
-        const { exit, out, err } = await pave(`${line} ${answers}`.trim(), { input: hidden && `${hidden}\n`, more: { PAVE_LETTERS: undefined } })
+        const { exit, out, err } = await pave(soon(`${line} ${answers}`.trim()), { input: hidden && `${hidden}\n`, more: { PAVE_LETTERS: undefined } })
         // 10 is "accepted, and not ready yet": a good end as well.
         if (exit !== wanted && !(wanted === 0 && exit === 10)) bad.push(`${at}: pave ${line}\n    ended with ${exit}: ${err || out}`)
       }

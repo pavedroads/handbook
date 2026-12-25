@@ -468,7 +468,7 @@ questions:
     page: rules/sec-04.md
     test: A flaw gets known. Every app with it is named, gets a new version, and the finding closes.
     passed: no
-    built: A real round looked at 16 images in 12 minutes, and wrote down each flaw once. Replacing is not tried.
+    built: The first daily round began by itself and took 34 minutes for everything of ours that runs. It wrote down each flaw once. Replacing is not tried.
 
   # G: Identity, secrets, isolation
 
@@ -502,11 +502,12 @@ questions:
 
   G4:
     question: How does a password reach a program without anybody reading it on the way?
-    answer: "`pave secret set` closes it in an envelope that only the cluster can open. The first ones arrived, and no app has read one yet."
+    answer: "`pave secret set` closes it in an envelope that only the cluster can open. The app gets it when it starts, and nobody can read it back."
     page: do/set-a-secret.md
     test: Somebody sets a secret with `pave`. The app can use it, and a search through Git and the logs does not find it.
-    passed: no
-    built: A made-up value was in the store for staging after 5 seconds, and in the one for production right after a second yes. A search through 126,000 log lines and Pave's database did not find it.
+    seen: A made-up value was in the store after 3 seconds. A search through 28,000 log lines of all clusters and through Git did not find it. A refund came through because the app and the pretend card processor held the same key.
+    needs: [secrets]
+    passed: 2026-12-25
 
   G5:
     question: One team suddenly needs a lot. Do the others still get their share?
@@ -559,11 +560,11 @@ questions:
 
   I1:
     question: Can you tell which program acted, for whom, and what it was allowed to do?
-    answer: Each step of an agent carries its name and the name of the person who answers for it. The real Pave can't write such a step down yet.
+    answer: Yes, but for one thing. The record of a task names the agent, who answers for it, each step and the price. It does not name the level yet.
     page: understand/agents.md
     test: An agent makes a real change. The record names the agent, the person, the card and the level.
     passed: no
-    built: A test reads these names in each step, with a played model and a played Pave.
+    built: A stand-in played the model, and the agent mended a red test of the practice app. Two people read the change, and it is on `main`. The record shows each file that the agent read.
 
   I2:
     question: Who checks what an agent has made, and can the agent get around that?

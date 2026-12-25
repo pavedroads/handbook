@@ -30,7 +30,7 @@ You are on call for the first time? Read [You are on call](../do/be-on-call.md) 
 | [No figures arrive](no-figures.md) | a cluster has sent nothing for five minutes |
 | [Pave is silent](pave-is-silent.md) | Pave has not worked for some minutes |
 | [Nobody looks from outside](nobody-looks.md) | the machine that sends all alarms has given no sign for half an hour |
-| [A timed run is missing](timed-run-missing.md) | something that runs every hour or night did not end well |
+| [A timed run is missing](timed-run-missing.md) | something that starts by the clock did not end well, or did not start |
 
 ## Somebody may be where they should not be
 
