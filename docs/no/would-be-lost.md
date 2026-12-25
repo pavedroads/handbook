@@ -18,4 +18,4 @@ needs: [create, stores, yes-page]
 - **You want to move the data?** Add the new one beside the old one. Write to both, copy what is old, read from the new one, and only then take the old one out.
 - **It really can go?** Say so in the pull request. An approver sees the same list and agrees.
 
-A copy stays for as long as `keep` said, so there is a way back.
+In production a copy stays for as long as `keep` said, so there is a way back. Development and staging have none.

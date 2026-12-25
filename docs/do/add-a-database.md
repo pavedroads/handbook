@@ -44,12 +44,13 @@ About three minutes in each environment. `pave app status refunds` says what it 
 
 ## If it fails
 
-- **"not ready, waiting for the database" for longer than ten minutes:** it is not you. Platform has an alarm for it.
+- **"not ready, waiting for the database" for longer than ten minutes:** it is not you. No alarm rings for it, so tell Platform. [Ask Platform](https://pavedroads.github.io/handbook/teams/platform/ask-us/).
 - **The app does not start after a new step:** the step failed. `pave app logs refunds --env staging` shows it. Mend the step in a new pull request. Never change a step that ran already.
 
 ## Good to know
 
 - `keep` means at least this long, also in the copies.
+- **Data is gone?** Tell Platform at once. Production has a backup: a whole copy each night, and every change within five minutes. In a trial a lost database answered again after 50 seconds, without the last few seconds before the loss. Another time nearly four minutes were gone. Development and staging have no backup.
 - A new name for a database is a new, empty database. Pave stops, shows [what would be lost](../no/would-be-lost.md), and asks an approver.
 - No other app can read your database. Others use your api.
 - Bigger? Write `environments: {production: {size: medium}}` in its block.

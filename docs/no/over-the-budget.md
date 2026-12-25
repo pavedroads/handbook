@@ -10,7 +10,7 @@ needs: [create, retire, portal]
 
 **You read:** what it would cost, and what your team has left. Exit code 6.
 
-**It means:** each team has a budget in its file. It stops a surprise at the end of the month. It is no judgement about your idea.
+**It means:** this is too expensive for what your team has left. Each team has a budget in its file. It stops a surprise at the end of the month. It is no judgement about your idea.
 
 **What to do now**
 

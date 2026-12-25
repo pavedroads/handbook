@@ -13,7 +13,7 @@ For one week you are the first who is called, for every app of ours. You don't h
 ## When it rings
 
 1. Open the issue. It says what fails, since when, and what the last release was. It links to the page of that alarm and to the runbook of the app.
-2. Answer in the issue: "I am looking at it". Without an answer the second call is asked after ten minutes.
+2. Answer in the issue: "I am looking at it". It names the second call too, and they see that somebody has it.
 3. Was there a release in the last days? [Go back a version](go-back-a-version.md). Do this before you look for the cause.
 4. If that does not help, open the runbook of the app: `docs/` in its repository.
 5. When it is calm again, write two sentences into the issue, and go back to bed. The team reads it in the morning.
@@ -33,12 +33,12 @@ For one week you are the first who is called, for every app of ours. You don't h
 
 ## When only a new version can help
 
-It needs a yes from an approver of the team. There is no way yet to wake one at night: an alarm reaches you, then the second call, then the owners. So pause what does harm, write into the issue what you saw, and the team goes on in the morning.
+It needs a yes from an approver of the team. There is no way yet to wake one at night: an alarm names you and the second call, and nobody else. So pause what does harm, write into the issue what you saw, and the team goes on in the morning.
 
 ## Before your week
 
 - Swap a week with a colleague if it does not fit. One asks, the other agrees.
-- Check that your phone shows what GitHub sends you, also at night.
+- Check that your phone shows what GitHub sends you, also at night. It is the only way in which an alarm reaches you.
 - Go back a version of your practice app once, so that your hands know the way.
 
 [When it rings](../alarms/index.md) lists every alarm.
