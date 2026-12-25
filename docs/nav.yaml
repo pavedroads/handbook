@@ -66,6 +66,13 @@
         - schemas/index.md
         - schemas/app-file/v1/index.md
         - schemas/
+    - Signed statements:
+        - evidence/index.md
+        - evidence/build-record/v1/index.md
+        - evidence/parts-list/v1/index.md
+        - evidence/copy/v1/index.md
+        - evidence/ready/v1/index.md
+        - evidence/permit/v1/index.md
 - Understand:
     - understand/index.md
     - understand/what-is-real.md
