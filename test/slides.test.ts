@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, describe, test } from 'node:test'
 import { insideOf, privateIn } from '../site/properties.ts'
-import { readSlides, slideFiles, slidesPage, wordsOf } from '../site/slides.ts'
+import { lostIn, readSlides, slideFiles, slidesPage, wordsOf } from '../site/slides.ts'
 
 const root = join(import.meta.dirname, '..'), slides = join(root, 'slides/paved-roads-slides')
 const drawing = readFileSync(`${slides}.drawio`, 'utf8'), all = wordsOf(drawing)
@@ -41,6 +41,14 @@ describe('The files belong together', () => {
       const there = letters(pages[i]!), lost = words.join(' ').split(' ').map(letters).filter(word => word && !there.includes(word))
       assert.deepEqual(lost, [], `page ${i + 1} of the PDF is older than the drawing. Export it again with draw.io`)
     })
+  })
+  test('the PDF is more than a plain export: it has a title, every slide in its outline, and links from slide to slide', () => {
+    const pdf = insideOf([`${slides}.pdf`]).get(`${slides}.pdf`)!
+    assert.deepEqual(lostIn(pdf, all), [], 'a plain export of draw.io leaves this out. docs/do/change-this-handbook.md says more')
+    // The same PDF as draw.io gives it, and then with one slide missing in the outline, or without a way out of slide 2.
+    assert.deepEqual(lostIn({ ...pdf, said: [['Title', 'export3.html']], outline: [], leads: all.map(() => []) }, all), ['the title', 'the outline', 'the links from one slide to another'])
+    assert.deepEqual(lostIn({ ...pdf, outline: pdf.outline!.filter(page => page !== 7) }, all), ['the outline'])
+    assert.deepEqual(lostIn({ ...pdf, leads: pdf.leads!.with(1, []) }, all), ['the links from one slide to another'])
   })
   test('a slide without its line in words.md is refused', () => {
     assert.throws(() => readSlides('## Part\n\n1. **One.** Text.\n', '<diagram id="a"></diagram><diagram id="b"></diagram>'), /words for 1 slides, and the drawing has 2 pages/)

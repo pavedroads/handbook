@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { folderOf } from './on-main.ts'
 
-type Inside = { kind: string, said: [name: string, value: string][], pages: string[] }
+/** `leads` and `outline`, for a PDF: the pages that the links on each page lead to, and the page of each entry in the outline. */
+export type Inside = { kind: string, said: [name: string, value: string][], pages: string[], leads?: number[][], outline?: number[] }
 
 const root = join(import.meta.dirname, '..')
 const python = join(root, '.venv/bin/python')

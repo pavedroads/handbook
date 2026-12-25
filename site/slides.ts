@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, renameSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Page } from './pages.ts'
-import { look, privateIn } from './properties.ts'
+import { look, privateIn, type Inside } from './properties.ts'
 
 const root = join(import.meta.dirname, '..'), folder = join(root, 'slides'), name = 'paved-roads-slides'
 export type Slide = { number: number, title: string, says: string, part: string, words: string[] }
@@ -29,6 +29,16 @@ export function readSlides(says: string, drawing: string): Slide[] {
   }
   if (slides.length !== words.length || slides.some(({ number }, i) => number !== i + 1)) throw new Error(`slides/words.md has words for ${slides.length} slides, and the drawing has ${words.length} pages. Each page needs one line, in the same order.`)
   return slides
+}
+
+/** What a plain export of draw.io leaves out, and a reader of the PDF misses. `words` are those of the drawing: a slide that names another one has to lead somewhere. */
+export function lostIn({ said, outline = [], leads = [] }: Inside, words: string[][]): string[] {
+  const names = (line: string) => /\bslides? \d/i.test(line)
+  return [
+    ...(said.some(([name, value]) => name === 'Title' && value && !value.endsWith('.html')) ? [] : ['the title']),
+    ...(words.every((_, i) => outline.includes(i + 1)) ? [] : ['the outline']),
+    ...(words.every((lines, i) => leads[i]?.length || !lines.some(names)) ? [] : ['the links from one slide to another'])
+  ]
 }
 
 export function slidesPage(): Page {
