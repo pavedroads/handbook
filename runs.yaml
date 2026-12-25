@@ -53,7 +53,7 @@ laptop:
 boards:
   what: A board and a wiki for each team
   runs: 2026-12-25
-  seen: Five boards are open to everybody. The five wikis are pages of this site, below "Teams". The first issue of ours in a wiki stood on the board of that team within a minute. One from somebody outside waits for a person
+  seen: Five boards are open to everybody. The five wikis are pages of this site, below "Teams". An issue of ours comes to the board of its team by itself, within the hour. The first one needed a minute. One that was sent with the link under a page needed 20. One from somebody outside waits for a person
   words: [pave team open]
 install:
   what: A version of `pave` that you can download
