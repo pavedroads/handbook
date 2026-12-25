@@ -29,4 +29,4 @@ An exception is for one app and 30 days at most. [Ask for more time](../do/ask-f
 
 A stricter rule warns first. For 30 days at least it only tells each owner what breaks it. From its day on it blocks. If attackers already use the hole, the day comes sooner.
 
-Each rule has a card in [guardrails](https://github.com/pavedroads/guardrails): why it is there, its limits, and the test that proves it. A decision is a reason. Only a rule can say no.
+Each rule has a card in [security-guardrails](https://github.com/pavedroads/security-guardrails): why it is there, its limits, and the test that proves it. A decision is a reason. Only a rule can say no.

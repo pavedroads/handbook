@@ -8,7 +8,7 @@ needs: [create, test-copy, release, rollback]
 
 # Ship a change
 
-<!-- facts: golden-paths/paths/ship-a-change.yaml -->
+<!-- facts: platform-golden-paths/paths/ship-a-change.yaml -->
 
 You need: a change in the repository of your app.
 

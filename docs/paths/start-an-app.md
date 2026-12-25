@@ -8,7 +8,7 @@ needs: [create, portal]
 
 # Start an app
 
-<!-- facts: golden-paths/paths/start-an-app.yaml -->
+<!-- facts: platform-golden-paths/paths/start-an-app.yaml -->
 
 You need: `pave`, and a team in which you are engineer or approver.
 
@@ -31,7 +31,7 @@ You need: `pave`, and a team in which you are engineer or approver.
     <!-- try: printed by Pave, with gift-cards in place of lunch -->
     ```text
     Plan, from the path "start an app":
-    + repository pavedroads/app-api-gift-cards
+    + repository pavedroads/product-api-gift-cards
     + owner checkout (approvers: Sofia and Yuki)
     + starter code in Node, with one component api
     + runs at http://gift-cards.development.pavedroads.localhost:7080
@@ -56,7 +56,7 @@ You need: `pave`, and a team in which you are engineer or approver.
 
 ## What you have now
 
-- a repository, `app-api-gift-cards`, with working code, tests and a pipeline, and a copy of it in a folder of that name
+- a repository, `product-api-gift-cards`, with working code, tests and a pipeline, and a copy of it in a folder of that name
 - an app that answers at `http://gift-cards.development.pavedroads.localhost:7080`
 - a page in the portal, with logs and figures
 - an owner: your team

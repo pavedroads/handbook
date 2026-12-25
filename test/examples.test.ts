@@ -4,7 +4,7 @@
 //   try: run, and answer --purpose "..."  the same, and these are the answers to what Pave asks
 //   try: run, and type some words         the same, and this is typed where the command shows nothing
 //   try: run, exit 6                      the page shows a no, so the command has to end with this code
-//   try: printed by Pave, with A in place of B   the page shows what comes out. docs/start.md of pave has the same lines, and a test there compares them with the real Pave
+//   try: printed by Pave, with A in place of B   the page shows what comes out. docs/start.md of platform-pave has the same lines, and a test there compares them with the real Pave
 //   try: read, because ...                the command can't run here, so only its words and flags are checked
 //   try: app check, with A in place of B  the page shows what pave app check says to this mistake in the file of refunds
 //   try: lines of app-file                the lines go into the whole file of refunds, and the contract checks it
@@ -38,7 +38,7 @@ const soon = (line: string) => line.replace(/\b20\d\d-\d\d-\d\d\b/g, new Date(Da
 const words = (line: string) => [...line.matchAll(/"([^"]*)"|(\S+)/g)].map(found => found[1] ?? found[2]!)
 
 const { read } = await commandList()
-const pave = await folderOf('pave')
+const pave = await folderOf('platform-pave')
 const [{ platform }, { people }, { compared }, { readApp }] = await Promise.all(['test/help.ts', 'test/stand-in.ts', 'do/check.ts', 'app-file.ts'].map(file => import(`${pave}/command/${file}`)))
 
 describe('Every example is run', () => {
@@ -110,7 +110,7 @@ describe('Every example is run', () => {
     const start = readFileSync(join(pave, 'docs/start.md'), 'utf8'), shown = examples.filter(({ how }) => how.startsWith('printed by Pave'))
     assert.ok(shown.length > 0)
     assert.deepEqual(shown.flatMap(example => notPrinted(example, start)), [])
-    assert.deepEqual(notPrinted({ ...shown[0]!, at: 'here', text: shown[0]!.text.replace('/app-api-', '/') }, start), ['here: Pave says "+ repository pavedroads/app-api-gift-cards"'])
+    assert.deepEqual(notPrinted({ ...shown[0]!, at: 'here', text: shown[0]!.text.replace('/product-api-', '/') }, start), ['here: Pave says "+ repository pavedroads/product-api-gift-cards"'])
   })
 })
 

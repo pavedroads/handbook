@@ -6,11 +6,11 @@ look-again: 2027-06-24
 needs: []
 ---
 
-# Everything public, except what Porthos finds
+# Everything public, except what our scanner finds
 
 ## What we do
 
-All code, all lists and all decisions are public, under the MIT licence. One repository is private: the list of flaws that Porthos has found. Twenty-four repositories in all, and one more for each app that is there for practice.
+All code, all lists and all decisions are public, under the MIT licence. One repository is private: the list of flaws that Porthos, our scanner, has found. Twenty-four repositories in all, and one more for each app that is there for practice.
 
 ## Why
 

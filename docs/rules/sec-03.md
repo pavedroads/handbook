@@ -8,7 +8,7 @@ needs: [signatures, locks, yes-page, release, rollback, stop]
 
 # SEC-03: two people behind every change
 
-<!-- facts: guardrails/rules/sec-03.yaml -->
+<!-- facts: security-guardrails/rules/sec-03.yaml -->
 
 ## Why
 

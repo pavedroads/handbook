@@ -30,7 +30,7 @@ It goes back when more of its calls fail, or when it is clearly slower. All call
 
 On 25 December 2026 we put a mistake into a version of `refunds` on purpose. Its tests were green, and it was healthy in staging. In production it got a tenth of the calls. Our customers there are programs, and some of them waited for an answer that did not come.
 
-After 2 minutes and 34 seconds 3 of its 59 calls had failed, and none of the 456 to the old version. So every call went back. Nobody pressed anything, and three seconds later the team could read why. [The release](https://github.com/pavedroads/app-api-refunds/releases/tag/v1.2.0) still says what became of it.
+After 2 minutes and 34 seconds 3 of its 59 calls had failed, and none of the 456 to the old version. So every call went back. Nobody pressed anything, and three seconds later the team could read why. [The release](https://github.com/pavedroads/product-api-refunds/releases/tag/v1.2.0) still says what became of it.
 
 ## What it can't notice
 

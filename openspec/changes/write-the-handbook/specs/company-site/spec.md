@@ -8,7 +8,7 @@ Everything that we publish, at one address: the handbook and the wiki of every t
 
 ### Requirement: One public address
 
-`https://pavedroads.dev` SHALL hold the handbook, the wikis under `/teams/<team>/`, the slides under `/slides/`, the schemas of `specs` under `/schemas/`, and a page for each kind of signed statement under `/evidence/`. `www` SHALL lead there. Programs read the last two, so their addresses SHALL never change. The running platform SHALL never answer there (`clusters/demo-machine`).
+`https://pavedroads.dev` SHALL hold the handbook, the wikis under `/teams/<team>/`, the slides under `/slides/`, the schemas of `specs` under `/schemas/`, and a page for each kind of signed statement under `/evidence/`. `www` SHALL lead there. Programs read the last two, so their addresses SHALL never change. The running platform SHALL never answer there (`platform-clusters/demo-machine`).
 
 #### Scenario: After a talk
 

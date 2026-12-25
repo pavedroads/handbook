@@ -16,7 +16,7 @@ Pave has already copied the repository into a folder of the same name.
 
 <!-- try: run in the app -->
 ```console
-$ cd app-api-practice-owen
+$ cd product-api-practice-owen
 $ git switch -c say-hello
 ```
 

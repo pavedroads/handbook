@@ -104,7 +104,7 @@ describe('What a contract says is not written again', () => {
   })
   test('each rule, each path and each type has its place: as many as there are cards', async () => {
     const shown = written.flatMap(({ body }) => /^<!-- facts: (\S+) -->$/m.exec(body)?.[1] ?? []).sort()
-    const cards = (await Promise.all([['guardrails', /^rules\/[^/]+\.yaml$/], ['golden-paths', /^paths\/[^/]+\.yaml$/]].map(async ([repository, which]) =>
+    const cards = (await Promise.all([['security-guardrails', /^rules\/[^/]+\.yaml$/], ['platform-golden-paths', /^paths\/[^/]+\.yaml$/]].map(async ([repository, which]) =>
       Object.keys(await onMain(repository as string)).filter(file => (which as RegExp).test(file)).map(file => `${repository}/${file}`)))).flat().sort()
     assert.deepEqual(shown, cards)
     const all: string[] = [...words.componentTypes, ...words.resourceTypes].sort(), { body } = page('look-up/types.md')
@@ -113,15 +113,15 @@ describe('What a contract says is not written again', () => {
     assert.deepEqual([...body.matchAll(/^\| `([a-z]+)` \| \d+\.\d+\.\d+ \|/gm)].map(([, type]) => type).sort(), all)
   })
   test('Owen looks for the code of payments', () => {
-    const { body } = repositoryPage('app-api-payments: {team: checkout, was: payments}\napp-web-old-shop: {team: merchants, retired: 2027-03-01}\npave: platform\nteam-checkout: checkout\n')
-    assert.match(body, /^\| `payments` \| \[app-api-payments\]\(https:\/\/github\.com\/pavedroads\/app-api-payments\) \| Checkout \|$/m)
-    assert.match(body, /^\| `old-shop`, ended 2027-03-01 \| \[app-web-old-shop\]\(\S+\) \| Merchants \|$/m)
-    assert.match(body, /^\| `app-<type>-<app>` \| .+ \| `app-api-payments` \|$/m, 'the pattern is the one of specs')
+    const { body } = repositoryPage('product-api-payments: checkout\nproduct-web-old-shop: {team: merchants, retired: 2027-03-01}\nplatform-pave: platform\nteam-checkout: checkout\n')
+    assert.match(body, /^\| `payments` \| \[product-api-payments\]\(https:\/\/github\.com\/pavedroads\/product-api-payments\) \| Checkout \|$/m)
+    assert.match(body, /^\| `old-shop`, ended 2027-03-01 \| \[product-web-old-shop\]\(\S+\) \| Merchants \|$/m)
+    assert.match(body, /^\| `product-<type>-<app>` \| .+ \| `product-api-payments` \|$/m, 'the pattern is the one of specs')
     assert.match(repositoryPage('org: security\n.new: security\n').body, /^\| \[\.new\]\(\S+\) \| nobody has described it here yet \| Security \|$/m, 'a new repository never stops the site')
     assert.ok(!page('look-up/repositories.md').body.includes(notDescribed), 'org has a new repository. Say in site/lists.ts what is in it')
     // The pages where the question comes up lead to this one, and no page of ours explains it a second time.
     for (const file of ['paths/start-an-app.md', 'learn/2-build.md', 'no/name-does-not-fit.md', 'look-up/words.md']) assert.match(page(file).body, /look-up\/repositories\/#how-they-are-called\)/, file)
-    assert.deepEqual(written.filter(({ body }) => body.includes('app-<type>-')).map(({ file }) => file), [])
+    assert.deepEqual(written.filter(({ body }) => body.includes('product-<type>-')).map(({ file }) => file), [])
   })
   test('a link to one of our repositories leads straight there, by the name that stands in org', async () => {
     const list = parse((await onMain('org'))['repositories.yaml']!) as Record<string, unknown>

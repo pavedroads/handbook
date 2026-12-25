@@ -16,7 +16,7 @@ needs: [blocks, alarms, more-alarms]
 
 You are from Security. Everybody else: call Security, and touch nothing.
 
-1. Read why it was blocked: its line in [`blocked.yaml`](https://github.com/pavedroads/guardrails/blob/main/blocked.yaml) names a record.
+1. Read why it was blocked: its line in [`blocked.yaml`](https://github.com/pavedroads/security-guardrails/blob/main/blocked.yaml) names a record.
 2. Is somebody inside, or does the image send out what it should not? Stop the app now. All of its data stays:
 
     <!-- try: run, as amara-mensah -->

@@ -30,8 +30,8 @@ const titles: Record<string, [string, string]> = {
   'run-record': ['The run record', 'Who asked, who agreed, and what came out.'],
   'pave-api': ["Pave's API", 'What a workflow asks Pave for.'],
   'org-lists': ['The lists in org', 'Accounts, guests, repositories, who is on call, and the strong accounts.'],
-  'guardrails-lists': ['The lists in guardrails', 'Blocked images, and the versions of the shared build that count.'],
-  'golden-paths-lists': ['The list in golden-paths', 'Which version of each type belongs together.'],
+  'guardrails-lists': ['The lists in security-guardrails', 'Blocked images, and the versions of the shared build that count.'],
+  'golden-paths-lists': ['The list in platform-golden-paths', 'Which version of each type belongs together.'],
   common: ['Small forms that others share', 'Names, days, times and numbers.'],
   evidence: ['Signed statements', 'What the signatures say. Each one has a page of its own.'],
   release: ['A release in the cluster', 'How the programs of Pave hand a release to each other.']
@@ -137,7 +137,7 @@ function examples(contract: string): [string, string][] {
   for (const [file, text] of Object.entries(readCompany(join(specs, 'company')))) {
     const kind = kindOfPlace(file)?.kind
     if (!kind || found.has(kind)) continue
-    const home = (words.kinds as Record<string, string>)[kind] ?? (file.startsWith('org/') ? 'org-lists' : file.startsWith('guardrails/') ? 'guardrails-lists' : 'golden-paths-lists')
+    const home = (words.kinds as Record<string, string>)[kind] ?? (file.startsWith('org/') ? 'org-lists' : file.startsWith('security-guardrails/') ? 'guardrails-lists' : 'golden-paths-lists')
     if (home === contract) found.set(kind, [file, text])
   }
   return [...found.values()]

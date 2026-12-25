@@ -8,7 +8,7 @@ needs: [partners, ends]
 
 # Connect a partner
 
-<!-- facts: golden-paths/paths/connect-a-partner.yaml -->
+<!-- facts: platform-golden-paths/paths/connect-a-partner.yaml -->
 
 A partner is another company: a bank, a card processor, an identity check. Every way out is closed until Security opens it, for one app and for the data that you name.
 

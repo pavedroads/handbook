@@ -40,6 +40,6 @@ We use one word for one thing. If two words mean the same, a new colleague looks
 | Name | What it is |
 |---|---|
 | **Pave** | the program behind the command `pave` and the portal. It asks for you, and waits for you |
-| **Porthos** | looks for flaws in our images, those that run and those that will, and says which one breaks a rule |
+| **Porthos** | our scanner. It looks for flaws in our images, those that run and those that will, and says which one breaks a rule |
 | **OpenRiti** | the engine below Pave. It turns descriptions into running programs. Not made by us |
 | **Kubernetes, Flux, Kyverno, Cilium** | parts below the engine. You can work here for years without them |

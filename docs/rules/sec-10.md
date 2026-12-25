@@ -8,11 +8,11 @@ needs: [signatures, custom, dependabot]
 
 # SEC-10: an approved base, or our own copy
 
-<!-- facts: guardrails/rules/sec-10.yaml -->
+<!-- facts: security-guardrails/rules/sec-10.yaml -->
 
 ## Why
 
-Everything in the base runs with your app, and you never see it. So we use a few bases. Somebody has looked at who makes them, and Porthos looks at them every day.
+Everything in the base runs with your app, and you never see it. So we use a few bases. Somebody has looked at who makes them, and Porthos, our scanner, looks at them every day.
 
 ## When it says no
 
@@ -26,7 +26,7 @@ You read which line of the `Dockerfile` does not fit, and the line that belongs 
 | Node 26 | `node-26` | Node, and nothing else. No shell |
 | type `custom` | `debian-13` | Debian with a shell |
 
-The cards stand in [images](https://github.com/pavedroads/images), each with its maker and the month in which it ends. Write tag and digest. Dependabot opens a pull request when there is a new one.
+The cards stand in [platform-images](https://github.com/pavedroads/platform-images), each with its maker and the month in which it ends. Write tag and digest. Dependabot opens a pull request when there is a new one.
 
 ## You need another base
 

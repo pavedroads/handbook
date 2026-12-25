@@ -16,7 +16,7 @@ A decision is a reason, and it can't say no to anybody. What says no is [a rule]
 
 1. [An invented payments firm](01-the-company.md)
 2. [The names Pave and pavedroads.dev](02-the-names.md)
-3. [Everything public, except what Porthos finds](07-the-repositories.md)
+3. [Everything public, except what our scanner finds](07-the-repositories.md)
 
 ## How a team works
 

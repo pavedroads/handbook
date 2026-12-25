@@ -1,6 +1,6 @@
 ---
 kind: do
-says: Porthos could not look into a repository or at an image, or found more than it can list. What that means, and when somebody has to act.
+says: Our scanner could not look into a repository or at an image, or found more than it can list. What that means, and when somebody has to act.
 owner: security
 look-again: 2027-06-25
 needs: [porthos]
@@ -8,7 +8,7 @@ needs: [porthos]
 
 # Porthos could not look
 
-**You read:** a finding that names one of our repositories, or an image that others made. It says that Porthos could not look at it, or that there are more keys in a repository than Porthos can list.
+**You read:** a finding of Porthos, our scanner, that names one of our repositories, or an image that others made. It says that Porthos could not look at it, or that there are more keys in a repository than Porthos can list.
 
 **It means:** nobody knows what lies there. That is not the same as "nothing found".
 

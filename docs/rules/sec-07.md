@@ -8,7 +8,7 @@ needs: [signatures, partners]
 
 # SEC-07: no root, no extra powers
 
-<!-- facts: guardrails/rules/sec-07.yaml -->
+<!-- facts: security-guardrails/rules/sec-07.yaml -->
 
 ## Why
 

@@ -1,6 +1,6 @@
 ---
 kind: do
-says: Porthos found a key or a password in an image, or in the history of a repository. Change it today.
+says: Our scanner found a key or a password in an image, or in the history of a repository. Change it today.
 owner: security
 look-again: 2027-03-25
 needs: [porthos]
@@ -8,7 +8,7 @@ needs: [porthos]
 
 # A key got out
 
-**You read:** a finding of Porthos that names a file, a line and a kind of key. It never shows the key itself.
+**You read:** a finding of Porthos, our scanner. It names a file, a line and a kind of key, and never shows the key itself.
 
 **It means:** a key or a password lies in an image, or in an old commit of a repository. Everybody could read it since then. So it is used up, also when nobody seems to have found it.
 

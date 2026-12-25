@@ -42,7 +42,7 @@ On the day that the page names, a card SHALL ask its owner whether the decision 
 
 ### Requirement: Only what every team follows
 
-A decision about one app SHALL stay in the repository of that app, and one about how a team works in the wiki of that team. The handbook holds only what every team follows. A decision is a reason, and no page can say no to anybody: what says no is a rule with a test (`guardrails/rules`).
+A decision about one app SHALL stay in the repository of that app, and one about how a team works in the wiki of that team. The handbook holds only what every team follows. A decision is a reason, and no page can say no to anybody: what says no is a rule with a test (`security-guardrails/rules`).
 
 #### Scenario: A choice inside one app
 

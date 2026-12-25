@@ -1,6 +1,6 @@
 ---
 kind: understand
-says: "The build signs what it built, Porthos what it looked at, and pave-approval what a person agreed to."
+says: "The build signs what it built, our scanner Porthos what it looked at, and pave-approval what a person agreed to."
 owner: security
 look-again: 2027-06-24
 needs: [signatures, yes-page]
@@ -10,7 +10,7 @@ needs: [signatures, yes-page]
 
 ## What we do
 
-Each signature comes from whoever saw the thing itself. The shared build signs what it built. Porthos signs "ready", for 48 hours. `pave-approval` signs the permit after a person said yes. Production starts nothing without the first and the last.
+Each signature comes from whoever saw the thing itself. The shared build signs what it built. Porthos, our scanner, signs "ready", for 48 hours. `pave-approval` signs the permit after a person said yes. Production starts nothing without the first and the last.
 
 A date is checked when a person decides, never when a machine starts.
 

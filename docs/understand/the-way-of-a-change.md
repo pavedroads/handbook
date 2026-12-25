@@ -16,7 +16,7 @@ needs: [release]
 | 2. Pull request | your tests, the rules, and a colleague | checks in 10 minutes, a colleague within half a day |
 | 3. Build | the shared build makes one image, lists its parts and signs it | 5 minutes |
 | 4. Development | does it start, and is it healthy? | minutes |
-| 5. Staging | 30 healthy minutes, and Porthos looks for known flaws | 30 minutes |
+| 5. Staging | 30 healthy minutes, and Porthos, our scanner, looks for known flaws | 30 minutes |
 | 6. The yes | an approver sees every value that will change | as long as they need |
 | 7. Production | 10%, 50%, then all calls, compared with the old version | all calls after 20 minutes, done after 50 |
 

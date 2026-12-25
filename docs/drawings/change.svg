@@ -22,7 +22,7 @@
 <polyline points="592,56 606,56" class="w"/><path d="M0,0L-12,-6.5L-12,6.5Z" class="h" transform="translate(614,56)rotate(0)"/>
 <g class="box"><rect x="616" y="10" width="180" height="92" rx="10" stroke-width="1.5" class="blue"/><text x="626" y="34" class="b blue-t">4. Development</text><text x="626" y="54" class="s blue-n">does it start?</text></g>
 <polyline points="706,102 706,126 94,126 94,140" class="w"/><path d="M0,0L-12,-6.5L-12,6.5Z" class="h" transform="translate(94,148)rotate(90)"/>
-<g class="box"><rect x="4" y="150" width="180" height="92" rx="10" stroke-width="1.5" class="blue"/><text x="14" y="174" class="b blue-t">5. Staging</text><text x="14" y="194" class="s blue-n">30 healthy minutes,</text><text x="14" y="215" class="s blue-n">and Porthos looks</text></g>
+<g class="box"><rect x="4" y="150" width="180" height="92" rx="10" stroke-width="1.5" class="blue"/><text x="14" y="174" class="b blue-t">5. Staging</text><text x="14" y="194" class="s blue-n">30 healthy minutes,</text><text x="14" y="215" class="s blue-n">and our scanner looks</text></g>
 <polyline points="184,196 198,196" class="w"/><path d="M0,0L-12,-6.5L-12,6.5Z" class="h" transform="translate(206,196)rotate(0)"/>
 <g class="box"><rect x="208" y="150" width="180" height="92" rx="10" stroke-width="1.5" class="purple"/><text x="218" y="174" class="b purple-t">6. A yes</text><text x="218" y="194" class="s purple-n">an approver sees</text><text x="218" y="215" class="s purple-n">every value</text></g>
 <polyline points="388,196 402,196" class="w"/><path d="M0,0L-12,-6.5L-12,6.5Z" class="h" transform="translate(410,196)rotate(0)"/>

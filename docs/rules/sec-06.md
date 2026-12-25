@@ -8,7 +8,7 @@ needs: [walls, partners, more-alarms]
 
 # SEC-06: closed, unless a line opens it
 
-<!-- facts: guardrails/rules/sec-06.yaml -->
+<!-- facts: security-guardrails/rules/sec-06.yaml -->
 
 ## Why
 

@@ -8,7 +8,7 @@ needs: [pave]
 
 # SEC-08: every decision kept, and never edited
 
-<!-- facts: guardrails/rules/sec-08.yaml -->
+<!-- facts: security-guardrails/rules/sec-08.yaml -->
 
 ## Why
 
