@@ -27,7 +27,7 @@ The site is built from six repositories: this one, and the wiki of each of our f
 
 **The last good version of a page comes from Git.** The site stores nothing of its own: it goes back through the versions of that page until one may be shown, 30 at most, and writes at the top that it is an older one. Does GitHub not give us a wiki, the site takes back what it showed last, from its own public address. Looked at: a branch with good copies. It needs a job that may write, and that job would read what strangers wrote.
 
-**The title of a page becomes plain words.** Zensical writes a title into the menu of every page as it stands. With a tag in a title, one wiki could have changed the whole site. The title of a link is worse: the look of the site writes it into the page as HTML when the mouse rests on it. So a page with a `<` in such a title is refused.
+**The title of a page becomes plain words.** Zensical writes a title into the menu of every page as it stands. With a tag in a title, one wiki could have changed the whole site. The tooltips of Zensical (`content.tooltips`) are switched off for the same reason: they write the title of a link, and a long name in a menu, into the page as HTML when the mouse rests on it. A real mouse in the test found both.
 
 **What Platform has read stands in a list in this repository:** the page and the digest of exactly this text. So a yes to HTML is a pull request like any other, and one changed letter ends it.
 

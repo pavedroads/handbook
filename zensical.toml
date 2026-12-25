@@ -20,10 +20,10 @@ language = "en"
 font = false
 favicon = "road.svg"
 logo = "road.svg"
+# Never add content.tooltips: it writes titles, and long names in a menu, into the page as HTML. With it, a heading in a wiki could run a program.
 features = [
   "content.action.edit",
   "content.code.copy",
-  "content.tooltips",
   "navigation.footer",
   "navigation.indexes",
   "navigation.instant",
