@@ -156,7 +156,7 @@ partners:
 look-inside:
   what: A look inside production, for one hour at most
   runs: 2026-12-25
-  seen: Whoever was on call looked into the first live app for 5 minutes, after an approver had agreed in a rehearsal. A setting that could be a secret was hidden, each typed word stands in the record, and the look ended by itself
+  seen: Whoever was on call looked into the first live app for 5 minutes, after an approver had agreed in a rehearsal. A setting that could be a secret was hidden, each word that the look answered stands in the record, and the look ended by itself
   leans: [pave, yes-page]
   words: [pave access request]
 secrets:
