@@ -24,7 +24,7 @@ needs: [alarms, by-hand]
 | Waits | Goes on |
 |---|---|
 | new apps, new releases, yeses that Pave asks for | every app, and a release that is on its way |
-| the hourly checks. GitHub's own timer should start them later, and has not done it once so far | going back and stopping by hand |
+| the hourly checks. GitHub's own timer should start them too, but it comes hours late or not at all | going back and stopping by hand |
 
 ## Afterwards
 

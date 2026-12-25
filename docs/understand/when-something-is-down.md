@@ -87,7 +87,7 @@ What stands only in the first table is how it is built. It was not part of this 
 
 A silent system can't say that it is silent. So the approval machine, which stands apart, looks at the clusters from outside and raises the alarm: [No figures arrive](../alarms/no-figures.md), [Pave is silent](../alarms/pave-is-silent.md).
 
-And who looks at the approval machine? A small program on GitHub. The machine leaves a sign there every ten minutes, and the program raises the alarm when the sign is older than half an hour: [Nobody looks from outside](../alarms/nobody-looks.md). Pave starts this program once an hour. GitHub's own timer should do it four times an hour, and has not started one of our programs yet. So while Pave is silent too, nobody can count on this look today.
+And who looks at the approval machine? A small program on GitHub. The machine leaves a sign there every ten minutes, and the program raises the alarm when the sign is older than half an hour: [Nobody looks from outside](../alarms/nobody-looks.md). Pave starts this program once an hour. GitHub's own timer should do it four times an hour, but it comes hours late or not at all. So while Pave is silent too, nobody can count on this look today.
 
 ## In the demo
 

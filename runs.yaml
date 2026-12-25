@@ -11,7 +11,7 @@ site:
 clusters:
   what: Three clusters with the engine OpenRiti, on one machine
   runs: 2026-12-25
-  seen: 42 checks on clusters made from nothing, all of them well. Then we stopped parts of the platform on purpose, and the apps went on. Without one of the two machines of production nobody could finish a payment for ten minutes, but none was lost. When the machine under all three was restarted, nobody could pay for three and a half minutes, and nothing was taken twice
+  seen: 42 checks on clusters made from nothing, all of them well. Then we stopped parts of the platform on purpose, and the apps went on. Without one of the two machines of production nobody could finish a payment for ten minutes, but none was lost. When the machine under all three was restarted, nobody could pay for three and a half minutes, and nothing was taken twice. After the first restart one of the two machines of production was too full, and three programs that send figures did not come back by themselves. That is mended
 steps:
   what: A new version gets 10, 50 and 100% of the calls, and goes back by itself when it fails
   runs: 2026-12-25
@@ -189,7 +189,7 @@ alarms:
 more-alarms:
   what: The other alarms, such as slow calls, copies that stop or a blocked image that still runs
   runs: no
-  so-far: They are written, and tests ring them. Two of them have opened issues. The one for a timed run is still open. The one for many blocked calls rang for nothing, because a store of files asks for one name in several ways, and each no counted. That is mended. Nobody has seen one of the others open an issue yet. The one for a commit that came past us begins with the first key of a real person
+  so-far: They are written, and tests ring them. Three of them have opened issues. The one for a timed run is still open. The one for many blocked calls rang for nothing, because a store of files asks for one name in several ways, and each no counted. That is mended. The one about the emergency key rang twice while production was off, because nobody could look at the key then, and it closed by itself. Nobody has seen one of the others open an issue yet. The one for a commit that came past us begins with the first key of a real person
 agent-switch:
   what: Stopping an agent with `pave`, and letting it go on
   runs: 2026-12-25
@@ -216,7 +216,7 @@ ends:
 night:
   what: The nightly run of the tutorial and the paths
   runs: no
-  so-far: A test does the first morning with the code of a new app, at each change of this handbook. The first path was walked five times for real. No clock starts any of this yet
+  so-far: A test does the first morning with the code of a new app, at each change of this handbook and once a night. GitHub's timer started it for the first time on 25 December 2026, seven hours late. No clock starts the paths yet. The first one was walked five times for real
 domain:
   what: The address pavedroads.dev
   runs: no

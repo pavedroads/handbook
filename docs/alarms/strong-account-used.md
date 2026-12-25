@@ -12,6 +12,8 @@ needs: [alarms, more-alarms]
 
 **It means:** a few accounts can do nearly everything: the owners on GitHub, the key services, the approval machine, the sign-in. Two named people should hold each of them, so that the other one is called when somebody uses one.
 
+**It says "Nobody can see the emergency key from outside"?** Then nobody used an account. The page of the key did not open, so nobody could look. That came twice on 25 December 2026, each time while production was off, and it closed by itself. Production is well again, and the alarm stays? Call Platform.
+
 **Today** only the emergency key of production is looked at. And one real person holds all of these accounts, so nobody else can be called yet.
 
 ## Do this first, as the other holder
