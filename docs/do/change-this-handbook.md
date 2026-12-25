@@ -55,6 +55,8 @@ A page with something else in it keeps its last good version, and everything els
 2. Export all pages as a PDF over `slides/paved-roads-slides.pdf`. A check compares the two, word for word.
 3. Mend what we say to that slide in `slides/words.md`.
 
+**Not there yet:** a plain export loses the title of the PDF, its outline, and every link from one slide to another. A check finds that, and no program here puts them back. Say so in your pull request. The check stays red until we have put them back.
+
 A file whose properties name a person, an address or a folder is refused.
 
 ## How we write
