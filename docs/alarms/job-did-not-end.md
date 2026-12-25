@@ -1,0 +1,35 @@
+---
+kind: do
+says: A job has no good end by its time. It failed, it hangs, or it never started.
+owner: platform
+look-again: 2027-03-25
+needs: [alarms]
+---
+
+# Alarm: a job did not end well
+
+**It says:** "payouts/payout-file has no good end since 02:30. It should have ended by 03:15."
+
+## Do this first
+
+1. See what became of it:
+
+    <!-- try: run -->
+    ```console
+    $ pave app status payouts
+    $ pave app logs payouts --env production
+    ```
+
+2. **It failed or never started:** start it again. It uses the same key as the missed run, so nothing is sent twice.
+
+    <!-- try: run -->
+    ```console
+    $ pave app start payouts/payout-file --reason "The run of 02:30 failed"
+    ```
+
+3. **It hangs:** look at whom it calls last. Is the bank down? Then wait, and start it again later.
+4. **It fails a second time:** wake an approver of the team, if the runbook says that this can't wait until the morning.
+
+## Before you start it again
+
+Read the runbook when the job pays money out. Two people agree to an extra run. A run that failed or was missed takes one.

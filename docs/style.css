@@ -1,0 +1,42 @@
+/* A small layer over Zensical's own style. The four kinds of page have the colours of our drawings. */
+:root {
+  --kind-learn: #115e4f; --kind-learn-soft: #e7f4ef;
+  --kind-do: #6b4a00; --kind-do-soft: #fff5db;
+  --kind-look-up: #1d4f78; --kind-look-up-soft: #e9f1fa;
+  --kind-understand: #4b3785; --kind-understand-soft: #f2eefb;
+}
+[data-md-color-scheme="slate"] {
+  --kind-learn: #8fdcc6; --kind-learn-soft: #143029;
+  --kind-do: #f2cf6b; --kind-do-soft: #33290f;
+  --kind-look-up: #9cc8f0; --kind-look-up-soft: #14293d;
+  --kind-understand: #cbbcf5; --kind-understand-soft: #271f45;
+  color-scheme: dark;
+}
+.md-typeset { line-height: 1.65; }
+.md-typeset .kind {
+  display: inline-block; margin: 0 0 .6rem; padding: .1rem .55rem; border-radius: 1rem;
+  font-size: .65rem; font-weight: 600; letter-spacing: .01em;
+}
+.kind--learn { color: var(--kind-learn); background: var(--kind-learn-soft); }
+.kind--do { color: var(--kind-do); background: var(--kind-do-soft); }
+.kind--look-up { color: var(--kind-look-up); background: var(--kind-look-up-soft); }
+.kind--understand { color: var(--kind-understand); background: var(--kind-understand-soft); }
+
+/* The four doors on the first page: a plain list in Markdown, shown as cards. */
+.md-typeset .doors ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem; margin: 1.2rem 0; padding: 0; list-style: none; }
+.md-typeset .doors ul li { margin: 0; padding: .9rem 1rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .5rem; }
+.md-typeset .doors li > a:first-child, .md-typeset .doors li > strong > a { font-weight: 700; }
+
+.md-typeset .end { margin-top: 3rem; padding-top: .8rem; border-top: 1px solid var(--md-default-fg-color--lightest); font-size: .7rem; }
+.md-typeset .end p { margin: .3rem 0; }
+.md-typeset .end__report { font-weight: 600; text-decoration: underline; margin-right: .4rem; }
+.md-typeset .end__facts { color: var(--md-default-fg-color--light); }
+
+/* A drawing keeps its own card, and can be moved sideways on a phone instead of getting too small to read. */
+.md-typeset .drawing { overflow-x: auto; margin: 1.2rem 0; }
+.md-typeset .drawing img { min-width: 40rem; width: 100%; height: auto; display: block; }
+
+.md-typeset table:not([class]) { font-size: .72rem; }
+.md-typeset table:not([class]) th { min-width: 5rem; }
+/* Whoever uses the keyboard always sees where they are. */
+:focus-visible { outline: 3px solid var(--kind-look-up); outline-offset: 2px; border-radius: .15rem; }

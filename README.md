@@ -1,9 +1,43 @@
 # handbook
 
-How to learn, do, look up and understand everything on the platform.
+How to learn, do, look up and understand everything on the platform, from the invitation to a first change live on the same day.
 
-From the invitation to a first change live on the same day.
+**Read it at <https://pavedroads.github.io/handbook/>.** On the day the name `pavedroads.dev` leads there, that is its address. Every link works at both.
 
-**Start with the spec.** [Why and what](openspec/changes/write-the-handbook/proposal.md), [how](openspec/changes/write-the-handbook/design.md), [what is done and what is not](openspec/changes/write-the-handbook/tasks.md). It was written first, and it is what we build against.
+It is for everybody who builds on the platform, and most of all for somebody on their first day. When `pave` says no or an alarm rings, the address in the message leads to a page here.
 
-This repository belongs to Platform. It is one of several that make up [Paved Roads](https://github.com/pavedroads), a small and complete example of a developer platform. Licence: [MIT](LICENSE).
+## Try it in five minutes
+
+You need Node 26 and Python 3.12.
+
+```console
+$ npm ci --ignore-scripts
+$ npm run tools       # Zensical, the program that makes the site, into .venv/
+$ npm run build
+$ npm run serve       # then open http://127.0.0.1:8123/handbook/
+```
+
+`npm test` builds the site for both addresses and follows every link. It also looks at the language, and at the promise that a page never shows what does not run.
+
+## What is where
+
+| Folder | What is in it |
+|---|---|
+| `docs/` | the pages, plain Markdown. `docs/nav.yaml` holds their order |
+| `runs.yaml` | what runs today. A page that needs something else says so at its top, by itself |
+| `site/` | puts the site together, and makes the pages that nobody writes by hand |
+| `drawings/` | the program that draws. `npm run drawings` writes the pictures |
+| `parts/` | the few parts of Zensical's look that we changed |
+
+[Change this handbook](docs/do/change-this-handbook.md) says how to mend a page or to write one.
+
+## How it is released
+
+There are no versions. What is on `main` is on the site ten minutes later ([site.yml](.github/workflows/site.yml)).
+
+## Where the rest is written
+
+- **The spec:** [why and what](openspec/changes/write-the-handbook/proposal.md), [how](openspec/changes/write-the-handbook/design.md), [what is done and what is not](openspec/changes/write-the-handbook/tasks.md). It was written first, and it is what we build against.
+- **The contracts** between the repositories: [specs](https://github.com/pavedroads/specs).
+
+This repository belongs to Platform. It is one of several that make up [Paved Roads](https://github.com/pavedroads), a small and complete example of a developer platform. Licence: [MIT](LICENSE). The files in `parts/` come from [Zensical](https://github.com/zensical/ui) (MIT).

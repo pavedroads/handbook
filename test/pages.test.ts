@@ -1,0 +1,125 @@
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, test } from 'node:test'
+import { drawings } from '../drawings/all.ts'
+import { onTop, withNote } from '../site/make.ts'
+import { made } from '../site/made.ts'
+import { nav } from '../site/nav.ts'
+import { addressOf, kinds, readPage, readPages, type Page } from '../site/pages.ts'
+import { missing, readRuns } from '../site/runs.ts'
+
+const root = join(import.meta.dirname, '..')
+const written = readPages(join(root, 'docs'))
+const things = readRuns(join(root, 'runs.yaml'))
+const pages = [...written, ...made(things).pages]
+const page = (file: string) => pages.find(page => page.file === file)!
+const top = '---\nkind: do\nsays: One sentence.\nowner: platform\nlook-again: 2027-01-01\n---\n\n'
+
+describe('Four kinds of page, never mixed', () => {
+  test('Owen has something to finish', () => {
+    const database = page('do/add-a-database.md')
+    assert.equal(database.kind, 'do')
+    assert.match(database.body, /\n1\. /, 'it holds the steps')
+    assert.match(database.body, /\n## If it fails\n/, 'and what to do if one fails')
+  })
+  test('each page says which kind it is, and a page without one is refused', () => {
+    for (const { file, kind } of pages) assert.ok(kind in kinds, file)
+    assert.throws(() => readPage('do/x.md', top.replace('kind: do', 'kind: both') + '# X\n'), /do\/x\.md: kind has to be one of learn, do, look-up, understand, not both/)
+  })
+  test('a page to understand holds no numbered commands to type', () => {
+    for (const { file, body } of pages.filter(page => page.kind === 'understand')) assert.doesNotMatch(body, /```console/, `${file} shows commands. Move them to a page of the kind "do".`)
+  })
+})
+
+describe('One page for each path and each no', () => {
+  const words = readFileSync(join(root, 'test/addresses.txt'), 'utf8').trim().split('\n')
+  test('SEC-04 says no', () => {
+    const rule = page('rules/sec-04.md')
+    assert.match(rule.body, /Open the pull request/, 'how to bring in the fix')
+    assert.match(rule.body, /pave exception request SEC-04/, 'how to ask for an exception')
+  })
+  test('every address that others name has a page', () => {
+    const there = new Set(pages.map(page => addressOf(page.file)))
+    for (const address of words) assert.ok(there.has(address), `${address} has no page, and a program of ours leads people there`)
+  })
+  test('each refusal says what it means, and what to do now', () => {
+    for (const { file, body } of pages.filter(page => page.file.startsWith('no/') && page.file !== 'no/index.md')) {
+      assert.match(body, /\*\*(You read|It was public)/, `${file} does not say what somebody has read`)
+      assert.match(body, /\*\*What to do now\*\*/, `${file} does not say what to do now`)
+    }
+  })
+  test('the lists of refusals, rules and alarms name every one of their pages', () => {
+    for (const folder of ['no', 'rules', 'alarms', 'paths']) {
+      const list = page(`${folder}/index.md`).body
+      for (const file of readdirSync(join(root, 'docs', folder))) if (file !== 'index.md') assert.ok(list.includes(`(${file})`), `docs/${folder}/index.md does not name ${file}`)
+    }
+  })
+})
+
+describe('Written pages have an owner and a day', () => {
+  test('a page without an owner or a day is refused', () => {
+    assert.throws(() => readPage('do/x.md', top.replace('owner: platform\n', '') + '# X\n'), /owner is missing/)
+    assert.throws(() => readPage('do/x.md', top.replace('look-again: 2027-01-01\n', '') + '# X\n'), /look-again is missing/)
+  })
+  test('every owner is a team, and every day is a day', () => {
+    for (const { file, owner, lookAgain } of written) {
+      assert.match(owner!, /^(platform|security)$/, file)
+      assert.match(lookAgain!, /^\d{4}-\d\d-\d\d$/, file)
+    }
+  })
+})
+
+describe('The page is wrong, never the reader', () => {
+  test('This did not work: the issue names the page and its version', () => {
+    const { report } = onTop(page('learn/4-break.md'))
+    const link = new URL(report!)
+    assert.equal(link.pathname, '/pavedroads/handbook/issues/new')
+    assert.equal(link.searchParams.get('template'), 'wrong.yml')
+    assert.equal(link.searchParams.get('where'), '4. Break it, /learn/4-break/')
+    assert.match(link.searchParams.get('version')!, /^[0-9a-f]{7}$/)
+  })
+})
+
+describe('What a contract says is not written again', () => {
+  test('the pen on a made page opens the file behind it', () => {
+    assert.equal(onTop(page('look-up/what-runs-today.md')).edit, 'https://github.com/pavedroads/handbook/edit/main/runs.yaml')
+    assert.equal(onTop(page('do/add-a-database.md')).edit, 'https://github.com/pavedroads/handbook/edit/main/docs/do/add-a-database.md')
+  })
+  test('Tom mends the wrong file: nobody can write a page that is made', () => {
+    const files = new Set(written.map(page => page.file))
+    for (const { file, madeFrom } of made(things).pages) assert.ok(!files.has(file), `docs/${file} is made from ${madeFrom!.file} in ${madeFrom!.repository}. Change that file, and delete this one.`)
+  })
+})
+
+describe('A page never promises what does not run', () => {
+  const promise: Page = { file: 'do/x.md', kind: 'do', title: 'X', body: '# X\n\nText.\n', says: '', needs: ['rollback'] }
+  const thing = (name: string, runs?: string, leans: string[] = []) => ({ name, what: `the ${name}`, runs, leans })
+  test('a page says what is not there yet, with everything that leans on', () => {
+    const some = new Map([['rollback', thing('rollback', undefined, ['command'])], ['command', thing('command')]])
+    assert.match(withNote(promise, some), /^# X\n\n!!! warning "Not there yet"\n[\s\S]*- the rollback\n +- the command\n[\s\S]*\nText\.\n$/)
+  })
+  test('the note goes away by itself when all of it runs', () => {
+    assert.equal(withNote(promise, new Map([['rollback', thing('rollback', '2026-12-26')]])), promise.body)
+  })
+  test('each page that shows a command of pave names it in needs', () => {
+    for (const { file, body, needs } of written) {
+      if (!/^\s*\$ pave /m.test(body)) continue
+      assert.ok(needs.length, `docs/${file} shows a command, and its needs are empty`)
+    }
+    for (const { needs } of written) missing(needs, things)
+  })
+})
+
+describe('Nothing gets lost', () => {
+  test('a page that no list names is refused, and so is a name without a page', () => {
+    assert.throws(() => nav('- index.md\n', [page('index.md'), page('no/our-turn.md')]), /Nobody finds these pages.*no\/our-turn\.md/)
+    assert.throws(() => nav('- index.md\n- gone.md\n', [page('index.md')]), /names gone\.md, and there is no such page/)
+  })
+  test('the drawings in docs/ are the ones that the program makes', () => {
+    for (const [name, svg] of Object.entries(drawings)) assert.equal(readFileSync(join(root, `docs/drawings/${name}.svg`), 'utf8'), svg, `docs/drawings/${name}.svg is old. Run: npm run drawings`)
+  })
+  test('each drawing says in words what it shows', () => {
+    for (const { file, body } of written) for (const [, says] of body.matchAll(/!\[([^\]]*)\]\(/g)) assert.ok(says!.length > 40, `docs/${file}: a drawing has no words for somebody who can't see it`)
+  })
+})

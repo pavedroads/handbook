@@ -1,0 +1,7 @@
+{#- The way to our repository. Zensical's own form asks GitHub for its stars in every reader's browser. Ours asks nobody. Derived from Zensical (MIT). -#}
+<a href="{{ config.repo_url }}" title="{{ lang.t('source') }}" class="md-source">
+  <div class="md-source__icon md-icon">
+    {% include ".icons/fontawesome/brands/git-alt.svg" %}
+  </div>
+  <div class="md-source__repository">{{ config.repo_name }}</div>
+</a>

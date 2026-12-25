@@ -1,0 +1,7 @@
+{#- The pen beside the title opens the file behind the page, also when the page is made from another file. Derived from Zensical (MIT). -#}
+{% if page.meta and page.meta.edit %}
+  <a href="{{ page.meta.edit }}" title="{{ page.meta.edit_says }}" class="md-content__button md-icon" rel="edit">
+    <span aria-hidden="true">{% include ".icons/lucide/file-pen.svg" %}</span>
+    <span class="md-visually-hidden">{{ page.meta.edit_says }}</span>
+  </a>
+{% endif %}

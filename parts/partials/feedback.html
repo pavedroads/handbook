@@ -1,0 +1,10 @@
+{#- "This did not work" on every page: it opens our form with the page and its version filled in. -#}
+{% if page.meta and page.meta.report %}
+  <aside class="end" aria-label="About this page">
+    <p>
+      <a class="end__report" href="{{ page.meta.report }}">This did not work</a>
+      <span>Tell us in one sentence. The page is wrong, never you.</span>
+    </p>
+    <p class="end__facts">{{ page.meta.facts }}</p>
+  </aside>
+{% endif %}

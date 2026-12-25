@@ -1,0 +1,34 @@
+---
+kind: do
+says: Your second factor is lost, stolen or new. What to do, in order.
+owner: security
+look-again: 2027-03-25
+needs: [yes-page]
+---
+
+# My key is gone
+
+Your key is what says yes for you: a security key, or the finger or face sensor of your laptop.
+
+## It may be stolen
+
+1. Tell Security now, at any hour. The page of your team names who is on call.
+2. They put you out everywhere at once, and every yes of yours that was not used yet is asked again.
+3. Go on with step 1 below.
+
+Do not wait until you are sure. Being put out for an hour costs little.
+
+## It is lost or broken
+
+1. Open `http://approve.pavedroads.localhost:7080/keys` and add a new key. It does not count yet.
+2. If you still have your old key, confirm the new one with it. That is all.
+3. If not, ask somebody from Security. They have to see or hear that it is you, on a call that they start. Then they confirm the new key on their page.
+4. Take the old key off the same page.
+
+## Before it happens
+
+Add a second key today, and keep it in another place. Then you need nobody when the first one is gone.
+
+## If you get a message about a new key that you did not add
+
+Somebody has your sign-in. They can do nothing with the key, because it is not confirmed. Tell Security now, and read [That was not me](that-was-not-me.md).
