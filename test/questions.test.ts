@@ -34,6 +34,7 @@ describe('65 questions, each with a test', () => {
     refused({ passed: 'no' }, /A1: a no needs "built"/)
     refused({ passed: 'no', seen: 'It answered.' }, /A1: it says no, so "in" and "seen" have no place/)
     assert.throws(() => readQuestions(withA1({ passed: 'no', because: 'x' }, { A8: {} }), today), /A8: there is no such question/)
+    assert.throws(() => readQuestions(withA1({ passed: today, seen: 'WORDS' }).replace('WORDS', 'It said: yes'), today), /^Error: questions\.yaml: [^]*line \d+[^]*A text with a colon in it needs quotes around it\.$/)
 
     const no = questionsPage(readQuestions(withA1({ passed: 'no', built: 'It is all there.' }), today)).page.body
     assert.match(no, /\*\*0 of 65 have passed\.\*\*/, 'also when it is built')

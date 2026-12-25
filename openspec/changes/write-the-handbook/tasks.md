@@ -30,7 +30,7 @@
 - [ ] 4.1 Write one page for each path, for a new team and for going back a version. A test runs the steps of each one from top to bottom. Open: the pages are there, and their commands run in a row against the stand-in. For the first morning a test plays the steps between them too: files, Git and the tests of the app. For the paths it does not yet.
 - [ ] 4.2 Write "Where to write what". Take ten pages that exist, and see that each stands where this page says. Open: nine of ten stood there. The tenth, `add-an-image.md`, lies at the top of `images` and not in `docs/`.
 - [ ] 4.3 Try every example each night. Put an old word into a page, and see that a card names the page and the line in the morning. Open: the test names the page and the line of an old word, on each pull request and each night. The card is missing.
-- [ ] 4.4 Write the answers to the 65 questions, each with its test. The page shows an answer without a test as a no. Open: not begun.
+- [x] 4.4 Write the answers to the 65 questions, each with its test. The page shows an answer without a test as a no. Seen on 25 December: the public page says that 36 of 65 have passed, and lists the other 29 first. A day without a proof is refused, and when a test gets another name, its answer counts as no by itself. A test tries both.
 - [ ] 4.5 Give each page an owner and a day. Let one day pass, and see that a card comes and that the page says so. Open: the page says so by itself. The card is missing.
 - [x] 4.6 Move a page. A test follows every link on the site each night, and finds none that is broken. Seen on 25 December: a link to a page that had moved stopped the build, and `node site/live.ts` followed every link of the public site and found none broken. It does so each night.
 
