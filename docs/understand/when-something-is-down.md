@@ -39,12 +39,17 @@ On 25 December 2026 we stopped parts of the platform on purpose, one after the o
 |---|---|---|---|
 | Pave | 10 minutes | noticed nothing. A release went on by itself, from 10% to 50% of the calls | whoever is on call, after 1 minute and 40 seconds |
 | the database of Pave, in the second in which somebody said yes | 17 seconds | noticed nothing. The yes was kept, and counted once | nobody |
-| the platform cluster, with the portal, the sign-in, Pave and all figures | 10 minutes | one of 3,860 pages that they opened lacked a part for a moment, and said so. Each payment went through at the first press. A copy of an app died, and a new one was ready after 3 seconds | whoever is on call, after 1 minute and 25 seconds |
+| the platform cluster, with the portal, the sign-in, Pave and all figures | 10 minutes | one of about 645 pages that they opened lacked a part for a moment, and said so. Each payment went through at the first press. A copy of an app died, and a new one was ready after 3 seconds | whoever is on call, after 1 minute and 25 seconds |
 | GitHub, for our clusters | 7 minutes | noticed nothing. A copy of an app died, and a new one was ready after 3 seconds | whoever is on call, after 6 and a half minutes |
 | our store of images | 4 minutes | noticed nothing. One of two copies of a program died. The other one served, and the new one came 2 and a half minutes after the store was back | whoever is on call, after 1 minute and 18 seconds |
 | development and staging | 5 minutes | noticed nothing | nobody. The alarm waits for five minutes without figures |
+| the approval machine, where people say yes | 10 minutes | noticed nothing | nobody. The look from GitHub waits for half an hour |
 
 **GitHub was silent, and so was Pave.** It waited for GitHub again and again. `pave app status` gave up after 45 seconds, and nobody could go back a version. An app was stopped with `pave app pause`, but whoever asked for it got no answer. Pave does not wait like that any more. Nobody has cut GitHub off again since then.
+
+**Some figures are gone.** Each cluster kept its figures while the platform cluster was away, and sent them later. But it sent too many at once, and the program that sends them broke off. So about two minutes are missing for production, and six and a half for development and staging. Traces, which show the way of one call, wait for five minutes at most, and about seven minutes of them are gone. None of this is mended on the clusters yet.
+
+**Without the approval machine Pave refuses at once.** Whoever wanted to set a secret in production read "The approval machine does not answer. Platform is on it. Going back still works", and the command for it. That was so after three and a half minutes. In the first seconds Pave did not know it yet. The machine was well nine seconds after its start, by itself, and a yes went through at once.
 
 What stands only in the first table is how it is built. It was not part of this day.
 

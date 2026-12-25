@@ -20,4 +20,4 @@ This silence is an alarm because every other alarm comes from figures. While the
 
 ## For Platform
 
-The way of a figure is: cluster, door, `metrics.pavedroads.localhost`, Prometheus of the platform cluster. Look at the first part that is silent. Each cluster keeps its figures for two hours and sends them later, so a short hole fills itself.
+The way of a figure is: cluster, door, `metrics.pavedroads.localhost`, Prometheus of the platform cluster. Look at the first part that is silent. Each cluster keeps its figures for two hours and sends them later, so a short hole fills itself. Not always the whole of it: [after ten minutes without the platform cluster](../understand/when-something-is-down.md#what-we-have-seen) some minutes stayed empty.

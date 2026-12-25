@@ -1,5 +1,7 @@
 # Tasks
 
+A task gets its tick when its whole test has passed. Each open one says what is missing, and often what was seen already.
+
 ## 1. Try what nobody has tried
 
 - [x] 1.1 Build a site with Zensical from this repository and two wikis. See that one search finds pages of all three, and that the button on a page opens its file in the right repository. Seen 2026-12-25: the site is built from this repository and all five wikis. A search for "payout file" shows the page of Settlement and one of ours in one list (`test/browser/wikis.test.ts`), and the pen on a page of a wiki opens its file in the repository of that team.
