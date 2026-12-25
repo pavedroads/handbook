@@ -315,11 +315,12 @@ questions:
 
   E4:
     question: Can a team find out alone why its app is ill?
-    answer: The commands for it are `pave app status` and `pave app logs`. Both answer. Nobody has followed a broken version with them yet.
+    answer: Yes. `pave app logs` names the call that failed, how long it took, and the line of the code. Everybody in the team who writes code may ask.
     page: learn/4-break.md
     test: An engineer finds the failing step of a broken version, with the rights that everybody in the team has, and without asking us.
-    passed: no
-    built: An engineer read the last lines of an app a second after the command, and the same lines on its page in the portal. Lines of another team were refused.
+    seen: A version with a hidden mistake came to staging, and its status said healthy. With one command an engineer of the team saw which call failed after five seconds, and in which line. The mistake stood two lines below it.
+    needs: [logs]
+    passed: 2026-12-25
 
   E5:
     question: Do the platform's own records survive a restart, and has somebody put a backup back to see that it works?
