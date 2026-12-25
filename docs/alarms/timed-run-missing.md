@@ -25,6 +25,7 @@ Nobody is woken for this. The first one calls Platform in working hours. The sec
 |---|---|---|
 | every hour | people, teams and repositories | `people.yml` in `org` |
 | every hour | GitHub's settings | `settings.yml` in `org` |
+| every hour, 17 minutes past | two things that the last check in production has to refuse | `last-check-test`, in the cluster |
 | 02:00 | our run records against their copy outside | inside Pave |
 | 03:00 | our copies of the images of others, when one is missing | `copy.yml` in `images` |
 | 04:00 | this handbook is built again, and each page and link is asked for | `site.yml` in `handbook` |
@@ -32,4 +33,6 @@ Nobody is woken for this. The first one calls Platform in working hours. The sec
 | 08:00 | what ends soon, such as an exception or a guest | inside Pave |
 | Mondays, 04:00 | the tasks that we try our agents with | `tests.yml` in `agents` |
 
-Two more do not start by themselves yet: walking [each golden path](../paths/index.md), and trying the last check in production. Somebody starts them by hand.
+Nobody has tried the last check for two hours? Then Security is called. Platform looks first: `kubectl --context k3d-production -n look-door get jobs`.
+
+Walking [each golden path](../paths/index.md) does not start by itself yet. Somebody does it by hand.

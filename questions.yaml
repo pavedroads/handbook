@@ -386,11 +386,12 @@ questions:
 
   F1:
     question: Are the rules the same for every team, and does somebody outside the platform team answer for each?
-    answer: There are ten rules, and Security answers for each. Nobody has tried yet whether two teams get the same no on the clusters.
+    answer: Yes. There are ten rules, and Security answers for each. Two teams and we ourselves get the same no, with the same sentence.
     page: rules/index.md
     test: Somebody tries the same forbidden thing in the apps of two teams, and in a program of ours. It is refused each time.
-    passed: no
-    built: Each rule is a file with its owner, and with a test that has to refuse something.
+    seen: In production somebody asked to add a container to a running program of Ledger, of Checkout and of Platform. The same sentence said no three times.
+    needs: [signatures]
+    passed: 2026-12-25
 
   F2:
     question: Where is a change held against the rules, only early on or also at the last door?

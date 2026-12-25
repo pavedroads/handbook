@@ -27,7 +27,7 @@ build:
 signatures:
   what: The last check, so that the clusters start only what our own build signed and what keeps the rules
   runs: 2026-12-25
-  seen: 29 ways to start something were asked in production. An app with both signatures was let in. An image that nobody signed, one without a yes, one of another app and a shell in a running program were refused, each with a sentence that says what to do. The two other clusters refuse too
+  seen: 29 ways to start something were asked in production. An app with both signatures was let in. An image that nobody signed, one without a yes, one of another app and a shell in a running program were refused, each with a sentence that says what to do. The two other clusters refuse too. Each hour a small program in production tries two forbidden things again, the first time at 06:17
 copies:
   what: Copies of the images of others, signed by us
   runs: 2026-12-25
