@@ -19,5 +19,6 @@ needs: []
 - [Images](images.md): what an app may stand on
 - [Contracts](../schemas/index.md): every key of every file, such as [app.yaml](../schemas/app-file/v1/index.md)
 - [The ten rules](../rules/index.md)
+- [Signed statements](../evidence/index.md): what the signature on an image says, and how to check it yourself
 - [Every no](../no/index.md)
 - [Every alarm](../alarms/index.md)

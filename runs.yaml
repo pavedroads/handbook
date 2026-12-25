@@ -17,6 +17,10 @@ signatures:
   what: The clusters start only what our own build signed
   runs: 2026-12-25
   seen: A right signature started, and a wrong version, branch or owner was refused, also without the internet
+copies:
+  what: Copies of the images of others, signed by us
+  runs: 2026-12-25
+  seen: Thirteen are public. A computer without any sign-in checked who signed the copy of Node
 command:
   what: The command `pave`
   runs: no

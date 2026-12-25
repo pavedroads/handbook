@@ -10,7 +10,8 @@ type Schema = Record<string, any>
 type At = { schema: Schema, file: string }
 type Table = { title: string, about?: string, rows: string[], notes: string[] }
 
-const specs = dirname(fileURLToPath(import.meta.resolve('@pavedroads/specs')))
+/** Where the package of specs lies. */
+export const specs = dirname(fileURLToPath(import.meta.resolve('@pavedroads/specs')))
 const folder = join(specs, 'contracts')
 const read = (file: string): Schema => JSON.parse(readFileSync(file, 'utf8'))
 
@@ -115,6 +116,13 @@ const show = ({ title, about, rows, notes }: Table, top: string) => [
   title ? `### ${title.split(' ').map((word, i) => i === 0 ? code(word) : word).join(' ')}` : `### ${top}`, '', ...(about ? [cell(about), ''] : []),
   ...(rows.length ? ['| Key | Must be there | What it is | It takes |', '|---|---|---|---|', ...rows, ''] : []), ...notes.flatMap(note => [note, ''])
 ]
+
+/** The tables of one schema, or of one part of it, below a heading. */
+export function tablesOf(file: string, part: string, heading: string): string[] {
+  const at = { schema: part ? { $ref: `#/$defs/${part}` } : read(join(specs, file)), file: join(specs, file) }
+  const [first, ...rest] = tables(at, '')
+  return [`## ${heading}`, '', ...show({ ...first!, about: undefined }, '').slice(2), ...rest.flatMap(table => show(table, ''))]
+}
 
 /** The first good file of each kind in the example company. */
 function examples(contract: string): [string, string][] {
