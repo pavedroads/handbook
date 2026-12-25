@@ -24,8 +24,8 @@ You still have to look inside? Then:
     $ pave access request refunds --reason "INC-209, stuck refunds"
     ```
 
-2. A second person who works on the app says yes.
-3. For 60 minutes at most a small tool of ours runs beside the program. You type one word at a time, and it answers:
+2. Somebody else says yes: a colleague in your team, or in its buddy team. The command names them. Development and staging need nobody.
+3. For 60 minutes at most, or fewer with `--minutes 15`, a small tool of ours runs beside the program. You type one word at a time, and it answers:
 
     <!-- try: shown, because it is what the tool answers -->
     ```text
@@ -37,7 +37,7 @@ You still have to look inside? Then:
     The words are `state`, `health`, `memory`, `connections`, `files`, `settings` and `lines`. It is no shell, and it changes nothing. A setting that could be a secret reads `(hidden)`.
 
 4. Each word that you type goes into the run record.
-5. The look ends by itself, also when Pave is down. The word `end` ends it sooner.
+5. The look ends by itself, also when Pave is down. The word `end` ends it sooner. You closed the window? Ask once more, and you are back in the same look.
 
 ## Afterwards
 
