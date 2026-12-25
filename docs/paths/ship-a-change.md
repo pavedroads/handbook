@@ -61,6 +61,7 @@ One person, no approval. [Go back a version](../do/go-back-a-version.md) says wh
 | You read | What to do |
 |---|---|
 | "Nobody else has read it yet" | [Ask a reader](../no/nobody-else-read-it.md). The answer names who can |
+| "There is no room for a test copy" | The cluster is full. The copy starts by itself as soon as there is room. Read the change without it, or try it in development after the merge |
 | "Not 30 healthy minutes in staging" | [Wait, or see why it is ill](../no/not-healthy-yet.md) |
 | "Rule SEC-04" | [Bring in the fix](../rules/sec-04.md) |
 | "waiting for calls" | Your app has few calls, so each step takes longer. After a day an approver is asked whether to go on |

@@ -25,6 +25,7 @@ Nobody is woken for this. The first one calls Platform in working hours. The sec
 |---|---|---|
 | every hour | people, teams and repositories | `people.yml` in `org` |
 | every hour | GitHub's settings | `settings.yml` in `org` |
+| every hour | does anybody look from outside? | `nobody-looks.yml` in `guardrails` |
 | every hour, 17 minutes past | two things that the last check in production has to refuse | `last-check-test`, in the cluster |
 | 02:00 | our run records against their copy outside | inside Pave |
 | 03:00 | our copies of the images of others, when one is missing | `copy.yml` in `images` |

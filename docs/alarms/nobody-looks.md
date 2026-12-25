@@ -10,7 +10,7 @@ needs: [alarms, more-alarms]
 
 **It says:** "Nobody looks from outside: the approval machine, or its look, stands still."
 
-All our alarms come from one machine. It leaves a sign on GitHub every ten minutes. A small program there looks at the sign, and calls you when it is older than half an hour. So other things may be broken too, and nobody told you.
+All our alarms come from one machine. It leaves a sign on GitHub every ten minutes. A small program there looks at the sign once an hour, and calls you when it is older than half an hour. So other things may be broken too, and nobody told you.
 
 ## Do this first
 
