@@ -28,6 +28,10 @@ signatures:
   what: The last check, so that the clusters start only what our own build signed and what keeps the rules
   runs: 2026-12-25
   seen: 29 ways to start something were asked in production. An app with both signatures was let in. An image that nobody signed, one without a yes, one of another app and a shell in a running program were refused, each with a sentence that says what to do. The two other clusters refuse too. Each hour a small program in production tries two forbidden things again, the first time at 06:17
+locks:
+  what: Locks on GitHub, so that nothing gets into `main` without a yes
+  runs: 2026-12-25
+  seen: In an app and in `deployments` we tried seven ways around the yes, as an owner and as our own program. A push, a merge and a file straight into `main` were among them. GitHub refused all of them. The five apps and `deployments` have this lock. Our own tools and lists don't have it yet
 copies:
   what: Copies of the images of others, signed by us
   runs: 2026-12-25
@@ -78,6 +82,10 @@ passes:
   what: A pass that says which app is calling, and an app that checks it
   runs: 2026-12-25
   seen: In staging the ledger wrote down who called it, payments and then payouts, each known by its pass. Without a pass it said no, and with a forged one too
+walls:
+  what: Walls around each app, so that only what its file names is open
+  runs: 2026-12-25
+  seen: Six programs of four apps knocked on every door that they could name, in staging and in production. All 516 answers were right. What the file of the app names was open, and nothing else. We also caught what travels between the two machines of production, and could not read a word of any call
 apps:
   what: The five apps with their real work, and a payment that goes through all of them
   runs: 2026-12-25

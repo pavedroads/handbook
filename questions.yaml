@@ -502,7 +502,7 @@ questions:
     page: rules/sec-06.md
     test: From inside an app somebody knocks on the doors that its file names, and on many others.
     seen: Six programs of four apps, in staging and in production, knocked on every door that they could name. All 516 answers were right. What the file of the app names was open, and nothing else.
-    needs: [clusters]
+    needs: [clusters, walls]
     passed: 2026-12-25
 
   G4:
