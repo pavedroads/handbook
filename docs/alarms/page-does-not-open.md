@@ -8,7 +8,7 @@ needs: [alarms]
 
 # Alarm: the page does not open
 
-**It says:** "merchant-app does not open from outside since 02:36."
+**It says:** "Seen from outside, merchant-app in production does not open: it answers 503."
 
 We open the page from outside every minute, as a visitor would. The page of a new app calls somebody only when it has never opened for half an hour.
 

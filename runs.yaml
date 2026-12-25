@@ -52,7 +52,7 @@ command:
 laptop:
   what: "`pave app run`, an app on your laptop"
   runs: 2026-12-25
-  seen: Four of our five apps ran with it, each with a database of its own
+  seen: All five apps ran with it, typed as their front pages say. The ledger took an entry, a payment of £12.50 was taken, £5.00 were given back, two businesses were paid, and the page of the café opened
   words: [pave app run]
 boards:
   what: A board and a wiki for each team

@@ -8,7 +8,7 @@ needs: [alarms]
 
 # Alarm: a message waits
 
-**It says:** "The oldest message for refunds/sender waits for 9 minutes. The goal is 5."
+**It says:** "refunds-sender: the oldest message waits longer than 5m 0s."
 
 No money is lost. The messages are kept, and each is done once.
 

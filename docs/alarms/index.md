@@ -8,7 +8,7 @@ needs: [alarms, more-alarms]
 
 # When it rings
 
-An alarm opens one issue with the label `alarm`. It says what fails, since when, and what was released last. It names whoever is on call.
+An alarm opens one issue with the label `alarm`. It says what fails, since when, and what was released last. It names whoever is on call. `refunds-api` in its title is the component `api` of the app `refunds`.
 
 It does nothing more than that. No phone rings, and nobody is woken: everybody on call is invented today, and has no account at GitHub.
 
