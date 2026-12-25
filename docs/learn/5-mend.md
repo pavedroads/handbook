@@ -15,7 +15,9 @@ needs: [create]
 $ pave app logs practice-owen
 ```
 
-You see the lines of your app, newest last. Names and account numbers would be hidden, also from you. Look for the first line that says something about `health`.
+You see the lines of your app, newest last. Names and account numbers would be hidden, also from you. There is no error. The app says `ready` again and again, every few minutes: it starts, and then something stops it.
+
+That is the hint. The program itself runs, so who stops it? The platform does. It asks `/health`, your app answers "I am ill", and after three minutes the platform starts it again.
 
 Two more places to look:
 
@@ -31,13 +33,16 @@ The first one leads to the app's page, with its calls, its errors and its speed.
 
 You know what you did, so take it back:
 
-<!-- try: shown, because it needs the repository that you just made -->
+<!-- try: run in the app -->
 ```console
-$ git revert HEAD
-$ git push
+$ git switch main
+$ git pull
+$ git switch -c mend-it
+$ git revert --no-edit HEAD
+$ git push -u origin mend-it
 ```
 
-Merge that, and watch `pave app status practice-owen --wait` until development and staging are healthy again. Going forward is one way to mend something. In production you would first [go back a version](../do/go-back-a-version.md), because that takes less than five minutes, and think afterwards.
+Open the pull request, merge it, and watch `pave app status practice-owen --wait` until development and staging are healthy again. Going forward is one way to mend something. In production you would first [go back a version](../do/go-back-a-version.md), because that takes less than five minutes, and think afterwards.
 
 ## Let it go
 
