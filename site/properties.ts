@@ -40,8 +40,8 @@ export function insideOf(files: string[]): Map<string, Inside> {
 
 /** Says what is private in these files, or nothing. It names the property and never its value, because everybody can read what a check says. */
 export async function privateIn(files: string[]): Promise<string[]> {
-  // The same patterns as in the check of every repository. They stand once, in workflows.
-  const { privateThings } = await import(`${await folderOf('workflows')}/check/private.ts`) as { privateThings: (text: string) => { what: string }[] }
+  // The same patterns as in the check of every repository. They stand once, in platform-workflows.
+  const { privateThings } = await import(`${await folderOf('platform-workflows')}/check/private.ts`) as { privateThings: (text: string) => { what: string }[] }
   const wrong: string[] = []
   for (const [file, { kind, said, pages }] of insideOf(files)) {
     const name = file.split('/').at(-1)!, known = harmless[kind] ?? harmless.picture!

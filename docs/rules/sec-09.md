@@ -8,7 +8,7 @@ needs: [look-inside, partners, people, agents, test-copy]
 
 # SEC-09: special access ends by itself
 
-<!-- facts: guardrails/rules/sec-09.yaml -->
+<!-- facts: security-guardrails/rules/sec-09.yaml -->
 
 ## Why
 

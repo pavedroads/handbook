@@ -12,7 +12,7 @@ An agent is a program that decides its next step itself, with the help of a lang
 
 ## The badge
 
-Each agent has a card in [agents](https://github.com/pavedroads/agents). It says who answers for it, what it is for, what it may do, and the day on which it ends. No card, no agent.
+Each agent has a card in [platform-agents](https://github.com/pavedroads/platform-agents). It says who answers for it, what it is for, what it may do, and the day on which it ends. No card, no agent.
 
 There is one so far. `upkeep` keeps packages and images current. Nobody pays for a model yet, so a small program with prepared answers plays it: a stand-in. With it we could try every limit on this page for real. How well an agent works we don't know before a real model does the work.
 

@@ -8,7 +8,7 @@ needs: [signatures, look-inside]
 
 # SEC-05: production kept apart from the rest
 
-<!-- facts: guardrails/rules/sec-05.yaml -->
+<!-- facts: security-guardrails/rules/sec-05.yaml -->
 
 ## Why
 

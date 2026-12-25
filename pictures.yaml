@@ -16,7 +16,7 @@
 - title: The page for a yes
   file: page-for-a-yes.webp
   taken: 2026-12-25 07:23
-  shows: "The page Put refunds v1.2.0 live. It waits: Leila asked for it, and Sofia and Yuki are asked. The version goes from 1.1.0 to 1.2.0. Five things were looked at and are fine: how it was built, its 40 parts, its changes, its time in staging, and Porthos. Below stand the image, the run record R-1214, the pull request and the commit. Then it says: You are asked. Your passkey signs the lines above, and nothing else. There is a green button, Say yes, and below it Say no."
+  shows: "The page Put refunds v1.2.0 live. It waits: Leila asked for it, and Sofia and Yuki are asked. The version goes from 1.1.0 to 1.2.0. Five things were looked at and are fine: how it was built, its 40 parts, its changes, its time in staging, and Porthos, our scanner. Below stand the image, the run record R-1214, the pull request and the commit. Then it says: You are asked. Your passkey signs the lines above, and nothing else. There is a green button, Say yes, and below it Say no."
   says: Sofia Marques is asked to put a new version of `refunds` live. Leila, Sofia and Yuki are invented. A program said the yes at 07:24, as a rehearsal.
 - title: The same release goes back by itself
   file: record-of-a-release-that-went-back.webp

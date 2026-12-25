@@ -8,7 +8,7 @@ How somebody new comes from the invitation to a change that customers use, all o
 
 ### Requirement: Nothing to wait for in the morning
 
-A page for leads SHALL say what to do in the week before: ask for the line of the new person (`org/people`), see that they signed in and that Security confirmed their second factor (`guardrails/approval`), choose a guide, and put a small first card on the board. On the first morning every right SHALL already work, their yes included.
+A page for leads SHALL say what to do in the week before: ask for the line of the new person (`org/people`), see that they signed in and that Security confirmed their second factor (`security-guardrails/approval`), choose a guide, and put a small first card on the board. On the first morning every right SHALL already work, their yes included.
 
 #### Scenario: Owen begins on Monday
 

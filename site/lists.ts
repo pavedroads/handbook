@@ -20,7 +20,7 @@ const sentence = (text: string) => `${text[0]!.toUpperCase()}${text.slice(1)}${/
 type List = { commands: Command[], common: (command: Command) => Flag[], read: (typed: string[]) => { command?: Command } }
 
 export async function commandList(): Promise<List> {
-  const pave = await folderOf('pave')
+  const pave = await folderOf('platform-pave')
   const [{ commands }, { common, read }] = await Promise.all([import(`${pave}/command/commands.ts`), import(`${pave}/command/read.ts`)])
   return { commands, common, read }
 }
@@ -52,7 +52,7 @@ export function commandPage({ commands, common }: Pick<List, 'commands' | 'commo
       body.push('For example:', '', '```console', ...command.example.split('\n').map(one => `$ ${one}`), '```', '')
     }
   }
-  return { file: 'look-up/commands.md', kind: 'look-up', title: 'Every command', says: 'Every command of pave, what it does and which flags it takes.', needs: ['command'], saysItself: true, madeFrom: { repository: 'pave', file: 'command/commands.ts' }, body: body.join('\n') }
+  return { file: 'look-up/commands.md', kind: 'look-up', title: 'Every command', says: 'Every command of pave, what it does and which flags it takes.', needs: ['command'], saysItself: true, madeFrom: { repository: 'platform-pave', file: 'command/commands.ts' }, body: body.join('\n') }
 }
 
 // ---------------------------------------------------------------- exit codes
@@ -97,32 +97,33 @@ function addresses(): Page {
 // ---------------------------------------------------------------- repositories
 /** What is in each repository, for somebody who looks for something. The list itself, with the teams, comes from org. */
 const inside: Record<string, [group: 'use' | 'make', what: string]> = {
-  handbook: ['use', 'these pages'], 'golden-paths': ['use', 'the paths, the types, and the code that a new app begins with'], specs: ['use', 'the contracts: how each file looks, and what Pave answers'],
-  org: ['use', 'teams, people, budgets, and who is on call'], '.github': ['use', 'the first page of the organisation, the forms, and how to propose a change'],
-  pave: ['make', 'the command, its API, and the programs that bring a version live'], workflows: ['make', 'the shared build, the check and the release for every repository'],
-  images: ['make', 'which base images and tools we use, copied and signed'], clusters: ['make', 'the three clusters, and how to start them on one computer'],
-  deployments: ['make', 'what runs where, written by Pave and read by the clusters'], agents: ['make', 'one card for each agent, and its tests'],
-  guardrails: ['make', 'the ten rules, partners, exceptions, and the page for a yes'], porthos: ['make', 'the program that looks for flaws in our images'],
-  'porthos-results': ['make', 'what Porthos finds. The only private one, because an open list of flaws helps the wrong people first']
+  '.github': ['use', 'the first page of the organisation, the forms, and how to propose a change'], handbook: ['use', 'these pages'],
+  org: ['use', 'teams, people, budgets, and who is on call'], specs: ['use', 'the contracts: how each file looks, and what Pave answers'],
+  'platform-golden-paths': ['use', 'the paths, the types, and the code that a new app begins with'],
+  'platform-agents': ['make', 'one card for each agent, and its tests'], 'platform-clusters': ['make', 'the three clusters, and how to start them on one computer'],
+  'platform-deployments': ['make', 'what runs where, written by Pave and read by the clusters'], 'platform-images': ['make', 'which base images and tools we use, copied and signed'],
+  'platform-pave': ['make', 'the command, its API, and the programs that bring a version live'], 'platform-workflows': ['make', 'the shared build, the check and the release for every repository'],
+  'security-guardrails': ['make', 'the ten rules, partners, exceptions, and the page for a yes'], 'security-scanning': ['make', 'Porthos, our scanner. It looks for flaws in our images'],
+  'security-scanning-results': ['make', 'what our scanner finds. The only private one, because an open list of flaws helps the wrong people first']
 }
 
 export const notDescribed = 'nobody has described it here yet'
 
 /** How a repository is called stands here and nowhere else. Every other page leads here. */
 const called = [
-  '## How they are called', '', 'The first word of a name says what you are looking at:', '',
+  '## How they are called', '', 'The first word of a name says whose it is:', '',
   ...table(['Name', 'What it is', 'For example'], [
-    [code(appRepository('<type>', '<app>')), 'the code of one app', code(appRepository('api', 'payments'))],
-    [code('team-<team>'), 'the wiki of one team', code('team-checkout')],
-    ['any other', 'a part of the platform itself', code('pave')]
+    [code('platform-<part>'), 'a part of the platform. Platform answers for it', code('platform-pave')],
+    [code('security-<part>'), 'the rules, and the scanner that looks for flaws. Security answers for it', code('security-guardrails')],
+    [code(appRepository('<type>', '<app>')), 'the code of one app. Its team answers for it', code(appRepository('api', 'payments'))],
+    [code('team-<team>'), 'the wiki of one team', code('team-checkout')]
   ]),
-  'So all apps stand together in a list, and you know what each one is before you open it.', '',
-  '- **The app keeps its short name.** You type `payments`, and it stands like that in `app.yaml`, in addresses and in run records. The long name is only for what lies on GitHub: links, the folder of a clone, and the images of a build.',
-  '- **The [type](types.md) is the one that the app was made with.** It stays, also when the app gets other parts later, such as a page beside its api. A name that changes would break links.',
-  '- **Old links still work.** The first apps had a repository with their short name, and GitHub leads on from it. That lasts only while nobody takes the old name. So the list keeps it, as `was`, and nobody gets it again. An image from that time has the old name in its signature, and it still counts. [What else goes on, and what does not](https://github.com/pavedroads/org/blob/main/docs/a-repository-gets-a-new-name.md).', ''
+  `Four have no such word, because they are for the whole company: ${['.github', 'handbook', 'org'].map(code).join(', ')} and ${code('specs')}. Which team answers for which repository stands in [org](https://github.com/pavedroads/org/blob/main/repositories.yaml), and in the tables below.`, '',
+  '- **The app keeps its short name.** You type `payments`, and it stands like that in `app.yaml`, in addresses and in run records. The long name is only for what lies on GitHub: links, the folder of a clone, and the images of a build. The command `pave` is the same case: its code lies in `platform-pave`.',
+  '- **The [type](types.md) is the one that the app was made with.** It stays, also when the app gets other parts later, such as a page beside its api. A name that changes would break links.', ''
 ]
 
-type Repository = { name: string, team: string, was?: string, visibility?: string, retired?: string }
+type Repository = { name: string, team: string, visibility?: string, retired?: string }
 
 async function repositories(): Promise<Page> {
   return repositoryPage((await onMain('org'))['repositories.yaml']!)
@@ -140,7 +141,7 @@ export function repositoryPage(text: string): Page {
   const group = (which: 'use' | 'make') => table(['Repository', 'What is in it', 'Team'], ours.filter(({ name }) => about(name)[0] === which).map(one => [link(one), about(one.name)[1], team(one.team)]))
   return {
     file: 'look-up/repositories.md', kind: 'look-up', title: 'Repositories', says: 'Which repository holds what, how it is called, and which team answers for it.', needs: [], madeFrom: { repository: 'org', file: 'repositories.yaml' },
-    body: ['# Repositories', '', 'Each repository belongs to one team, and only that team may write in it. The list stands in [org](https://github.com/pavedroads/org/blob/main/repositories.yaml), and a program compares GitHub with it every hour.', '',
+    body: ['# Repositories', '', 'Each repository belongs to one team, and only that team may write in it. A program compares GitHub with the list in `org` every hour.', '',
       ...called,
       '## You will need these', '', ...group('use'), '## They make the platform', '', ...group('make'),
       ...(apps.length ? ['## Apps', '', ...table(['App', 'Repository', 'Team'], apps.map(one => [`${code(appOf(one.name)!)}${one.retired ? `, ended ${one.retired}` : ''}`, link(one), team(one.team)]))] : ['## Apps', '', 'None yet. Pave makes a repository for each app.', '']),
@@ -161,26 +162,26 @@ const keeps: Record<string, [holds: string, good: string]> = {
 }
 
 async function types(): Promise<Page> {
-  const files = await onMain('golden-paths')
+  const files = await onMain('platform-golden-paths')
   // The last line is the newest: a new app begins with it.
   const newest = Object.values(parse(files['versions.yaml']!, { schema: 'failsafe' }) as Record<string, Record<string, string>>).at(-1)!
   const behind = Object.entries(newest).map(([type, version]) => {
-    if (!(type in runs) && !(type in keeps)) throw new Error(`golden-paths has a new type, ${type}. Say in site/lists.ts what a person has to know to choose it.`)
+    if (!(type in runs) && !(type in keeps)) throw new Error(`platform-golden-paths has a new type, ${type}. Say in site/lists.ts what a person has to know to choose it.`)
     // The first line of a file says which words of app.yaml it stands behind.
     const file = Object.keys(files).find(name => name.endsWith(`-${version}.yaml`) && name.startsWith('types/') && files[name]!.split('\n')[0]!.includes(code(type)))
-    if (!file) throw new Error(`versions.yaml in golden-paths names ${type} ${version}, and no file in types/ says that it stands behind ${type}`)
+    if (!file) throw new Error(`versions.yaml in platform-golden-paths names ${type} ${version}, and no file in types/ says that it stands behind ${type}`)
     return { type, version, file, text: files[file]! }
   })
   /** The three sizes as they stand in the type: 'memory: ${{"small": "384Mi", ...}[...size]}'. The last one of a kind is the most that it may take. */
   const sizes = (type: string, what: 'cpu' | 'memory') => {
     const found = [...behind.find(one => one.type === type)!.text.matchAll(new RegExp(`^ *${what}: '\\$\\{(\\{.+?\\})\\[environmentConfigs\\.size\\]`, 'gm'))].at(-1)
-    if (!found) throw new Error(`types/ in golden-paths does not say any more how much ${what} each size of ${type} gets`)
+    if (!found) throw new Error(`types/ in platform-golden-paths does not say any more how much ${what} each size of ${type} gets`)
     return JSON.parse(found[1]!) as Record<string, string>
   }
   const cpu = (text: string) => text.endsWith('m') ? `${Number(text.slice(0, -1)) / 10}% of a core` : `${text} core${text === '1' ? '' : 's'}`, memory = (text: string) => text.replace(/(M|G)i$/, ' $1B')
   const rows = (words: typeof runs) => Object.entries(words).map(([type, [first, second]]) => [code(type), first, second])
   return {
-    file: 'look-up/types.md', kind: 'look-up', title: 'Types', says: 'Five types for a part that runs, and three for what it keeps.', needs: ['create', 'custom'], madeFrom: { repository: 'golden-paths', file: 'versions.yaml' },
+    file: 'look-up/types.md', kind: 'look-up', title: 'Types', says: 'Five types for a part that runs, and three for what it keeps.', needs: ['create', 'custom'], madeFrom: { repository: 'platform-golden-paths', file: 'versions.yaml' },
     body: ['# Types', '', 'A type says what a part of your app is, and the platform then knows how to run it. A type is for good. To change it, add a new part and take the old one out. The one that you make an app with also stands in [the name of its repository](repositories.md#how-they-are-called).', '',
       '## Parts that run', '', 'Ask: who starts the work?', '', ...table(['Type', 'Who starts the work', 'It gets'], rows(runs)),
       '## What it keeps', '', ...table(['Type', 'For', 'Good to know'], rows(keeps)),
@@ -189,18 +190,18 @@ async function types(): Promise<Page> {
       '## If you write nothing else', '', 'Everything is `small`. Development and staging have one copy, production has two. A `job` has no copies: it runs once each time.', '',
       `Every key of the file, with what it takes, stands in the contract [app.yaml](../schemas/app-file/v1/index.md).`, '',
       '## Which version is new today', '', 'A new app begins with these. An app that exists moves when its team takes a new line in its `ci.yml`, and not before.', '',
-      ...table(['Type', 'Version', 'What stands behind it'], behind.map(({ type, version, file }) => [code(type), version, `[${file.slice('types/'.length)}](https://github.com/pavedroads/golden-paths/blob/main/${file})`]))].join('\n')
+      ...table(['Type', 'Version', 'What stands behind it'], behind.map(({ type, version, file }) => [code(type), version, `[${file.slice('types/'.length)}](https://github.com/pavedroads/platform-golden-paths/blob/main/${file})`]))].join('\n')
   }
 }
 
 // ---------------------------------------------------------------- images
 async function images(): Promise<Page> {
-  const files = await onMain('images')
+  const files = await onMain('platform-images')
   const cards = Object.entries(files).filter(([file]) => /^[a-z0-9-]+\.yaml$/.test(file)).map(([, text]) => parse(text, { schema: 'failsafe' }) as Record<string, string>)
   const uses = { base: 'Your app may stand on these', tool: 'Tools of ours', 'as-is': 'Programs that run as they come' } as Record<string, string>
-  const row = (card: Record<string, string>) => [`[${card.name}](https://github.com/pavedroads/images/blob/main/${card.name}.yaml)`, card.purpose ?? '', card.ends ?? '']
+  const row = (card: Record<string, string>) => [`[${card.name}](https://github.com/pavedroads/platform-images/blob/main/${card.name}.yaml)`, card.purpose ?? '', card.ends ?? '']
   return {
-    file: 'look-up/images.md', kind: 'look-up', title: 'Images', says: 'The images of others that we use: copied, looked at and signed by us.', needs: [], madeFrom: { repository: 'images', file: 'LIST.md' },
+    file: 'look-up/images.md', kind: 'look-up', title: 'Images', says: 'The images of others that we use: copied, looked at and signed by us.', needs: [], madeFrom: { repository: 'platform-images', file: 'LIST.md' },
     body: ['# Images', '', 'Each image of others that runs here has a card: who makes it, who signs it, and the month in which it ends.', '',
       ...Object.entries(uses).flatMap(([use, title]) => { const some = cards.filter(card => card.use === use); return some.length ? [`## ${title}`, '', ...table(['Image', 'What it is for', 'Ends'], some.map(row))] : [] }),
       'You miss one? [Tell us](https://github.com/pavedroads/handbook/issues/new?template=wish.yml) who would use it, and how often.', ''].join('\n')
@@ -213,20 +214,20 @@ const limitWords: Record<string, string> = { people: 'People for a change', atta
 
 function ruleFacts(card: any): string[] {
   const limits = Object.entries(card.limits ?? {}).map(([name, value]) => [limitWords[name] ?? sentence(name.replaceAll('-', ' ')).replace(/\.$/, ''), typeof value === 'object' ? Object.entries(value as object).map(([tier, one]) => `${tier}: ${one}`).join(', ') : `${value}`])
-  return table(['On its card', 'It says'], [['**The rule**', `${card.says}.`], ...limits, ['Checked', (card.checked as string[]).map(place => placeWords[place] ?? place).join(', ')], ['Helps with', (card.helpsWith ?? []).join(', ')], ['The card and its test', `[${card.name}.yaml](https://github.com/pavedroads/guardrails/blob/main/rules/${card.name}.yaml), [${card.test}](https://github.com/pavedroads/guardrails/blob/main/${card.test})`]])
+  return table(['On its card', 'It says'], [['**The rule**', `${card.says}.`], ...limits, ['Checked', (card.checked as string[]).map(place => placeWords[place] ?? place).join(', ')], ['Helps with', (card.helpsWith ?? []).join(', ')], ['The card and its test', `[${card.name}.yaml](https://github.com/pavedroads/security-guardrails/blob/main/rules/${card.name}.yaml), [${card.test}](https://github.com/pavedroads/security-guardrails/blob/main/${card.test})`]])
 }
 function pathFacts(card: any): string[] {
-  return table(['The promise', 'What it says'], [['**We promise**', `${sentence(card.wePromise.result)} Within ${card.wePromise.within}. That is a goal, until the page can say how often it was kept`], ['You give', card.youGive.join(', ')], ['For', card.covers.map(code).join(', ')], ['To undo it', code(card.undo)], ['The contract', `[version ${card.version}](https://github.com/pavedroads/golden-paths/blob/main/paths/${card.name}.yaml)`]])
+  return table(['The promise', 'What it says'], [['**We promise**', `${sentence(card.wePromise.result)} Within ${card.wePromise.within}. That is a goal, until the page can say how often it was kept`], ['You give', card.youGive.join(', ')], ['For', card.covers.map(code).join(', ')], ['To undo it', code(card.undo)], ['The contract', `[version ${card.version}](https://github.com/pavedroads/platform-golden-paths/blob/main/paths/${card.name}.yaml)`]])
 }
 
-/** Puts the facts of a card where a page asks for them: <!-- facts: guardrails/rules/sec-04.yaml -->. */
+/** Puts the facts of a card where a page asks for them: <!-- facts: security-guardrails/rules/sec-04.yaml -->. */
 export async function withFacts(page: Page): Promise<Page> {
   const wanted = /^<!-- facts: ([\w-]+)\/(\S+) -->$/m.exec(page.body)
   if (!wanted) return page
   const [line, repository, file] = wanted as unknown as [string, string, string]
   const text = (await onMain(repository) as Files)[file]
   if (!text) {
-    if (repository === 'guardrails') throw new Error(`docs/${page.file} shows ${repository}/${file}, and there is no such file on main`)
+    if (repository === 'security-guardrails') throw new Error(`docs/${page.file} shows ${repository}/${file}, and there is no such file on main`)
     console.log(`${addressOf(page.file)} goes out without its table: ${repository}/${file} is not on main yet`)
     return { ...page, body: page.body.replace(`${line}\n\n`, '') }
   }

@@ -35,7 +35,7 @@ The site is built from six repositories: this one, and the wiki of each of our f
 
 **The start goes through Pave.** The workflow of a wiki can reach its own repository only. So it leaves a request in its run (`specs/pave-api`), Pave finds it within a minute and starts the build here. Several changes in a row become one build. Once an hour everything is built anyway, in case a request got lost.
 
-**Every example says how it is tried:** run it, check it against its contract, or only show it with a reason. The ones that are run use the practice names of `golden-paths/paths`, and `--plan` where a command would make a repository every night.
+**Every example says how it is tried:** run it, check it against its contract, or only show it with a reason. The ones that are run use the practice names of `platform-golden-paths/paths`, and `--plan` where a command would make a repository every night.
 
 **The address is `pavedroads.dev`, on GitHub Pages.** An owner sets it up once, by hand, with the steps in `team-platform/org/`. Its records let only Let's Encrypt issue certificates, because GitHub takes them from there. Until that day the site has the address that GitHub gives us. Links inside the site name neither, so no page changes then. Looked at: one name for the handbook and one for the schemas, which is more to keep for nothing.
 

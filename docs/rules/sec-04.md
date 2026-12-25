@@ -8,7 +8,7 @@ needs: [porthos, release, partners, agents, model, dependabot, messages]
 
 # SEC-04: no serious flaw past its limit
 
-<!-- facts: guardrails/rules/sec-04.yaml -->
+<!-- facts: security-guardrails/rules/sec-04.yaml -->
 
 ## Why
 
@@ -19,7 +19,7 @@ Most break-ins use a flaw that has had a fix for weeks. So we do not run on such
 | serious | 14 |
 | serious, and attackers use it already | 0 |
 
-A flaw without a fix does not stop you. Porthos looks every day whether there is one by now.
+A flaw without a fix does not stop you. Porthos, our scanner, looks every day whether there is one by now.
 
 ## When it says no
 

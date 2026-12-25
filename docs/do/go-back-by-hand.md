@@ -29,7 +29,7 @@ That is rare. It takes two people together, one from Security and one from Platf
 
 ## If something has to be merged, and nobody can say yes
 
-In the five apps and in `deployments` GitHub merges only what our own page let in. That holds for the owners of the organisation too. What an owner can still do when that page is broken stands in [this page of `org`](https://github.com/pavedroads/org/blob/main/docs/an-owner-in-an-emergency.md).
+In the five apps and in `platform-deployments` GitHub merges only what our own page let in. That holds for the owners of the organisation too. What an owner can still do when that page is broken stands in [this page of `org`](https://github.com/pavedroads/org/blob/main/docs/an-owner-in-an-emergency.md).
 
 ## If nobody of Platform answers
 

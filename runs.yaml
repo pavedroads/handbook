@@ -31,7 +31,7 @@ signatures:
 locks:
   what: Locks on GitHub, so that nothing gets into `main` without a yes
   runs: 2026-12-25
-  seen: In an app and in `deployments` we tried seven ways around the yes, as an owner and as our own program. A push, a merge and a file straight into `main` were among them. GitHub refused all of them. The five apps and `deployments` have this lock. Our own tools and lists don't have it yet
+  seen: In an app and in `platform-deployments` we tried seven ways around the yes, as an owner and as our own program. A push, a merge and a file straight into `main` were among them. GitHub refused all of them. The five apps and `platform-deployments` have this lock. Our own tools and lists don't have it yet
 copies:
   what: Copies of the images of others, signed by us
   runs: 2026-12-25
@@ -41,7 +41,7 @@ blocks:
   runs: 2026-12-25
   seen: A practice image was blocked. The copy that ran went on. When it had to start again, Kubernetes refused it and named the rule
 porthos:
-  what: Porthos, which looks for flaws in our images
+  what: Porthos, our scanner, which looks for flaws in our images
   runs: 2026-12-25
   seen: It began its first daily round by itself at 05:00, and was through after 34 minutes. It looked at every image of ours that runs but one, the image of our agents. The 56 images that others made, such as Keycloak and Cilium, it only named. It opens all of these too now, but nobody has seen a whole round with them yet. The first one is due on 26 December. What it finds goes into a private list
 command:

@@ -39,5 +39,5 @@ $ pave refuse R-1077
 ## If it does not work
 
 - **"No. You are an engineer":** only an approver puts a version live. The page names who is asked now.
-- **A proof is missing:** the page says which one, such as "Porthos has to look again". Nothing is signed, and nobody can say yes until it is there.
+- **A proof is missing:** the page says which one, such as "Porthos has to look again". That is our scanner. Nothing is signed, and nobody can say yes until it is there.
 - **You did not expect this at all:** say no, and read [That was not me](that-was-not-me.md).

@@ -19,7 +19,7 @@ The platform is built so that customers do not need it. If all of our own progra
 | **Figures** | run | wait, and a release on its way goes back | works | call Platform |
 | **Our store of images** | run, but no new copy starts | wait | nobody has tried it | call Platform |
 | **Development and staging** | run in production | wait, because a version has to be healthy in staging first | nobody has tried it | wait |
-| **Porthos** | run | two named people sign in its place | works | nothing |
+| **Porthos**, our scanner | run | two named people sign in its place | works | nothing |
 | **Internet** | run, but partners are out of reach | wait | by hand | wait |
 | **One of the two machines of production** | wait when their data is on that one, and after six minutes the other one may get too full. [See below](#one-machine-of-production) | wait | nobody has tried it | call Platform |
 | **Production cluster** | **down** | wait | does not help | the steps of Platform |

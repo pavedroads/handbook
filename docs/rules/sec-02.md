@@ -8,7 +8,7 @@ needs: [build]
 
 # SEC-02: a list of parts for every image
 
-<!-- facts: guardrails/rules/sec-02.yaml -->
+<!-- facts: security-guardrails/rules/sec-02.yaml -->
 
 ## Why
 

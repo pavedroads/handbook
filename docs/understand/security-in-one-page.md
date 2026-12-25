@@ -61,4 +61,4 @@ Against these we have copies, records and a small number of packages. That makes
 
 ## Where the exact rules stand
 
-[The ten rules](../rules/index.md), each with the point of PCI DSS that it comes from in [guardrails](https://github.com/pavedroads/guardrails).
+[The ten rules](../rules/index.md), each with the point of PCI DSS that it comes from in [security-guardrails](https://github.com/pavedroads/security-guardrails).
