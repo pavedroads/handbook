@@ -70,13 +70,24 @@ We switched one of the two off, like a computer whose plug is pulled. Each app h
 
 **Not mended yet:** the living machine has no room for the programs of the other one. So a dead one has to be back within five minutes. And each database runs on one machine only. Its copies are there to bring it back, and not to go on without it.
 
+### Everything off, and on again
+
+Later that morning the machine that carries all three clusters went off and on five times. A program played a customer and pressed "pay" every second meanwhile. The book has 2,635 of these payments, and each one was taken exactly once.
+
+- At a restart nobody could pay for three and a half minutes. Whoever had pressed "pay" waited, pressed again and paid once.
+- After the second start every program was ready within five minutes, and nobody had helped. After the first one three programs that send figures did not come back by themselves. That is mended. After the last one the second copy of one program came 13 minutes late, and the first copy served meanwhile.
+- Somebody had said yes one second before the first stop. After the start their secret was in its place.
+- The approval machine was restarted too. Its page was away for 12 seconds.
+
+The computer that carries both machines has not been restarted yet with all of this on it.
+
 What stands only in the first table is how it is built. It was not part of this day.
 
 ## Who notices
 
 A silent system can't say that it is silent. So the approval machine, which stands apart, looks at the clusters from outside and raises the alarm: [No figures arrive](../alarms/no-figures.md), [Pave is silent](../alarms/pave-is-silent.md).
 
-And who looks at the approval machine? A small program on GitHub. The machine leaves a sign there every ten minutes, and the program raises the alarm when the sign is older than half an hour: [Nobody looks from outside](../alarms/nobody-looks.md). Pave starts this program once an hour. GitHub's own timer should do it four times an hour, and has not started one of our programs yet. So while Pave is silent too, nobody can count on this look today.
+And who looks at the approval machine? A small program on GitHub. The machine leaves a sign there every ten minutes, and the program raises the alarm when the sign is older than half an hour: [Nobody looks from outside](../alarms/nobody-looks.md). Pave starts this program once an hour. GitHub's own timer should do it four times an hour, but it comes hours late or not at all. So while Pave is silent too, nobody can count on this look today.
 
 ## In the demo
 

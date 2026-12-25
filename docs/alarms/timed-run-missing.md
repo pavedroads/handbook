@@ -16,7 +16,7 @@ Nobody is woken for this. The first one calls Platform in working hours. The sec
 
 1. Open the last run. In the repository, choose Actions, and then the file that the alarm names.
 2. It is red: read its last lines. They name what it could not do, and often who has to do it by hand.
-3. There is no run at all: is Pave well? Pave starts each of them. See [Pave is silent](pave-is-silent.md). GitHub's own timer is the second way in, and nobody can count on it: it has not started one run of ours yet.
+3. There is no run at all: is Pave well? Pave starts each of them. See [Pave is silent](pave-is-silent.md). GitHub's own timer is the second way in, and nobody can count on it: on 25 December 2026 it started one run of ours seven hours late, and most of them not at all.
 4. Mend it, and start it again. A run that was missed does no harm: the next one compares everything.
 
 ## Which runs there are
