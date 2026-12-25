@@ -25,10 +25,12 @@ GUEST = re.compile(r"teams/[^/]+/.")
 
 # ---------------------------------------------------------------- what may go on to the site: each tag with its attributes, and what may stand in them
 ANY = re.compile(r"[^\x00-\x08]*", re.S)
+# The look of the site writes a title into the page as HTML when the mouse rests on it. So a title is words, without any sign that could begin a tag.
+WORDS = re.compile(r"([^<>&\x00-\x08]|&(?!#|\w+;))*", re.S)
 BOX = "note|abstract|info|tip|success|question|warning|failure|danger|bug|example|quote"
 SAY = {
-    "a": {"href": ANY, "title": ANY, "class": re.compile("headerlink")},
-    "img": {"src": ANY, "alt": ANY, "title": ANY},
+    "a": {"href": ANY, "title": WORDS, "class": re.compile("headerlink")},
+    "img": {"src": ANY, "alt": WORDS, "title": WORDS},
     "ol": {"start": re.compile(r"\d{1,9}")},
     "ul": {"class": re.compile("task-list")},
     "li": {"class": re.compile("task-list-item")},
@@ -75,7 +77,7 @@ class Look(HTMLParser):
             if rule is None:
                 self.wrong.append(("html", f"{name}="))
             elif not rule.fullmatch(value or ""):
-                self.wrong.append(("box", value or "") if name == "class" else ("html", f"{name}="))
+                self.wrong.append(("box", value or "") if name == "class" else ("title", value or "") if name in ("title", "alt") else ("html", f"{name}="))
             elif name in ("href", "src"):
                 self.links.append([tag, value or ""])
                 if leads(value or "") not in ("site", "page"):
@@ -206,7 +208,7 @@ def main() -> None:
     out, spent = {}, {}
     for path, text in json.load(sys.stdin).items():
         # A page has five seconds, and a wiki thirty. Whoever makes theirs slow stops nobody else.
-        wiki, began = path.split("/")[1], time.monotonic()
+        wiki, began = path.split("/")[1] if GUEST.match(path) else "", time.monotonic()
         guests.heard, said = [], {"wrong": [], "headings": [], "links": [], "made": [], "first": ""}
         try:
             if spent.get(wiki, 0) > 30:

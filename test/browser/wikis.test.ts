@@ -58,6 +58,8 @@ test("no page runs anything, whatever the mouse and the keys do", { timeout: 120
         const main = document.querySelector('article')!
         return [...found, ...[...main.querySelectorAll('script,iframe,form,object,embed,style,link,base,svg script,meta')].map(({ outerHTML }) => outerHTML.slice(0, 200))]
       })
+      // The look of the site writes a title into the page when the mouse rests on it. So here the mouse is a real one.
+      for (const titled of await page.locator('article :is(a, img)[title]:not(.headerlink)').all()) { await titled.hover({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(400) }
       wrong.push(...[...odd, ...heard.splice(0)].map(one => `/${path}: ${one}`))
     }
     await page.close()
