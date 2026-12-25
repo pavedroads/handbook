@@ -27,7 +27,7 @@
 
 ## 4. Pages that people write
 
-- [ ] 4.1 Write one page for each path, for a new team and for going back a version. A test runs the steps of each one from top to bottom. Open: the pages are there, and their commands run in a row against the stand-in. The steps between them, such as a pull request, are not played yet.
+- [ ] 4.1 Write one page for each path, for a new team and for going back a version. A test runs the steps of each one from top to bottom. Open: the pages are there, and their commands run in a row against the stand-in. For the first morning a test plays the steps between them too: files, Git and the tests of the app. For the paths it does not yet.
 - [ ] 4.2 Write "Where to write what". Take ten pages that exist, and see that each stands where this page says. Open: nine of ten stood there. The tenth, `add-an-image.md`, lies at the top of `images` and not in `docs/`.
 - [ ] 4.3 Try every example each night. Put an old word into a page, and see that a card names the page and the line in the morning. Open: the test names the page and the line of an old word, on each pull request and each night. The card is missing.
 - [ ] 4.4 Write the answers to the 65 questions, each with its test. The page shows an answer without a test as a no. Open: not begun.
@@ -37,7 +37,7 @@
 ## 5. The first day
 
 - [ ] 5.1 Write the page for leads, the first week of a new lead, and how somebody learns to read the changes of others. Follow the first one for an invented person, and see that every right works on the first morning, their yes included. Open: the pages are there. Following one for an invented person waits for `org` and Pave.
-- [ ] 5.2 Write the tutorial, and let the night run of `golden-paths/paths` play it: each night on the practice app that stays, once a month from the first page to the last. See that each step ends as its page says, and that nothing runs after the last page. Open: the tutorial is there, and its commands run as one story against the stand-in. The night run waits for Pave on the clusters.
+- [ ] 5.2 Write the tutorial, and let the night run of `golden-paths/paths` play it: each night on the practice app that stays, once a month from the first page to the last. See that each step ends as its page says, and that nothing runs after the last page. Open: the tutorial is there. Each night a test plays its first morning as the pages say, with the code that a new app begins with, and what needs Pave goes to the stand-in. The night run on a real app waits for Pave on the clusters.
 - [ ] 5.3 Put "This did not work" on every page. Test that the issue names the page and its version, and lands in Platform's Inbox. Open: the issue names the page and its version. Nobody has sent one yet, so nobody has seen it land in the Inbox.
 
 ## 6. Decisions

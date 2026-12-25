@@ -53,7 +53,7 @@ pave:
 create:
   what: Making an app, from the command to an address in development
   runs: no
-  so-far: Pave took the first wish, and opened the pull request for it on GitHub. No app has come out of it yet
+  so-far: Four minutes after the command a practice app had its repository, its rules and the code that a new app begins with. It does not run in development yet
   leans: [pave]
 bring:
   what: Bringing an app that has code already
@@ -72,7 +72,7 @@ release:
 yes-page:
   what: The page for a yes, with a second factor
   runs: no
-  so-far: An approver signed in there and read what waits. Nobody has given a yes with a key yet
+  so-far: Programs played an approver's yes with keys of their own, and what they agreed to was done. Nobody has said yes with a real key yet
 rollback:
   what: Going back a version with `pave`
   runs: no
@@ -100,7 +100,8 @@ look-inside:
   leans: [pave, yes-page]
 secrets:
   what: Setting a secret with `pave`
-  runs: no
+  runs: 2026-12-25
+  seen: A made-up value lay on its shelf 5 seconds after the command, and for production after a rehearsed yes. A search through 126,339 lines of logs did not find it anywhere
   leans: [pave]
 portal:
   what: The portal with our own tabs
