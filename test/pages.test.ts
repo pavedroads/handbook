@@ -6,7 +6,7 @@ import { pageOf, words } from '@pavedroads/specs'
 import { parse, stringify } from 'yaml'
 import { drawings } from '../drawings/all.ts'
 import { onTop, withNote, withOurLinks } from '../site/make.ts'
-import { commandList, commandPage, notDescribed, repositoryPage } from '../site/lists.ts'
+import { commandList, commandPage, notDescribed, repositoryPage, withFacts } from '../site/lists.ts'
 import { made } from '../site/made.ts'
 import { onMain } from '../site/on-main.ts'
 import { nav } from '../site/nav.ts'
@@ -97,6 +97,18 @@ describe('What a contract says is not written again', () => {
     const one = commands.find(({ words }) => words === 'app list')!
     const { body } = commandPage({ commands: [{ ...one, flags: [{ name: 'sleeping', value: 'DAYS', what: 'only apps that nobody called' }] }], common }, things)
     assert.match(body, /\| `--sleeping DAYS` \| only apps that nobody called \|/)
+  })
+  test('a word between < and > can be read, and is no tag that a browser swallows', () => {
+    const ours = ['a', 'br', 'details', 'img', 'li', 'p', 'summary', 'time', 'ul'], text = (body: string) => body.replace(/^([ \t]*)```[^]*?^\1```$/gm, '').replace(/`[^`\n]*`/g, '')
+    assert.deepEqual(fromContracts.flatMap(({ file, body }) => [...text(body).matchAll(/<\/?([a-z][\w-]*)[^>\n]*>/gi)].filter(([, tag]) => !ours.includes(tag!)).map(([tag]) => `${file}: ${tag}`)), [])
+    assert.match(page('schemas/org-lists/v1/index.md').body, /product-&lt;type>-&lt;app>/)
+  })
+  test('each block of a contract has a name', () => {
+    for (const { file, body } of fromContracts) assert.doesNotMatch(body, /^#+ `?,|undefined/m, file)
+    for (const heading of ['`components.NAME` with the type api or web or custom', '`components.NAME` with the type worker']) assert.ok(page('schemas/cell-file/v1/index.md').body.includes(`\n### ${heading}\n`), heading)
+  })
+  test('how a path is undone is one command, or a sentence that names one', async () => {
+    for (const path of written.filter(({ body }) => body.includes('<!-- facts: platform-golden-paths/'))) assert.match((await withFacts(path)).body, /^\| To undo it \| (`[^`]+`|[^`].*) \|$/m, path.file)
   })
   test('the pen on a made page opens the file behind it', () => {
     assert.equal(onTop(page('look-up/what-runs-today.md')).edit, 'https://github.com/pavedroads/handbook/edit/main/runs.yaml')

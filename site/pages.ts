@@ -59,6 +59,9 @@ export function readPages(folder: string): Page[] {
     .map(name => readPage(relative(folder, join(folder, name)), readFileSync(join(folder, name), 'utf8')))
 }
 
+/** The words of another repository on a page of ours. Without this a browser takes the <name> in them for a tag, and shows nothing. Between backticks it is safe already. */
+export const plain = (text: string) => text.split(/(`[^`]*`)/).map(part => part.startsWith('`') ? part : part.replaceAll('<', '&lt;')).join('')
+
 /** /do/go-back-a-version/ for do/go-back-a-version.md, and /do/ for do/index.md. */
 export function addressOf(file: string): string {
   return `/${file.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '/')}`

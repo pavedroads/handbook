@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { kindOfPlace, readCompany, words } from '@pavedroads/specs'
 import { appOf } from '@pavedroads/specs/words'
 import { parse } from 'yaml'
-import type { Page } from './pages.ts'
+import { plain, type Page } from './pages.ts'
 
 type Schema = Record<string, any>
 /** A schema, the file it stands in, and the whole document that a "#" in it speaks of. */
@@ -77,6 +77,9 @@ const below = (title: string, key: string) => {
   return `${place ? `${place}.` : ''}${key}${type ? ` with the type ${type}` : ''}`
 }
 
+/** The types that a block is about. In the file of a cell a type has its version behind it, so there the contract asks for "^(api|web) ". */
+const typesOf = (type: Schema): string[] => type.const ? [type.const] : type.enum ?? type.pattern.replace(/[^a-z|]/g, '').split('|')
+
 /** One table for the file itself, and one for each block inside it. */
 function tables(at: At, title: string, out: Table[] = [], seen = new Set<string>()): Table[] {
   const { schema, ...where } = follow(at)
@@ -95,7 +98,7 @@ function tables(at: At, title: string, out: Table[] = [], seen = new Set<string>
     }
     out.push(table)
     for (const { if: when, then } of schema.allOf ?? []) {
-      const type = when?.properties?.type, which = type ? [type.const ?? type.enum].flat().map(code).join(' or ') : ''
+      const type = when?.properties?.type, which = type ? typesOf(type).map(code).join(' or ') : ''
       const rest = then && follow({ schema: then, ...where })
       if (!which || !rest) continue
       if (rest.schema.properties && Object.values<Schema>(rest.schema.properties).some(value => value.description || value.$ref)) tables(rest, `${title} with the type ${which.replaceAll('`', '')}`, out, seen)
@@ -108,7 +111,7 @@ function tables(at: At, title: string, out: Table[] = [], seen = new Set<string>
   }
   if (schema.items && typeof schema.items === 'object') {
     const own = follow({ schema: schema.items, ...where })
-    if (own.schema.properties) inside.push([own, `${title}, each entry`])
+    if (own.schema.properties) inside.push([own, title ? `${title}, each entry` : 'ENTRY'])
   }
   for (const [own, name] of inside) tables(own, name, out, seen)
   return out
@@ -167,8 +170,8 @@ function page(contract: string): Page {
   if (shown.length) body.push('## Example { data-search-exclude }', '', ...shown.flatMap(([file, text]) => [`From the invented company, \`${file}\`:`, '', '```yaml', text.trimEnd(), '```', '']))
   for (const name of files) {
     const schema = read(join(home, name))
-    if (schema.description && files.length > 1) body.push(`## ${schema.title}`, '', schema.description, '')
-    else body.push('## Every key', '', ...(schema.description ? [schema.description, ''] : []))
+    if (schema.description && files.length > 1) body.push(`## ${schema.title}`, '', plain(schema.description), '')
+    else body.push('## Every key', '', ...(schema.description ? [plain(schema.description), ''] : []))
     if (contract === 'common') {
       body.push('| Form | It takes |', '|---|---|', ...Object.keys(schema.$defs).map(key => `| ${code(key)} | ${cell(takes({ schema: { $ref: `#/$defs/${key}` }, file: join(home, name), whole: schema }, key))} |`), '')
       continue

@@ -3,11 +3,11 @@ import { words } from '@pavedroads/specs'
 import { appOf, appRepository } from '@pavedroads/specs/words'
 import { parse } from 'yaml'
 import { folderOf, onMain, type Files } from './on-main.ts'
-import { addressOf, type Page } from './pages.ts'
+import { addressOf, plain, type Page } from './pages.ts'
 import { missing, needsOf, type Things } from './runs.ts'
 
 const code = (text: unknown) => `\`${String(text)}\``
-const cell = (text: string) => text.replaceAll('|', '\\|').replaceAll('\n', ' ')
+const cell = (text: string) => plain(text).replaceAll('|', '\\|').replaceAll('\n', ' ')
 const table = (head: string[], rows: string[][]) => [`| ${head.join(' | ')} |`, `|${head.map(() => '---|').join('')}`, ...rows.map(row => `| ${row.map(cell).join(' | ')} |`), '']
 
 // ---------------------------------------------------------------- commands
@@ -43,10 +43,10 @@ export function commandPage({ commands, common }: Pick<List, 'commands' | 'commo
     body.push(`## ${headings[thing] ?? thing}`, '')
     for (const command of list) {
       const not = missingFor(command)
-      body.push(`### pave ${command.words}`, '', sentence(command.says), '', '```text', line(command), '```', '')
+      body.push(`### pave ${command.words}`, '', plain(sentence(command.says)), '', '```text', line(command), '```', '')
       if (not.length) body.push(`**Not there yet:** ${not.join('. ')}. [What runs today](what-runs-today.md) says how far it is.`, '')
-      if (command.more) body.push(command.more, '')
-      if (command.args?.length) body.push(...command.args.map(({ name, what }) => `- ${code(name)}: ${what}`), '')
+      if (command.more) body.push(plain(command.more), '')
+      if (command.args?.length) body.push(...command.args.map(({ name, what }) => `- ${code(name)}: ${plain(what)}`), '')
       if (command.flags?.length) body.push(...flags(command.flags))
       if (command.who && command.who !== 'everybody') body.push(`Who may: ${command.who}.`, '')
       body.push('For example:', '', '```console', ...command.example.split('\n').map(one => `$ ${one}`), '```', '')
@@ -217,7 +217,7 @@ function ruleFacts(card: any): string[] {
   return table(['On its card', 'It says'], [['**The rule**', `${card.says}.`], ...limits, ['Checked', (card.checked as string[]).map(place => placeWords[place] ?? place).join(', ')], ['Helps with', (card.helpsWith ?? []).join(', ')], ['The card and its test', `[${card.name}.yaml](https://github.com/pavedroads/security-guardrails/blob/main/rules/${card.name}.yaml), [${card.test}](https://github.com/pavedroads/security-guardrails/blob/main/${card.test})`]])
 }
 function pathFacts(card: any): string[] {
-  return table(['The promise', 'What it says'], [['**We promise**', `${sentence(card.wePromise.result)} Within ${card.wePromise.within}. That is a goal, until the page can say how often it was kept`], ['You give', card.youGive.join(', ')], ['For', card.covers.map(code).join(', ')], ['To undo it', code(card.undo)], ['The contract', `[version ${card.version}](https://github.com/pavedroads/platform-golden-paths/blob/main/paths/${card.name}.yaml)`]])
+  return table(['The promise', 'What it says'], [['**We promise**', `${sentence(card.wePromise.result)} Within ${card.wePromise.within}. That is a goal, until the page can say how often it was kept`], ['You give', card.youGive.join(', ')], ['For', card.covers.map(code).join(', ')], ['To undo it', card.undo.includes('`') ? sentence(card.undo) : code(card.undo)], ['The contract', `[version ${card.version}](https://github.com/pavedroads/platform-golden-paths/blob/main/paths/${card.name}.yaml)`]])
 }
 
 /** Puts the facts of a card where a page asks for them: <!-- facts: security-guardrails/rules/sec-04.yaml -->. */

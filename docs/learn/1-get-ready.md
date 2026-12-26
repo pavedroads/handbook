@@ -34,10 +34,12 @@ There is no password of ours, so there is none to forget. You sign in once a day
 
 ## Look at your laptop
 
-Go into any repository of your team, and ask:
+Fetch a repository of your team, go into it, and ask. This one belongs to Checkout. [The list of our apps](https://pavedroads.github.io/handbook/look-up/repositories/#apps) has the ones of your team:
 
 <!-- try: read, because it looks at your own laptop -->
 ```console
+$ git clone https://github.com/pavedroads/product-api-refunds
+$ cd product-api-refunds
 $ pave doctor
 ```
 
