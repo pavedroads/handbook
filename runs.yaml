@@ -42,8 +42,8 @@ blocks:
   seen: A practice image was blocked. The copy that ran went on. When it had to start again, Kubernetes refused it and named the rule
 porthos:
   what: Porthos, our scanner, which looks for flaws in our images
-  runs: 2026-12-25
-  seen: It began its first daily round by itself at 05:00, and was through after 34 minutes. It looked at every image of ours that runs but one, the image of our agents. The 56 images that others made, such as Keycloak and Cilium, it only named. It opens all of these too now, but nobody has seen a whole round with them yet. The first one is due on 26 December. What it finds goes into a private list
+  runs: 2026-12-26
+  seen: It began its daily round by itself at 05:00, and was through after 47 minutes. It opened 97 images, 40 of ours and 57 that others made, such as Keycloak and Cilium. What it finds goes into a private list
 command:
   what: The command `pave`
   runs: 2026-12-25
@@ -61,8 +61,8 @@ boards:
   words: [pave team open]
 install:
   what: A version of `pave` that you can download
-  runs: no
-  so-far: It runs from a copy of its repository, with Node 26
+  runs: 2026-12-26
+  seen: Machines of GitHub typed the lines of its page on Linux, on a Mac and on Windows. The command said its version, signed in at a small program that plays Pave, and started a small app on each. On Linux it also started one of our apps with a database. On a Mac and on Windows nobody has tried that
 pave:
   what: Pave itself, which answers the command
   runs: 2026-12-25

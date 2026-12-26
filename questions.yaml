@@ -170,7 +170,7 @@ questions:
 
   B7:
     question: Can a new colleague get everything running with the written steps alone?
-    answer: Yes, as far as a program can tell. It begins in an empty folder and types our start page word for word, up to the release of a first change. It leaves out the download of `pave`, because there is no version to download yet.
+    answer: Yes, as far as a program can tell. It begins in an empty folder and types our start page word for word, up to the release of a first change. It leaves out the download of `pave`, because the command lies in its folder already.
     page: learn/1-get-ready.md
     test: Somebody who has never seen us follows docs/start.md word for word
     in: platform-pave/command/test/start-page.test.ts
@@ -473,7 +473,7 @@ questions:
     page: rules/sec-04.md
     test: A flaw gets known. Every app with it is named, gets a new version, and the finding closes.
     passed: no
-    built: The first daily round began by itself, took 34 minutes, and wrote down each flaw once. It left out what others made, and our image of the agents. Porthos opens these too now, and the first round with them is due on 26 December. Replacing is not tried.
+    built: The daily round begins by itself and opens each image, also those that others made. On 26 December it took 47 minutes for 97 images. It writes down each flaw once. Replacing is not tried.
 
   # G: Identity, secrets, isolation
 

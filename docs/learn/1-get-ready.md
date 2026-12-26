@@ -12,9 +12,9 @@ You get one program, sign in, and see whether your laptop is ready. It takes abo
 
 ## Get the command
 
-There is no version of `pave` to download yet. Take it [from the source](https://github.com/pavedroads/platform-pave/blob/main/docs/install.md#from-the-source): three lines to type, for Linux and for a Mac. You need Git and Node 26.
+`pave` is one file, for Linux, a Mac and Windows. [Installing](https://github.com/pavedroads/platform-pave/blob/main/docs/install.md) has the lines to type for your laptop. For the pages after this one you also need Git and Node 26.
 
-Your shell says "command not found"? The same page has the line that helps.
+Your shell says "command not found", or the file does not start? The same page has the line that helps.
 
 ## Sign in
 
