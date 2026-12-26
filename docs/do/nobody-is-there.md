@@ -19,6 +19,7 @@ First look at what the check `approval` says. It names who can help now, such as
     ```
 
     When no approver of your team is left, the buddy team is asked by itself. The record says why.
+
 - **You are alone in your team.** That is allowed. Your buddy team reads your changes, and you put them live.
 - **Your buddy team does not exist yet.** Platform stands in.
 

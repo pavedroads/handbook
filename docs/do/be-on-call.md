@@ -8,7 +8,7 @@ needs: [alarms, more-alarms, rollback, stop, logs, look-inside]
 
 # You are on call
 
-For one week you are the first who is called, for every app of ours. You don't have to know them all.
+For one week you are the first who is called, for every app of ours. You don't have to know them all. [The rota](https://github.com/pavedroads/org/blob/main/rota.yaml) says who has which week.
 
 ## When it rings
 
@@ -43,7 +43,7 @@ You see the issue and the page of the alarm. But only the first one may read the
 
 ## Before your week
 
-- Swap a week with a colleague if it does not fit. One asks, the other agrees.
+- Swap a week with a colleague if it does not fit. One of you changes the names in the rota with a pull request, and the other agrees.
 - An alarm is an issue on GitHub. Nothing else tells you of it, and no phone rings by itself. Today everybody on call is invented and has no account there, so GitHub writes to nobody. You have one? Then check that your phone shows what GitHub sends you, also at night.
 - Go back a version of your practice app once, so that your hands know the way.
 

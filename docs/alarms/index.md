@@ -8,9 +8,11 @@ needs: [alarms, more-alarms]
 
 # When it rings
 
-An alarm opens one issue with the label `alarm`. It says what fails, since when, and what was released last. It names whoever is on call. `refunds-api` in its title is the component `api` of the app `refunds`.
+An alarm opens one issue with the label `alarm`. It says what fails, since when, and what was released last. It names whoever is on call, as [the rota](https://github.com/pavedroads/org/blob/main/rota.yaml) says. `refunds-api` in its title is the component `api` of the app `refunds`.
 
-It does nothing more than that. No phone rings, and nobody is woken: everybody on call is invented today, and has no account at GitHub.
+Where is it? For an app, in the repository of that app. For the platform, in `platform-clusters`. For a timed run, in the repository with that run. [One list](https://github.com/search?q=org%3Apavedroads+is%3Aissue+label%3Aalarm&type=issues) has all of them.
+
+An alarm does nothing more than that. No phone rings, and nobody is woken: everybody on call is invented today, and has no account at GitHub.
 
 You are on call for the first time? Read [You are on call](../do/be-on-call.md) before your week begins.
 

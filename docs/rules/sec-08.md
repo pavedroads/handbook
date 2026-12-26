@@ -27,4 +27,4 @@ You meet this rule rarely. It says no when somebody tries to change or delete an
 
 One sentence that somebody understands in a year: "Refunds up to 120 days, asked for by the clinics". Not "as discussed".
 
-[`pave why`](https://pavedroads.github.io/handbook/look-up/commands/) shows the records of a thing.
+[`pave why`](https://pavedroads.github.io/handbook/look-up/commands/#pave-why) shows the records of a thing.

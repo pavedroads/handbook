@@ -19,6 +19,12 @@ In all commands of this morning put your own first name in place of `owen`.
 $ pave app create practice-owen --type api --plan
 ```
 
+Pave asks three questions. For practice, answer like this:
+
+- What is it for? *To learn how things work here*
+- How much does it matter? *low*
+- What data does it hold? *internal*
+
 `--plan` shows everything and makes nothing. You see a repository, an owner, the first code, an address, and what it costs a month. Every command that changes something knows `--plan`. Use it whenever you are not sure.
 
 The repository is called `product-api-practice-owen`, and your app stays `practice-owen` in every command. [Why the two differ](https://pavedroads.github.io/handbook/look-up/repositories/#how-they-are-called).
@@ -30,13 +36,7 @@ The repository is called `product-api-practice-owen`, and your app stays `practi
 $ pave app create practice-owen --type api
 ```
 
-Pave asks three questions. For practice, answer like this:
-
-- What is it for? *To learn how things work here*
-- How much does it matter? *low*
-- What data does it hold? *internal*
-
-Then you get a number that begins with `R-`. That is the run record. It says who asked for what, and what came out, and it stays.
+Pave asks the same three questions, and shows the plan once more. Say yes to it. Then you get a number that begins with `R-`. That is the run record. It says who asked for what, and what came out, and it stays.
 
 ## Wait, or don't
 

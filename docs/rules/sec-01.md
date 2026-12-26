@@ -29,7 +29,7 @@ When a cluster refuses something because of this rule, its answer begins with "S
 | "no shell in a running program" | [Ask for a look](../do/look-inside-production.md) in its place |
 | "a setting that makes the program load other code" | Take out the setting. Such a setting starts code that nobody signed |
 
-Your `ci.yml` calls the shared build by a branch, or in an old version? Then its signature does not count. Use a version that stands on the list. Dependabot opens the pull request for it.
+Your `ci.yml` calls the shared build by a branch, or in an old version? Then its signature does not count. Use a version that stands on [the list](https://github.com/pavedroads/security-guardrails/blob/main/build-versions.yaml). Dependabot opens the pull request for it.
 
 **You did nothing of all this?** Then tell Security now. Somebody else may have tried it.
 
