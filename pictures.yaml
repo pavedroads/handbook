@@ -15,14 +15,14 @@
   says: The page of `refunds`. Programs play the customers who call it. The 5 calls that failed are from two trials. 4 of them met the version with a mistake, which you see below, and 1 came while we stopped programs on purpose. What it costs is an estimate, and nobody gets a bill.
 - title: The page for a yes
   file: page-for-a-yes.webp
-  taken: 2026-12-25 07:23
-  shows: "The page Put refunds v1.2.0 live. It waits: Leila asked for it, and Sofia and Yuki are asked. The version goes from 1.1.0 to 1.2.0. Five things were looked at and are fine: how it was built, its 40 parts, its changes, its time in staging, and Porthos, our scanner. Below stand the image, the run record R-1214, the pull request and the commit. Then it says: You are asked. Your passkey signs the lines above, and nothing else. There is a green button, Say yes, and below it Say no."
-  says: Sofia Marques is asked to put a new version of `refunds` live. Leila, Sofia and Yuki are invented. A program said the yes at 07:24, as a rehearsal.
-- title: The same release goes back by itself
+  taken: 2026-12-25 23:58
+  shows: "The page Put refunds v1.2.2 live. It waits: Leila asked for it, and Sofia and Yuki are asked. The version goes from 1.1.0 to 1.2.2. One line of the app changes: the type of refund-asked goes from topic 1.2.0 to topic 1.3.0. Pave says that it costs as much as before, and the page says: We did not check it. Five things were looked at and are fine: how it was built, its 40 parts, its 5 changes, its time in staging, and Porthos, our scanner. Below stand the image, the run record R-1303, the pull request and the commit. Then it says: You are asked. Your passkey signs the lines above, and nothing else. There is a green button, Say yes, and below it Say no."
+  says: Sofia Marques is asked to put a new version of `refunds` live. Leila, Sofia and Yuki are invented. Leila took the ask back a minute later, so nobody had to answer.
+- title: A bad release goes back by itself
   file: record-of-a-release-that-went-back.webp
   taken: 2026-12-25 09:10
   shows: "What happened, line by line, each with its time and with who did it. At 07:22 Leila Haddad asked for version 1.2.0. At 07:24 Sofia Marques said yes, in a rehearsal. At 07:25 the new version got 10 of 100 calls. At 07:27 every call went back to the version before, and Checkout was told. The last line says why: api failed 3 of 59 calls, and the old one 0 of 456."
-  says: The run record of that release, R-1214, in the portal. We had put a mistake into this version on purpose, and programs played the customers.
+  says: The run record of version 1.2.0 of `refunds`, R-1214, in the portal. We had put a mistake into this version on purpose, and programs played the customers. Sofia is invented, and a program said the yes.
 - title: The next release takes all the steps
   taken: 2026-12-25 09:13
   typed: pave why R-1222
