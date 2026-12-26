@@ -1,4 +1,4 @@
-// The first day, done as its pages say and in their order, with the code that a new app begins with on main of platform-golden-paths today.
+// The first day, done as its pages say and in their order, with the code that a new app begins with on main of platform-archetypes today.
 //   try: run in the app                      a shell runs these lines in the folder of the app
 //   try: run in the app, and the last one fails
 //   try: written at the end of FILE          the reader types this into a file. Also: written into FILE, above TEXT, or: in place of TEXT
@@ -23,8 +23,8 @@ import { examplesOf } from './examples.ts'
 const repository = appRepository('api', 'practice-owen')
 
 test('Owen breaks the practice app, and every step of the first morning works with the code of a new app', { timeout: 100_000 }, async t => {
-  const [paths, pave] = await Promise.all([folderOf('platform-golden-paths'), folderOf('platform-pave')])
-  const [{ make }, { compared }, { readApp }] = await Promise.all([`${paths}/start/make.js`, `${pave}/command/do/check.ts`, `${pave}/command/app-file.ts`].map(file => import(file)))
+  const [archetypes, pave] = await Promise.all([folderOf('platform-archetypes'), folderOf('platform-cli')])
+  const [{ make }, { compared }, { readApp }] = await Promise.all([`${archetypes}/start/make.js`, `${pave}/command/do/check.ts`, `${pave}/command/app-file.ts`].map(file => import(file)))
   const { folder, app, sh } = appOf(t, make({ name: 'practice-owen', owner: 'checkout', purpose: 'To learn how things work here', tier: 'low', data: 'internal', type: 'api', language: 'node' }))
   const company = readCompany(fileURLToPath(new URL('company', import.meta.resolve('@pavedroads/specs'))))
   company['org/repositories.yaml'] += `${repository}: checkout\n`

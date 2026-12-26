@@ -108,7 +108,7 @@ describe('What a contract says is not written again', () => {
     for (const heading of ['`components.NAME` with the type api or web or custom', '`components.NAME` with the type worker']) assert.ok(page('schemas/cell-file/v1/index.md').body.includes(`\n### ${heading}\n`), heading)
   })
   test('how a path is undone is one command, or a sentence that names one', async () => {
-    for (const path of written.filter(({ body }) => body.includes('<!-- facts: platform-golden-paths/'))) assert.match((await withFacts(path)).body, /^\| To undo it \| (`[^`]+`|[^`].*) \|$/m, path.file)
+    for (const path of written.filter(({ body }) => body.includes('<!-- facts: platform-archetypes/'))) assert.match((await withFacts(path)).body, /^\| To undo it \| (`[^`]+`|[^`].*) \|$/m, path.file)
   })
   test('the pen on a made page opens the file behind it', () => {
     assert.equal(onTop(page('look-up/what-runs-today.md')).edit, 'https://github.com/pavedroads/handbook/edit/main/runs.yaml')
@@ -116,7 +116,7 @@ describe('What a contract says is not written again', () => {
   })
   test('each rule, each path and each type has its place: as many as there are cards', async () => {
     const shown = written.flatMap(({ body }) => /^<!-- facts: (\S+) -->$/m.exec(body)?.[1] ?? []).sort()
-    const cards = (await Promise.all([['security-guardrails', /^rules\/[^/]+\.yaml$/], ['platform-golden-paths', /^paths\/[^/]+\.yaml$/]].map(async ([repository, which]) =>
+    const cards = (await Promise.all([['security-guardrails', /^rules\/[^/]+\.yaml$/], ['platform-archetypes', /^paths\/[^/]+\.yaml$/]].map(async ([repository, which]) =>
       Object.keys(await onMain(repository as string)).filter(file => (which as RegExp).test(file)).map(file => `${repository}/${file}`)))).flat().sort()
     assert.deepEqual(shown, cards)
     const all: string[] = [...words.componentTypes, ...words.resourceTypes].sort(), { body } = page('look-up/types.md')
@@ -125,7 +125,7 @@ describe('What a contract says is not written again', () => {
     assert.deepEqual([...body.matchAll(/^\| `([a-z]+)` \| \d+\.\d+\.\d+ \|/gm)].map(([, type]) => type).sort(), all)
   })
   test('Owen looks for the code of payments', () => {
-    const { body } = repositoryPage('product-api-payments: checkout\nproduct-web-old-shop: {team: merchants, retired: 2027-03-01}\nplatform-pave: platform\nteam-checkout: checkout\n')
+    const { body } = repositoryPage('product-api-payments: checkout\nproduct-web-old-shop: {team: merchants, retired: 2027-03-01}\nplatform-cli: platform\nteam-checkout: checkout\n')
     assert.match(body, /^\| `payments` \| \[product-api-payments\]\(https:\/\/github\.com\/pavedroads\/product-api-payments\) \| Checkout \|$/m)
     assert.match(body, /^\| `old-shop`, ended 2027-03-01 \| \[product-web-old-shop\]\(\S+\) \| Merchants \|$/m)
     assert.match(body, /^\| `product-<type>-<app>` \| .+ \| `product-api-payments` \|$/m, 'the pattern is the one of specs')

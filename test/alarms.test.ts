@@ -11,7 +11,7 @@ const beginnings = (text: string) => [...text.matchAll(/\.(?= |$)/g)].map(({ ind
 const pattern = (text: string) => new RegExp(`^${text.split(/\{\{[^}]*\}\}|\$\{[^}]*\}/).map(part => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.+')}\\.?$`)
 
 test('what an alarm says on its page is what the alarm says', async () => {
-  const files = (await Promise.all([['platform-clusters', /^alarms\/[a-z-]+\.yaml$/], ['security-guardrails', /^approval\/(outside|nobody-looks)\.ts$/], ['platform-pave', /^api\/clock\.ts$/]].map(async ([name, which]) =>
+  const files = (await Promise.all([['platform-clusters', /^alarms\/[a-z-]+\.yaml$/], ['security-guardrails', /^approval\/(outside|nobody-looks)\.ts$/], ['platform-cli', /^api\/clock\.ts$/]].map(async ([name, which]) =>
     Object.entries(await onMain(name as string)).filter(([file]) => (which as RegExp).test(file)).map(([, text]) => text)))).flat()
   // A text that is only a place to fill in would fit everything.
   const real = files.flatMap(texts).flatMap(beginnings).filter(text => (text.replace(/\{\{[^}]*\}\}|\$\{[^}]*\}/g, '').match(/[a-z]{2,}/gi) ?? []).length > 2).map(pattern)

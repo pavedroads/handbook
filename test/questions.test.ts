@@ -10,7 +10,7 @@ const passed = all.filter(one => one.passed), open = all.filter(one => !one.pass
 
 /** A file with 65 questions in which A1 looks as the test wants it. */
 const withA1 = (a1: Record<string, string | string[]>, more: Record<string, unknown> = {}) => stringify({
-  topics: ours.topics, runs: { 'platform-pave': '1' },
+  topics: ours.topics, runs: { 'platform-cli': '1' },
   questions: { ...Object.fromEntries(all.map(({ id }) => [id, { question: `${id}?`, answer: 'No.', page: 'index.md', test: 'Look.', passed: 'no', because: 'Not today.' }])), A1: { question: 'A1?', answer: 'Yes.', page: 'index.md', test: 'Look.', ...a1 }, ...more }
 })
 
@@ -50,17 +50,17 @@ describe('65 questions, each with a test', () => {
     const page = (a1: Record<string, string | string[]>) => questionsPage(readQuestions(withA1({ passed: '2026-12-25', ...a1 }), '2026-12-25'), undefined, things).page.body
     assert.throws(() => page({ seen: 'It answered.', needs: ['create'] }), /questions\.yaml: A1: it says that it was seen for real, and runs\.yaml says that create does not run yet\. One of the two is old/)
     assert.doesNotMatch(page({ seen: 'It answered.', needs: ['pave'] }), /Only a test/)
-    assert.match(page({ in: 'platform-pave/api/door.test.ts', needs: ['create', 'pave'] }), /\*\*Only a test, because this does not run yet:\*\* Making an app\./)
-    assert.throws(() => page({ in: 'platform-pave/api/door.test.ts', needs: ['creat'] }), /creat is not in runs\.yaml/)
+    assert.match(page({ in: 'platform-cli/api/door.test.ts', needs: ['create', 'pave'] }), /\*\*Only a test, because this does not run yet:\*\* Making an app\./)
+    assert.throws(() => page({ in: 'platform-cli/api/door.test.ts', needs: ['creat'] }), /creat is not in runs\.yaml/)
   })
 
   test('somebody renames a test, or takes it out: the answer counts as no by itself', async () => {
-    const file = withA1({ passed: '2026-12-25', test: 'Twice is once', in: 'platform-pave/api/door.test.ts', seen: 'It answered.', needs: [] }), asked: string[] = []
+    const file = withA1({ passed: '2026-12-25', test: 'Twice is once', in: 'platform-cli/api/door.test.ts', seen: 'It answered.', needs: [] }), asked: string[] = []
     const on = async (text: string | undefined) => questionsPage(await withoutLost(readQuestions(file, '2026-12-25'), async (...place) => { asked.push(place.join(' ')); return text })).page.body
     assert.match(await on("test('Twice is once', () => {})"), /\*\*1 of 65 have passed\.\*\*/)
-    assert.match(await on("test('Twice is one ask', () => {})"), /\*\*0 of 65 have passed\.\*\*[^]*It passed on 25 December 2026\. Today `platform-pave\/api\/door\.test\.ts` holds no test of that name, so this counts as no/)
-    assert.match(await on(undefined), /\*\*0 of 65 have passed\.\*\*[^]*`platform-pave\/api\/door\.test\.ts` is gone/)
-    assert.deepEqual([...new Set(asked)], ['platform-pave api/door.test.ts'], 'a test by hand lies nowhere, so nobody looks for it')
+    assert.match(await on("test('Twice is one ask', () => {})"), /\*\*0 of 65 have passed\.\*\*[^]*It passed on 25 December 2026\. Today `platform-cli\/api\/door\.test\.ts` holds no test of that name, so this counts as no/)
+    assert.match(await on(undefined), /\*\*0 of 65 have passed\.\*\*[^]*`platform-cli\/api\/door\.test\.ts` is gone/)
+    assert.deepEqual([...new Set(asked)], ['platform-cli api/door.test.ts'], 'a test by hand lies nowhere, so nobody looks for it')
   })
 
   test('the list to take home holds all questions, and none of our answers', () => {

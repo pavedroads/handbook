@@ -25,7 +25,7 @@ A task gets its tick when its whole test has passed. Each open one says what is 
 - [x] 3.1 Make the pages for commands, exit codes and the API. Add a flag to the contract, and see that its page shows it. Seen on 25 December, by the test "A new flag".
 - [x] 3.2 Make the pages for every kind of file, for the rules, the types and the paths. Compare their number with the files they come from. Seen on 25 December: as many pages as cards, and a test counts them each time.
 - [x] 3.3 Edit a made page by hand. The change is refused, and the answer names the file to change. Seen on 25 December, by the test "Tom mends the wrong file".
-- [ ] 3.4 Write a page for each refusal that Pave can give. Take one away, and see that the next version of Pave can't go out. Open: every refusal has its page, and a test here reads which pages our other repositories name. The check in `platform-pave` before a version is missing.
+- [ ] 3.4 Write a page for each refusal that Pave can give. Take one away, and see that the next version of Pave can't go out. Open: every refusal has its page, and a test here reads which pages our other repositories name. The check in `platform-cli` before a version is missing.
 - [x] 3.5 Say on one page how a repository is called, and lead there from every page where somebody asks. Put an old name into a link, and a second explanation into another page. See that both are refused. Seen on 25 December, by the tests "Owen looks for the code of payments" and "a link to one of our repositories leads straight there".
 
 ## 4. Pages that people write
@@ -40,7 +40,7 @@ A task gets its tick when its whole test has passed. Each open one says what is 
 ## 5. The first day
 
 - [ ] 5.1 Write the page for leads, the first week of a new lead, and how somebody learns to read the changes of others. Follow the first one for an invented person, and see that every right works on the first morning, their yes included. Open: the pages are there. Nobody has followed one for an invented person yet.
-- [ ] 5.2 Write the tutorial, and let the night run of `platform-golden-paths/paths` play it: each night on the practice app that stays, once a month from the first page to the last. See that each step ends as its page says, and that nothing runs after the last page. Open: the tutorial is there. Each night a test plays its first morning as the pages say, with the code that a new app begins with, and what needs Pave goes to the stand-in. The night run on a real app does not start by itself yet.
+- [ ] 5.2 Write the tutorial, and let the night run of `platform-archetypes/paths` play it: each night on the practice app that stays, once a month from the first page to the last. See that each step ends as its page says, and that nothing runs after the last page. Open: the tutorial is there. Each night a test plays its first morning as the pages say, with the code that a new app begins with, and what needs Pave goes to the stand-in. The night run on a real app does not start by itself yet.
 - [x] 5.3 Put "This did not work" on every page. Test that the issue names the page and its version, and lands in Platform's Inbox. Seen on 25 December: issue 32, opened with the link of a page, named the page and its version. It stood in Platform's Inbox after 20 minutes, with the next run of `people.yml`, and nobody moved it.
 
 ## 6. Decisions

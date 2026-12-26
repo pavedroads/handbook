@@ -8,7 +8,7 @@ needs: [create, portal]
 
 # Start an app
 
-<!-- facts: platform-golden-paths/paths/start-an-app.yaml -->
+<!-- facts: platform-archetypes/paths/start-an-app.yaml -->
 
 You need: `pave`, and a team in which you are engineer or approver.
 
