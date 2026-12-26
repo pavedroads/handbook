@@ -5440,7 +5440,7 @@
     <mxCell id="planes-c43" value="" style="shape=image;html=1;aspect=fixed;imageAspect=1;strokeColor=none;fillColor=none;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0E4NzYwNiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDVoOC41YTEgMSAwIDAgMSAwIDdoLTExYTEgMSAwIDAgMCAwIDdIMTUiIC8+IDxjaXJjbGUgY3g9IjE4IiBjeT0iMTkiIHI9IjMiIC8+IDxjaXJjbGUgY3g9IjYiIGN5PSI1IiByPSIzIiAvPjwvc3ZnPg==;" vertex="1" parent="planes-gp">
      <mxGeometry x="16" y="26" width="30" height="30" as="geometry" />
     </mxCell>
-    <mxCell id="planes-c44" value="Golden paths" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=20;fontColor=#6B4A00;fontStyle=1;spacing=0;" vertex="1" parent="planes-gp">
+    <mxCell id="planes-c44" value="Archetypes" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=20;fontColor=#6B4A00;fontStyle=1;spacing=0;" vertex="1" parent="planes-gp">
      <mxGeometry x="58" y="17.13" width="156" height="24" as="geometry" />
     </mxCell>
     <mxCell id="planes-c45" value="&lt;div style=&quot;line-height:1.22&quot;&gt;types and starters&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=17;fontColor=#6A5522;fontStyle=0;spacing=0;" vertex="1" parent="planes-gp">
@@ -7272,7 +7272,7 @@
     <mxCell id="repos-c30" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=1;fillColor=#FFFFFF;strokeColor=#D9B24A;strokeWidth=1.5;" vertex="1" parent="repos-c26">
      <mxGeometry x="14" y="54" width="328" height="60" as="geometry" />
     </mxCell>
-    <mxCell id="repos-c31" value="platform-pave" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=21;fontColor=#172235;fontStyle=1;spacing=0;" vertex="1" parent="repos-c30">
+    <mxCell id="repos-c31" value="platform-cli" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=21;fontColor=#172235;fontStyle=1;spacing=0;" vertex="1" parent="repos-c30">
      <mxGeometry x="14" y="5" width="300" height="25.2" as="geometry" />
     </mxCell>
     <mxCell id="repos-c32" value="command, API, release controller" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=18;fontColor=#4A5868;fontStyle=0;spacing=0;" vertex="1" parent="repos-c30">
@@ -7281,7 +7281,7 @@
     <mxCell id="repos-c33" value="" style="rounded=1;absoluteArcSize=1;arcSize=10;html=1;fillColor=#FFFFFF;strokeColor=#D9B24A;strokeWidth=1.5;" vertex="1" parent="repos-c26">
      <mxGeometry x="14" y="120" width="328" height="60" as="geometry" />
     </mxCell>
-    <mxCell id="repos-c34" value="platform-golden-paths" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=21;fontColor=#172235;fontStyle=1;spacing=0;" vertex="1" parent="repos-c33">
+    <mxCell id="repos-c34" value="platform-archetypes" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=21;fontColor=#172235;fontStyle=1;spacing=0;" vertex="1" parent="repos-c33">
      <mxGeometry x="14" y="5" width="300" height="25.2" as="geometry" />
     </mxCell>
     <mxCell id="repos-c35" value="component types and starter code" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=18;fontColor=#4A5868;fontStyle=0;spacing=0;" vertex="1" parent="repos-c33">
@@ -7523,7 +7523,7 @@
     <mxCell id="release-c9" value="Things other people install" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=top;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=24;fontColor=#6B4A00;fontStyle=1;spacing=0;" vertex="1" parent="release-c8">
      <mxGeometry x="22" y="12" width="500" height="28.8" as="geometry" />
     </mxCell>
-    <mxCell id="release-c10" value="platform-pave · platform-golden-paths · platform-workflows · platform-clusters · platform-agents · &lt;span style=&quot;color:#4B3785&quot;&gt;security-guardrails&lt;/span&gt; · &lt;span style=&quot;color:#4B3785&quot;&gt;security-scanning&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;overflow=visible;align=right;verticalAlign=top;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=16;fontColor=#6A5522;fontStyle=0;spacing=0;" vertex="1" parent="release-c8">
+    <mxCell id="release-c10" value="platform-cli · platform-archetypes · platform-workflows · platform-clusters · platform-agents · &lt;span style=&quot;color:#4B3785&quot;&gt;security-guardrails&lt;/span&gt; · &lt;span style=&quot;color:#4B3785&quot;&gt;security-scanning&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;overflow=visible;align=right;verticalAlign=top;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=16;fontColor=#6A5522;fontStyle=0;spacing=0;" vertex="1" parent="release-c8">
      <mxGeometry x="452" y="16.5" width="1000" height="21.6" as="geometry" />
     </mxCell>
     <mxCell id="release-t00" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;html=1;fillColor=#FFFFFF;strokeColor=#CBD5DE;strokeWidth=2;" vertex="1" parent="release-c8">
@@ -7810,7 +7810,7 @@
     <mxCell id="adp-w16" value="" edge="1" parent="1" source="adp-p0" target="adp-g0" style="edgeStyle=none;rounded=1;arcSize=14;html=1;jumpStyle=arc;jumpSize=14;endArrow=block;endFill=1;endSize=7;startArrow=none;startFill=1;startSize=7;strokeColor=#0E7C86;strokeWidth=3;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;">
      <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="adp-c17" value="platform-golden-paths" style="rounded=1;absoluteArcSize=1;arcSize=20;html=1;whiteSpace=nowrap;fillColor=#FFF5DB;strokeColor=#D9B24A;strokeWidth=2;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#6B4A00;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+    <mxCell id="adp-c17" value="platform-archetypes" style="rounded=1;absoluteArcSize=1;arcSize=20;html=1;whiteSpace=nowrap;fillColor=#FFF5DB;strokeColor=#D9B24A;strokeWidth=2;fontFamily=Helvetica;fontSize=19;fontStyle=0;fontColor=#6B4A00;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="1230" y="160" width="306" height="42" as="geometry" />
     </mxCell>
     <mxCell id="adp-p1" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=1;fillColor=#E7F4EF;strokeColor=#83B9A9;strokeWidth=2;" vertex="1" parent="1">
@@ -9349,7 +9349,7 @@
     <mxCell id="openspec-c19" value="what a team writes" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=20;fontColor=#4A5868;fontStyle=0;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="320" y="226" width="278" height="46" as="geometry" />
     </mxCell>
-    <mxCell id="openspec-c20" value="Pave, golden paths" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=20;fontColor=#4A5868;fontStyle=0;spacing=0;" vertex="1" parent="1">
+    <mxCell id="openspec-c20" value="Pave, archetypes" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=20;fontColor=#4A5868;fontStyle=0;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="834" y="226" width="284" height="46" as="geometry" />
     </mxCell>
     <mxCell id="openspec-l21" value="" edge="1" parent="1" style="edgeStyle=none;rounded=0;html=1;endArrow=none;endFill=1;endSize=7;startArrow=none;strokeColor=#D7DFE5;strokeWidth=1.5;">
@@ -9502,7 +9502,7 @@
     <mxCell id="openspec-c60" value="every repository" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=20;fontColor=#4A5868;fontStyle=0;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="834" y="686" width="284" height="46" as="geometry" />
     </mxCell>
-    <mxCell id="openspec-c61" value="&lt;div style=&quot;line-height:1.12&quot;&gt;&lt;span style=&quot;color:#6B4A00&quot;&gt;platform-pave&lt;/span&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=16;fontColor=#6B4A00;fontStyle=1;spacing=0;" vertex="1" parent="1">
+    <mxCell id="openspec-c61" value="&lt;div style=&quot;line-height:1.12&quot;&gt;&lt;span style=&quot;color:#6B4A00&quot;&gt;platform-cli&lt;/span&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=16;fontColor=#6B4A00;fontStyle=1;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="614" y="180" width="214" height="46" as="geometry" />
     </mxCell>
     <mxCell id="openspec-c62" value="&lt;div style=&quot;line-height:1.12&quot;&gt;&lt;span style=&quot;color:#115E4F&quot;&gt;app repository&lt;/span&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=16;fontColor=#6B4A00;fontStyle=1;spacing=0;" vertex="1" parent="1">
@@ -9511,13 +9511,13 @@
     <mxCell id="openspec-c63" value="&lt;div style=&quot;line-height:1.12&quot;&gt;&lt;span style=&quot;color:#4B3785&quot;&gt;org&lt;/span&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=16;fontColor=#6B4A00;fontStyle=1;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="614" y="272" width="214" height="46" as="geometry" />
     </mxCell>
-    <mxCell id="openspec-c64" value="&lt;div style=&quot;line-height:1.12&quot;&gt;&lt;span style=&quot;color:#6B4A00&quot;&gt;platform-pave&lt;/span&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=16;fontColor=#6B4A00;fontStyle=1;spacing=0;" vertex="1" parent="1">
+    <mxCell id="openspec-c64" value="&lt;div style=&quot;line-height:1.12&quot;&gt;&lt;span style=&quot;color:#6B4A00&quot;&gt;platform-cli&lt;/span&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=16;fontColor=#6B4A00;fontStyle=1;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="614" y="318" width="214" height="46" as="geometry" />
     </mxCell>
-    <mxCell id="openspec-c65" value="&lt;div style=&quot;line-height:1.12&quot;&gt;&lt;span style=&quot;color:#6B4A00&quot;&gt;platform-golden-paths&lt;/span&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=16;fontColor=#6B4A00;fontStyle=1;spacing=0;" vertex="1" parent="1">
+    <mxCell id="openspec-c65" value="&lt;div style=&quot;line-height:1.12&quot;&gt;&lt;span style=&quot;color:#6B4A00&quot;&gt;platform-archetypes&lt;/span&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=16;fontColor=#6B4A00;fontStyle=1;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="614" y="364" width="214" height="46" as="geometry" />
     </mxCell>
-    <mxCell id="openspec-c66" value="&lt;div style=&quot;line-height:1.12&quot;&gt;&lt;span style=&quot;color:#6B4A00&quot;&gt;platform-pave&lt;/span&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=16;fontColor=#6B4A00;fontStyle=1;spacing=0;" vertex="1" parent="1">
+    <mxCell id="openspec-c66" value="&lt;div style=&quot;line-height:1.12&quot;&gt;&lt;span style=&quot;color:#6B4A00&quot;&gt;platform-cli&lt;/span&gt;&lt;/div&gt;" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=16;fontColor=#6B4A00;fontStyle=1;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="614" y="410" width="214" height="46" as="geometry" />
     </mxCell>
     <mxCell id="openspec-c67" value="the four on slide 53" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=20;fontColor=#4A5868;fontStyle=0;spacing=0;" vertex="1" parent="1">
@@ -12342,7 +12342,7 @@
     <mxCell id="files-c48" value="What do you give, what do we promise, how is it undone?" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=20;fontColor=#172235;fontStyle=0;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="270" y="357" width="556" height="43" as="geometry" />
     </mxCell>
-    <mxCell id="files-c49" value="platform-golden-paths" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=19;fontColor=#4A5868;fontStyle=1;spacing=0;" vertex="1" parent="1">
+    <mxCell id="files-c49" value="platform-archetypes" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Courier New;fontSize=19;fontColor=#4A5868;fontStyle=1;spacing=0;" vertex="1" parent="1">
      <mxGeometry x="836" y="357" width="256" height="43" as="geometry" />
     </mxCell>
     <mxCell id="files-c50" value="somebody else from Platform" style="text;html=1;whiteSpace=wrap;overflow=visible;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=19;fontColor=#4A5868;fontStyle=0;spacing=0;" vertex="1" parent="1">

@@ -18,6 +18,7 @@ We use one word for one thing. If two words mean the same, a new colleague looks
 | **environment** | development, staging or production | stage, account, zone |
 | **cell** | one app in one environment, with walls around it | namespace |
 | **path** | the ready-made, safe way to do something, with a promise | template, pipeline |
+| **archetype** | what a new app of one type is made from: its starter code, and the [type](https://pavedroads.github.io/handbook/look-up/types/) behind it | blueprint, boilerplate |
 | **rule** | something that nobody goes around, with the reason. SEC-01 to SEC-10 | policy, control |
 | **exception** | more time with one rule, for one app, 30 days at most | waiver |
 | **change** | a pull request, or what is in it | |
@@ -39,7 +40,7 @@ We use one word for one thing. If two words mean the same, a new colleague looks
 
 | Name | What it is |
 |---|---|
-| **Pave** | the program behind the command `pave` and the portal. It asks for you, and waits for you |
+| **Pave** | the program behind the command `pave` and the portal. It asks for you, and waits for you. Its code lies in [platform-cli](https://github.com/pavedroads/platform-cli) |
 | **Porthos** | our scanner. It looks for flaws in our images, those that run and those that will, and says which one breaks a rule |
 | **OpenRiti** | the engine below Pave. It turns descriptions into running programs. Not made by us |
 | **Kubernetes, Flux, Kyverno, Cilium** | parts below the engine. You can work here for years without them |

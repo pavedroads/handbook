@@ -47,8 +47,8 @@ runs:
   handbook: 51719220727
   org: 51717213465
   platform-agents: 51716617667
-  platform-golden-paths: 51718455541
-  platform-pave: 51718651586
+  platform-archetypes: 51718455541
+  platform-cli: 51718651586
   security-guardrails: 51717159838
   security-scanning: 51716592249
   specs: 51716839062
@@ -121,7 +121,7 @@ questions:
     answer: Yes. Without a word from you a program runs without root, can't write to its own disk, gets a small size, and has no open door.
     page: rules/sec-07.md
     test: "every default is safe: an identity of its own, no root, no extra powers, small, closed"
-    in: platform-golden-paths/test/types.test.ts
+    in: platform-archetypes/test/types.test.ts
     needs: [create]
     passed: 2026-12-25
 
@@ -155,7 +155,7 @@ questions:
     answer: Yes. `pave` says "Accepted, not ready" and names what it waits for. A script reads the number 10, not 0.
     page: no/not-ready-yet.md
     test: Accepted is not ready
-    in: platform-pave/command/test/apps.test.ts
+    in: platform-cli/command/test/apps.test.ts
     seen: For the first real wish Pave answered "Accepted" with a number, and did not say that anything was ready.
     needs: [pave]
     passed: 2026-12-25
@@ -173,7 +173,7 @@ questions:
     answer: Yes, as far as a program can tell. It begins in an empty folder and types our start page word for word, up to the release of a first change. It leaves out the download of `pave`, because the command lies in its folder already.
     page: learn/1-get-ready.md
     test: Somebody who has never seen us follows docs/start.md word for word
-    in: platform-pave/command/test/start-page.test.ts
+    in: platform-cli/command/test/start-page.test.ts
     needs: [command, laptop, create, release]
     passed: 2026-12-25
 
@@ -184,7 +184,7 @@ questions:
     answer: Yes. We write the description first, and a small program plays it. The command `pave` was built and tested against that program before Pave itself ran.
     page: look-up/api.md
     test: Every command asks as the contract says, and shows the answer
-    in: platform-pave/command/test/contract.test.ts
+    in: platform-cli/command/test/contract.test.ts
     needs: [command]
     passed: 2026-12-25
 
@@ -220,7 +220,7 @@ questions:
     answer: Yours. Whoever types `deploy`, a word from another tool, is asked "Did you mean promote?"
     page: look-up/words.md
     test: A word from another tool
-    in: platform-pave/command/test/command-line.test.ts
+    in: platform-cli/command/test/command-line.test.ts
     needs: [command]
     passed: 2026-12-25
 
@@ -240,7 +240,7 @@ questions:
     answer: Yes. With `--json` it gives data, asks no questions, and ends with a number that the script can read.
     page: look-up/exit-codes.md
     test: "For scripts: the answer as it came, no colours, no questions"
-    in: platform-pave/command/test/command-line.test.ts
+    in: platform-cli/command/test/command-line.test.ts
     needs: [command]
     passed: 2026-12-25
 
@@ -249,7 +249,7 @@ questions:
     answer: Yes. It says whether it is you or us, what is done, what is not, and what to type next.
     page: no/index.md
     test: The image registry is down
-    in: platform-pave/command/test/command-line.test.ts
+    in: platform-cli/command/test/command-line.test.ts
     seen: At an address where nothing answers, the command ended with 9 and named the command that helps.
     needs: [command]
     passed: 2026-12-25
@@ -259,7 +259,7 @@ questions:
     answer: Yes. Each ask carries a key of its own. The same key twice is one ask, so nothing happens twice.
     page: no/our-turn.md
     test: The same key twice is one ask, and a key for another ask is refused
-    in: platform-pave/api/test/door.test.ts
+    in: platform-cli/api/test/door.test.ts
     seen: One ask was sent three times with the same key, and got the same number each time. The key for another ask got a no.
     needs: [pave]
     passed: 2026-12-25
@@ -278,7 +278,7 @@ questions:
     answer: Yes. `pave app add` writes one block into `app.yaml` and leaves every other letter alone. From there it goes through a pull request, like a change by hand.
     page: do/add-a-worker-or-a-job.md
     test: payouts gets a job
-    in: platform-pave/command/test/apps.test.ts
+    in: platform-cli/command/test/apps.test.ts
     needs: [command]
     passed: 2026-12-25
 
@@ -289,7 +289,7 @@ questions:
     answer: What has to stay true is watched, such as versions, copies and open doors. What happens once, such as making an app, is a list of steps with a record.
     page: understand/how-it-is-built.md
     test: A change in Git is written at once, and nothing is written twice for nothing
-    in: platform-pave/cells/test/writer.test.ts
+    in: platform-cli/cells/test/writer.test.ts
     seen: A new file for an app became running programs in production within 15 seconds.
     needs: [clusters, create]
     passed: 2026-12-25
@@ -299,7 +299,7 @@ questions:
     answer: A program puts it right within minutes. If Git gives no answer or an empty one, everything runs on as it is.
     page: understand/when-something-is-down.md
     test: An empty answer from Git stops nothing
-    in: platform-pave/cells/test/main.test.ts
+    in: platform-cli/cells/test/main.test.ts
     seen: Somebody set three copies by hand. Within a minute there was one again, as the file says. Later GitHub was out of reach for seven minutes, and everything ran on as it was.
     needs: [clusters]
     passed: 2026-12-25
@@ -309,7 +309,7 @@ questions:
     answer: The file in Git. A stop with `pave` works at once and is written into that file too, so the next delivery does not start the app again.
     page: do/stop-something.md
     test: "The bank asks to wait: Chloe stops one job at once, and it stays stopped in Git"
-    in: platform-pave/api/test/orders.test.ts
+    in: platform-cli/api/test/orders.test.ts
     seen: A stopped app stayed stopped while a new version came into its file. When the stop ended, that version began its steps.
     needs: [clusters, steps]
     passed: 2026-12-25
@@ -337,7 +337,7 @@ questions:
     answer: Nothing half done. Each step is written down, so the job goes on where it stopped, also after a crash.
     page: no/our-turn.md
     test: "Killed at any moment, again and again: it goes on where it was"
-    in: platform-pave/api/test/kill-any.test.ts
+    in: platform-cli/api/test/kill-any.test.ts
     seen: Somebody deleted Pave's program in the middle of a real ask. It was back after 5 seconds, and went on with the same record.
     needs: [pave]
     passed: 2026-12-25
@@ -355,7 +355,7 @@ questions:
     answer: At first only 10 of 100 calls go to a new version. If it does worse than the old one, all of them go back by themselves.
     page: understand/how-a-version-takes-over.md
     test: Worse than the old one
-    in: platform-pave/releases/test/releases.test.ts
+    in: platform-cli/releases/test/releases.test.ts
     seen: In production 66 calls met a version of `refunds` with a mistake that we had put in on purpose, and 4 of them failed. After 2 minutes and 34 seconds every call went to the old one again, and nobody had pressed anything.
     needs: [steps]
     passed: 2026-12-25
@@ -432,7 +432,7 @@ questions:
 
   F6:
     question: Who may let a rule wait, for what exactly, and does it end by itself?
-    answer: Security, for one app and one finding, for 30 days at most. On the day after the last one the rule holds again. Other tests, in `security-guardrails` and `platform-pave`, show who has to agree and that 30 days are the most.
+    answer: Security, for one app and one finding, for 30 days at most. On the day after the last one the rule holds again. Other tests, in `security-guardrails` and `platform-cli`, show who has to agree and that 30 days are the most.
     page: do/ask-for-more-time.md
     test: an exception counts for its own finding only, and until its last day
     in: security-scanning/say/test/ready.test.ts
@@ -444,7 +444,7 @@ questions:
     answer: The build signs where an image came from, and we check that signature. One for another repository, branch, version or image does not count.
     page: evidence/build-record/v1/index.md
     test: another workflow, version, repository, branch, kind of statement or organisation does not count
-    in: platform-pave/api/test/proofs.test.ts
+    in: platform-cli/api/test/proofs.test.ts
     seen: Our build signed a trial app on GitHub. The check said yes to its record, and no when we claimed that the app came from `main`.
     needs: [build]
     passed: 2026-12-25
@@ -482,7 +482,7 @@ questions:
     answer: By a signed pass that ends after an hour. Being inside the network counts for nothing.
     page: do/call-another-app.md
     test: a program in a cluster is known by the key, not by its word
-    in: platform-pave/api/test/who-asks.test.ts
+    in: platform-cli/api/test/who-asks.test.ts
     seen: Pave refused every false pass. One was signed by a stranger, and in another somebody had written a different name. In staging our ledger wrote down which app called it, each known by its pass.
     needs: [pave, passes]
     passed: 2026-12-25
@@ -527,7 +527,7 @@ questions:
     answer: Yes. Pave asks at every call who you are, and looks up your role and your team. Nobody can ask in the name of somebody else.
     page: look-up/who-can-do-what.md
     test: A team reads its own records, and nobody can read or say yes in the name of another
-    in: platform-pave/api/test/door.test.ts
+    in: platform-cli/api/test/door.test.ts
     seen: Twelve kinds of people and programs asked for everything that Pave can do, 768 times. One answer gave Security a right too many, and that is mended. Twelve belong to two calls that are not built yet. All others were as the design says.
     needs: [pave]
     passed: 2026-12-25
