@@ -1,4 +1,4 @@
-// The first day, done as its pages say and in their order, with the code that a new app begins with on main of golden-paths today.
+// The first day, done as its pages say and in their order, with the code that a new app begins with on main of platform-golden-paths today.
 //   try: run in the app                      a shell runs these lines in the folder of the app
 //   try: run in the app, and the last one fails
 //   try: written at the end of FILE          the reader types this into a file. Also: written into FILE, above TEXT, or: in place of TEXT

@@ -19,7 +19,7 @@
     "types": "tsc --noEmit"
   },
   "dependencies": {
-    "@pavedroads/specs": "github:pavedroads/specs#89d2b59fed5ed1fc1d5ba516cdeb9e26518882e7",
+    "@pavedroads/specs": "github:pavedroads/specs#8b393381e7d1250eaab33a13086d276b240bfebb",
     "yaml": "2.9.1"
   },
   "devDependencies": {
